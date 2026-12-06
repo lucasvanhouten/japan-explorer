@@ -1,10 +1,11 @@
 # The catalogue — Hakone/Fuji/Izu
 
-*Japan Trip Kit · the rows of `catalog/catalog.md` that sit in **Hakone/Fuji/Izu** (Kanagawa, Hakone, Shizuoka, Yamanashi). 35 inns, in the catalogue's own order — best first. This is the whole catalogue for this region, not the kit's shortlist: it includes the inns the shortlist leaves out on price, on score or by name, which is what makes it the place to look when the shortlist has no answer for a stop. The shortlist for the same ground is `stays/hakone-izu-fuji.md`. Column meanings and the tier bands are at the top of `catalog/catalog.md`; the live site is https://ryokancatalog.com, and any row's full record is `https://ryokancatalog.com/api/inn/<slug>.json`.*
+*Japan Trip Kit · the rows of `catalog/catalog.md` that sit in **Hakone/Fuji/Izu** (Kanagawa, Hakone, Shizuoka, Yamanashi). 36 inns, in the catalogue's own order — best first. This is the whole catalogue for this region, not the kit's shortlist: it includes the inns the shortlist leaves out on price, on score or by name, which is what makes it the place to look when the shortlist has no answer for a stop. The shortlist for the same ground is `stays/hakone-izu-fuji.md`. Column meanings and the tier bands are at the top of `catalog/catalog.md`; the live site is https://ryokancatalog.com, and any row's full record is `https://ryokancatalog.com/api/inn/<slug>.json`.*
 
 | Inn | Where | Region | Tier | Score | Food | Bath | Svc | Room | Place | Rooms | In-room onsen | Ikyu /5 | slug |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Asaba | Shuzenji, Shizuoka | Chubu | S | 9.4 | 5 | 4.5 | 4.5 | 4.5 | 5 | 12 | Some | 4.77 | asaba |
+| Okuyugawara Yui | Okuyugawara, Kanagawa | Hakone | A | 8.6 | 4.5 | 5 | 5 | 4.5 | 4.5 | 7 | Yes | 4.88 | okuyugawara-yui |
 | Hakone Suishoen | Hakone, Kanagawa | Kanto | A | 8.2 | 4 | 4 | 4.5 | 4 | 4 | 23 | Yes (open-air) | 4.52 | hakone-suishoen |
 | Yama no Chaya | Hakone, Kanagawa | Kanto | A | 8.2 | 4.5 | 4.5 | 4.5 | 4 | 3.5 |  | Yes | 4.6 | yama-no-chaya |
 | Fuji Seiran | Cape Osezaki, Izu, Shizuoka | Chubu | A | 8.1 | 5 | 3.5 | 4 | 4 | 4.5 | 5 | Yes |  | fuji-seiran |

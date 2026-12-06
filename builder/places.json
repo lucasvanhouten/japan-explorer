@@ -1766,6 +1766,26 @@
   ]
  },
  {
+  "loc": "tokachigawa",
+  "name": "Tokachigawa",
+  "kind": "onsen-town",
+  "base": false,
+  "ideal": [
+   1,
+   1
+  ],
+  "minimum": 1,
+  "region": "hokkaido",
+  "card": "Hokkaido",
+  "primary": false,
+  "default": 1,
+  "shortlist_only": "Tokachigawa Moor Onsen Seijyakubo",
+  "label": "Tokachigawa Onsen",
+  "lat": 42.932,
+  "lng": 143.3,
+  "spines": []
+ },
+ {
   "loc": "tokyo",
   "name": "Tokyo",
   "kind": "city",

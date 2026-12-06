@@ -11,8 +11,9 @@
 - **The Fuji lakes** (`fuji-lakes`), 2h — Kawaguchiko and Yamanaka, where the mountain is actually in the window; led by **Gora Kadan Fuji** and **Fufu Kawaguchiko**. Clearest on a cold winter morning, never guaranteed.
 - **The snow country** (`snow-country`), 1h45 / 1h40 direct on the bullet train — Echigo-Yuzawa and Minakami, villages buried to the first floor, outdoor baths in falling snow.
 
-## The inns — 26 within reach
+## The inns — 27 within reach
 
+- `okuyugawara-yui` · Okuyugawara Yui · A 8.6 · bath yes · $1180–1900 · [book on Ikyu](https://www.ikyu.com/en-us/00001700/) · 1h15/0 from Tokyo
 - `fuefukigawa-onsen-zabou` · Fuefukigawa Onsen Zabou · B 7.5 · bath yes · $450–650 · [book on Ikyu](https://www.ikyu.com/en-us/00001645/) · 1h30/0 from Tokyo
 - `bettei-senjuan` · Bettei Senjuan editor's pick · A 8.7 · bath some · $550–750 · [book on Ikyu](https://www.ikyu.com/en-us/00000604/) · 1h40/0 from Tokyo
 - `asaba` · Asaba editor's pick · S 9.4 · bath some · $1100–1600 · [book on Ikyu](https://www.ikyu.com/en-us/00002155/) · 1h45/0 from Tokyo

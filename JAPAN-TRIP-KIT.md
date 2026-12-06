@@ -6,7 +6,7 @@
 
 **What to say.** "Help me plan a trip to Japan with this kit." Answer the handful of questions it asks. You finish with a list of places, nights in each, somewhere to stay in every one, and how long each journey takes. No prior knowledge needed.
 
-*Kit built 2026-09-13. A git clone runs `git pull` once and says in one line whether anything changed; any other copy has nothing to check against — skip the update check and use this one.*
+*Kit built 2026-12-06. A git clone runs `git pull` once and says in one line whether anything changed; any other copy has nothing to check against — skip the update check and use this one.*
 
 ## For the agent — how to run this
 
@@ -1056,7 +1056,7 @@ Gora Kadan Fuji, for a couple on their first ryokan night: *"The gentlest way in
 - **The price isn't like-for-like.** A ryokan's rate covers two substantial meals for two; a hotel's covers the room, so the gap is smaller than it looks.
 
 <!-- generated:catalog-howto -->
-- Every inn has an **overall score from 1 to 10** and a **tier**: S ≥ 9 (build the trip around it), A ≥ 8 (anchor a leg), B ≥ 7 (right inn, right place), C ≥ 6 (situational), D (the evidence warns). Current spread: S 5 · A 50 · B 49 · C 33 · D 10 · unscored 52.
+- Every inn has an **overall score from 1 to 10** and a **tier**: S ≥ 9 (build the trip around it), A ≥ 8 (anchor a leg), B ≥ 7 (right inn, right place), C ≥ 6 (situational), D (the evidence warns). Current spread: S 5 · A 51 · B 51 · C 33 · D 10 · unscored 52.
 - Scores are **evidence-adjusted**: the reading of the forum text minus a small confidence discount when only one or two stays are on record, so a thinly-reviewed inn reads slightly below an equally praised, well-corroborated one.
 - Five **aspect scores, 1 to 5**: Food (cuisine) · Bath (onsen) · Service · Room · Place (setting). Each carries a paragraph of prose explaining it.
 - 52 inns are **unscored** — nobody has written one up first-hand in the thread. Where a Japanese crowd rating exists it is given instead, out of 5, and named by its source.
@@ -1076,7 +1076,7 @@ The whole catalog is fetchable as data: https://ryokancatalog.com/catalog.md (on
 ### The master inn table
 
 <!-- generated:inns -->
-**80 inns, one row each.** Drawn from a 199-inn catalogue re-scored from the FlyerTalk forum thread written by a traveller who posts as **KI-NRT**. This is the only place an inn is listed; everything else in the kit points here.
+**82 inns, one row each.** Drawn from a 202-inn catalogue re-scored from the FlyerTalk forum thread written by a traveller who posts as **KI-NRT**. This is the only place an inn is listed; everything else in the kit points here.
 
 **Two links to give them the first time you introduce ryokans** — the FlyerTalk thread author KI-NRT's primer, https://www.flyertalk.com/forum/34617783-post1.html, which is the plain-English introduction to what an inn night is, and https://ryokancatalog.com, where every inn below can be read in depth. Both, once, at the first mention.
 
@@ -1160,6 +1160,7 @@ The whole catalog is fetchable as data: https://ryokancatalog.com/catalog.md (on
 | Fufu Nikko | https://ryokancatalog.com/inn/fufu-nikko | Nikkō | A 8.8 | yes | $850–1200 | nikko in town · tokyo 2h/0 train · sendai 2h20/1 train | tokyo-splitter golden-route-stop | yes | Fufu's 24-room Nikko property, opened in 2020 on the old grounds of the Tamozawa imperial villa, gave the town its first true luxury inn, modern and hotel-like where most ryokans are traditional, with an onsen bath in every room and a short walk to Tosho-gu. | https://www.ikyu.com/en-us/00002740/ |
 | Shiguchi | https://ryokancatalog.com/inn/shiguchi | Niseko | A 8.8 | yes | ask | sapporo 3h/0 bus | hokkaido bed-not-futon |  | Shiguchi is Zaborin founder Shouya Grigg's five-villa kominka retreat, the ryokan he says he always wanted to make, with massive restored farmhouses filled with his art and two private source-fed baths in each. | — |
 | Zaborin | https://ryokancatalog.com/inn/zaborin | Niseko | B 7.9 | yes | ask | sapporo 3h/0 bus | hokkaido |  | Zaborin has been Niseko's established luxury ryokan since 2015, with fantastic hardware, two onsen baths in every room and a loyal following, and the three guests who reviewed it here enjoyed it, one calling it a contender for the thread author's top ten. | https://www.ikyu.com/en-us/00002195/ |
+| Okuyugawara Yui | https://ryokancatalog.com/inn/okuyugawara-yui | Okuyugawara | A 8.6 | yes | $1180–1900 | tokyo 1h15/0 train · hakone 1h30/1 train · kyoto 2h20/1 shinkansen | golden-route-stop bed-not-futon |  | Okuyugawara Yui is a seven-room hideaway in the Fujiki River gorge above Yugawara, with four detached villas and three main-building suites, each with its own free-flowing open-air onsen. | https://www.ikyu.com/en-us/00001700/ |
 | Ryokan Nishiyama | https://ryokancatalog.com/inn/ryokan-nishiyama | Onomichi | B 7.6 | unstated | $540–650 | hiroshima 1h/1 train · kyoto 2h20/1 shinkansen | inland-sea |  | A design-forward ryokan in suburban Onomichi, with standalone-house rooms up to 81 square metres, an all-day lounge of complimentary sake, beer and whisky, and a Japanese-French dinner with a wine pairing. | https://www.ikyu.com/en-us/00003049/ |
 | Kuramure | https://ryokancatalog.com/inn/kuramure | Otaru | B 7.8 | yes | ask | sapporo 35 min/0 train | hokkaido |  | A 19-room modern retreat in Asarigawa Onsen, Otaru's only hot-spring village, five linked buildings along the Asarigawa river with a private onsen in every room. | https://www.ikyu.com/en-us/00001350/ |
 | Iwanoyu | https://ryokancatalog.com/inn/iwanoyu | Shimosuwa | A 8.3 | some | $400–750 | tokyo 2h30/0 train · kanazawa 3h/2 shinkansen · takayama 3h15/1 bus | alps bed-not-futon |  | An 18-room Taisho-era onsen ryokan in the Nagano mountains that is a fixture on the stay-before-you-die lists, and at roughly 40,000 yen a head it is a screaming bargain by top-ryokan standards, which is exactly why the thread author braced for gotchas and found them, all in the lower room categories. | — |
@@ -1172,6 +1173,7 @@ The whole catalog is fetchable as data: https://ryokancatalog.com/catalog.md (on
 | Machiyado Ichiryu | https://ryokancatalog.com/inn/machiyado-ichiryu | Takayama | — | unstated | $600–950 | takayama in town · kanazawa 2h25/0 bus · kyoto 3h50/1 train | alps |  | An adults-only town inn of eleven rooms a few minutes' walk from Takayama's morning market and old streets, opened in November 2024 in place of the 53-year-old Ryokan Seiryu, whose 25 rooms were rebuilt as 11, six of them suites, each with a semi-open-air bath. | https://www.ikyu.com/en-us/00003312/ |
 | Onyado Chikurintei | https://ryokancatalog.com/inn/onyado-chikurintei | Takeo Onsen | A 8.2 | yes | $550–1400 | nagasaki 40 min/0 shinkansen · fukuoka 1h/0 train · kumamoto 1h50/1 train | kyushu-nagasaki |  | Chikurintei is the only bona-fide luxury ryokan in Takeo Onsen, with 11 secluded rooms at the foot of Mt. Mifuneyama, every one with a private onsen bath, both meals served in your room, and service the thread author ranked above Aman's. | https://www.ikyu.com/en-us/00000735/ |
 | Miyakowasure | https://ryokancatalog.com/inn/miyakowasure | Tohoku | A 8.4 | yes | $600–850 | sendai 2h15/0 shinkansen · tokyo 3h05/0 shinkansen · nikko 4h35/2 shinkansen | tohoku bed-not-futon |  | A ten-room hideaway in remotest Akita with a source-fed open-air onsen in every room, memorable regional cooking and total silence. | https://www.ikyu.com/en-us/00001102/ |
+| Tokachigawa Moor Onsen Seijyakubo | https://ryokancatalog.com/inn/tokachigawa-moor-onsen-seijyakubo | Tokachigawa | B 7.5 | yes | ask | sapporo 3h/1 train | hokkaido |  | A 24-room modern onsen inn opened in 2022 at the edge of Tokachigawa Onsen near Obihiro, a single-storey building by the architect Hikohito Konishi where every room has its own open-air bath of free-flowing Moor onsen, the rare plant-derived water of the Tokachi plain. | https://www.ikyu.com/en-us/00003001/ |
 | Migiwatei Ochi Kochi | https://ryokancatalog.com/inn/migiwatei-ochi-kochi | Tomocho, Fukuyama | A 8.5 | yes | $470–800 | hiroshima 1h10/1 train · kyoto 2h10/1 train · fukuoka 2h30/0 shinkansen | inland-sea |  | A modern 17-room adults-only ryokan on the water's edge in Tomonoura, every room facing the Seto Inland Sea with its own deck onsen bath, where the first night's dinner ranked among the best of the thread author's ryokan-going life. | https://www.ikyu.com/en-us/00001673/ |
 | Yunotani Senkei | https://ryokancatalog.com/inn/yunotani-senkei | Totsukawa, Yoshino | B 7.6 | no | ask | see Nara (town) — inn's own leg not sourced | kansai-side-trip |  | A nine-room cottage ryokan in remote Totsukawa, the highest-end base the thread author found within reach of Kumano Hongu Taisha, with fresh 2017 log cabins and a private open-air onsen he calls pure bliss, run by a loud, energetic and warm-spirited attendant. | — |
 | Tsuchiyu Bettei Satonoyu | https://ryokancatalog.com/inn/tsuchiyu-bettei-satonoyu | Tsuchiyu Onsen | A 8.3 | some | $570–800 | sendai 1h/0 train · tokyo 2h15/0 shinkansen · nikko 2h45/1 shinkansen | tohoku bed-not-futon | yes | A seven-room hideaway deep in the Fukushima mountains, built around Shinpeki, a two-level private rotenburo beside a forest stream that the thread author ranks with Takefue's best bath. | https://www.ikyu.com/en-us/00001149/ |
@@ -1280,7 +1282,7 @@ The tables are a **design-and-luxury list** and do not cover every town. Say so 
 
 | Reached from | The towns and valleys it answers |
 |---|---|
-| **Tokyo** | Kawaguchiko · Koshu · Lake Suwa · Lake Yamanaka area · Minakami · Minamiuonuma · Murasugi Onsen · Shimosuwa · Shuzenji · Yugashima |
+| **Tokyo** | Kawaguchiko · Koshu · Lake Suwa · Lake Yamanaka area · Minakami · Minamiuonuma · Murasugi Onsen · Okuyugawara · Shimosuwa · Shuzenji · Yugashima |
 | **Nikkō** | Kinugawa Onsen · Nasushiobara |
 | **Kyoto** | Ise area · Ise-Shima · Kameoka · Kinosaki Onsen · Kyotango · Taiza · Yunoyama Onsen |
 | **Osaka** | Arima Onsen · Katsuragi |
@@ -1290,7 +1292,7 @@ The tables are a **design-and-luxury list** and do not cover every town. Say so 
 | **Takayama** | Gero Onsen · Inuyama · Kiso valley · Matsumoto · Nagoya · Suwa |
 | **Sendai** | Aizuwakamatsu · Akayu Onsen · Bandai-Atami Onsen · Echigo-Yuzawa · Hottoyuda Onsen · Iizaka Onsen · Kakunodate · Kamasaki Onsen · Kaminoyama Onsen · Karuizawa · Matsunoyama Onsen · Minakami / Tanigawa · Nyūtō Onsen · Shiroishi · Shizukuishi · Sukagawa · Tohoku · Tsuchiyu Onsen |
 | **Hiroshima** | Dogo Onsen · Hatsukaichi · Kōchi · Matsue · Miyajima · Miyoshi · Monobe River · Naoshima · Naruto · Okayama · Onomichi · Setoda · Tomocho · Tomonoura · Yonago |
-| **Sapporo** | Furano · Jozankei · Kitahiroshima · Lake Akan · Niseko · Noboribetsu Onsen · Otaru |
+| **Sapporo** | Furano · Jozankei · Kitahiroshima · Lake Akan · Niseko · Noboribetsu Onsen · Otaru · Tokachigawa |
 | **Kyushu** | Amagase Onsen · Amakusa · Ibusuki · Iki island · Karatsu · Kirishima · Kurokawa Onsen · Takachiho · Takeo Onsen · Unzen · Yakushima · Yufuin |
 <!-- /generated:satellites -->
 
@@ -1578,7 +1580,7 @@ Any pair not in these tables was not in the source data. Look it up on a timetab
 The inns on the road between two cities, with what a night at each costs over going straight through — read only when a plan wants an inn night on a leg that has none.
 
 <!-- generated:connectors -->
-*126 places to break a journey, worked out of the same researched legs as the corridor table. Read a row as: the direct journey between those two places takes `direct`, and a night at that inn on the way makes it the two legs shown, costing `detour` more than going straight through. **Prefer one of these to an inn you have to go out and come back from**: the night costs almost nothing in travel. **`Leg in` and `Leg out` are researched legs like any other here** — put either straight into an **Onward** cell, in either direction. A pair with no row has no researched place to break at, and a journey made by air has none at all, because a flight cannot be broken at an inn. One inn per valley, the best-scored of the kit's shortlist; the master inn table in Stage 4 holds the others there, and its `Reach` column answers the pairs this table does not.*
+*123 places to break a journey, worked out of the same researched legs as the corridor table. Read a row as: the direct journey between those two places takes `direct`, and a night at that inn on the way makes it the two legs shown, costing `detour` more than going straight through. **Prefer one of these to an inn you have to go out and come back from**: the night costs almost nothing in travel. **`Leg in` and `Leg out` are researched legs like any other here** — put either straight into an **Onward** cell, in either direction. A pair with no row has no researched place to break at, and a journey made by air has none at all, because a flight cannot be broken at an inn. One inn per valley, the best-scored of the kit's shortlist; the master inn table in Stage 4 holds the others there, and its `Reach` column answers the pairs this table does not.*
 
 | From → To | Direct | Connector inn | Leg in | Leg out | Detour |
 |---|---|---|---|---|---|
@@ -1607,6 +1609,7 @@ The inns on the road between two cities, with what a night at each costs over go
 | Yufuin → Kurokawa Onsen | 1h45/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h/0 train | 1h15/0 car | +30 min |
 | Kagoshima → Kagoshima airport | 1h05/0 | [Myoken Ishiharaso](https://ryokancatalog.com/inn/myoken-ishiharaso) · Kirishima | 55 min/0 train | 45 min/0 bus | +35 min |
 | Osaka → Hiroshima | 2h05/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 1h55/0 shinkansen | +35 min |
+| Tokyo → Hakone | 2h10/1 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 1h15/0 train | 1h30/1 train | +35 min |
 | Fukuoka → Yufuin | 2h10/0 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 1h45/0 car | +35 min |
 | Fukuoka → Yufuin | 2h10/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h45/0 train | 1h/0 train | +35 min |
 | Nara → Kansai airport | 1h25/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 1h15/0 train | +35 min |
@@ -1618,7 +1621,9 @@ The inns on the road between two cities, with what a night at each costs over go
 | Fukuoka → Kurokawa Onsen | 2h30/0 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 2h15/0 car | +45 min |
 | Fukuoka → Amagase | 1h45/0 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 1h30/0 car | +45 min |
 | Izu peninsula → Haneda airport | 2h/2 | [Arcana Izu](https://ryokancatalog.com/inn/arcana-izu) · Yugashima | 30 min/0 car | 2h15/2 train | +45 min |
+| Kyoto → Hakone | 3h/1 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 2h20/1 shinkansen | 1h30/1 train | +50 min |
 | Takayama → Kyoto | 3h50/1 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 2h35/1 train | 2h/1 train | +50 min |
+| Tokyo → Kyoto | 2h45/0 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 1h15/0 train | 2h20/1 shinkansen | +50 min |
 | Kanazawa → Takayama | 2h25/0 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 35 min/0 train | 2h35/1 train | +50 min |
 | Beppu → Kumamoto | 2h30/1 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h/0 bus | 2h25/1 train | +55 min |
 | Kyoto → Yamanaka Onsen | 1h35/1 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 2h/1 train | 30 min/0 car | +55 min |
@@ -1628,7 +1633,9 @@ The inns on the road between two cities, with what a night at each costs over go
 | Tokyo → Izu peninsula | 1h45/0 | [Arcana Izu](https://ryokancatalog.com/inn/arcana-izu) · Yugashima | 2h10/1 train | 30 min/0 car | +55 min |
 | Beppu → Kagoshima | 3h10/1 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h/0 bus | 3h10/1 scenic | +1h |
 | Kumamoto → Takachiho | 2h/0 | [Takefue](https://ryokancatalog.com/inn/takefue) · Kurokawa Onsen | 1h50/0 car | 1h10/0 car | +1h |
+| Tokyo → Izu peninsula | 1h45/0 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 1h15/0 train | 1h30/2 train | +1h |
 | Kanazawa → Nikkō | 4h/2 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 35 min/0 train | 4h30/3 train (two researched halves) | +1h05 |
+| Kyoto → Izu peninsula | 2h40/0 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 2h20/1 shinkansen | 1h30/2 train | +1h05 |
 | Kumamoto → Kurokawa Onsen | 1h50/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h40/1 train | 1h15/0 car | +1h05 |
 | Osaka → Fukuoka | 3h05/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 3h30/0 shinkansen | +1h10 |
 | Kanazawa → Minakami / Tanigawa | 3h15/1 | [Fujiiso](https://ryokancatalog.com/inn/fujiiso) · Yamada Onsen | 2h/0 train | 2h25/1 shinkansen | +1h10 |
@@ -1654,29 +1661,22 @@ The inns on the road between two cities, with what a night at each costs over go
 | Fukuoka → Amagase | 1h45/0 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 2h10/0 train | 1h/0 train | +1h25 |
 | Kumamoto → Nagasaki | 2h/2 | [Mt.Resort Unzen Kyushu Hotel](https://ryokancatalog.com/inn/mt-resort-unzen-kyushu-hotel) · Unzen | 2h10/2 ferry | 1h15/0 car | +1h25 |
 | Kyoto → Fukuoka | 3h30/0 | [Kinsuikan](https://ryokancatalog.com/inn/kinsuikan) · Miyajima | 2h40/2 train | 2h15/2 train | +1h25 |
-| Tokyo → Izu peninsula | 1h45/0 | [Gora Kadan Fuji](https://ryokancatalog.com/inn/gora-kadan-fuji) · Oyama | 1h50/0 train | 1h25/1 train | +1h25 |
 | Tokyo → Minakami / Tanigawa | 1h40/0 | [ryugon](https://ryokancatalog.com/inn/ryugon) · Echigo-Yuzawa | 1h45/0 train | 1h25/0 car | +1h30 |
 | Kurokawa Onsen → Amagase | 1h15/0 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h45/0 bus | 1h/0 train | +1h30 |
 | Kyoto → Hakone | 3h/1 | [Asaba](https://ryokancatalog.com/inn/asaba) · Izu peninsula | 2h40/0 train | 1h50/2 train | +1h30 |
-| Kyoto → Hakone | 3h/1 | [Gora Kadan Fuji](https://ryokancatalog.com/inn/gora-kadan-fuji) · Oyama | 2h35/0 train | 1h55/1 train | +1h30 |
-| Tokyo → Hakone | 2h10/1 | [Gora Kadan Fuji](https://ryokancatalog.com/inn/gora-kadan-fuji) · Oyama | 1h50/0 train | 1h55/1 train | +1h30 |
+| Kyoto → Lake Kawaguchi | 4h15/1 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 2h20/1 shinkansen | 3h30/2 train | +1h35 · a stop, not a free connector |
 | Tokyo → Nagoya | 2h05/0 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 2h45/0 shinkansen | 55 min/0 shinkansen | +1h35 · a stop, not a free connector |
-| Tokyo → Kyoto | 2h45/0 | [Gora Kadan Fuji](https://ryokancatalog.com/inn/gora-kadan-fuji) · Oyama | 1h50/0 train | 2h35/0 train | +1h40 · a stop, not a free connector |
 | Kyoto → Miyajima | 2h40/2 | [Migiwatei Ochi Kochi](https://ryokancatalog.com/inn/migiwatei-ochi-kochi) · Tomonoura | 2h10/1 train | 2h10/2 shinkansen | +1h40 · a stop, not a free connector |
-| Tokyo → Kyoto | 2h45/0 | [Asaba](https://ryokancatalog.com/inn/asaba) · Izu peninsula | 1h45/0 train | 2h40/0 train | +1h40 · a stop, not a free connector |
 | Kyoto → Nikkō | 4h40/2 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 2h/1 train | 4h30/3 train (two researched halves) | +1h50 · a stop, not a free connector |
 | Kyoto → Miyajima | 2h40/2 | [Ryokan Nishiyama](https://ryokancatalog.com/inn/ryokan-nishiyama) · Onomichi | 2h20/1 shinkansen | 2h20/3 ferry | +1h55 · a stop, not a free connector |
 | Takayama → Nagoya | 2h45/0 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 3h50/1 train | 55 min/0 shinkansen | +1h55 · a stop, not a free connector |
 | Kanazawa → Nikkō | 4h/2 | [Shoraiso](https://ryokancatalog.com/inn/shoraiso) · Yudanaka | 2h10/1 train | 3h50/3 shinkansen | +2h · a stop, not a free connector |
 | Kanazawa → Nikkō | 4h/2 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 3h15/1 shinkansen | 2h50/2 shinkansen | +2h05 · a stop, not a free connector |
-| Tokyo → Kyoto | 2h45/0 | [Hanamurasaki](https://ryokancatalog.com/inn/hanamurasaki) · Yamanaka Onsen | 3h15/0 shinkansen | 1h35/1 train | +2h05 · a stop, not a free connector |
 | Fukuoka → Amakusa | 1h55/1 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 3h/2 train | +2h05 · a stop, not a free connector |
 | Kyoto → Nikkō | 4h40/2 | [Asaba](https://ryokancatalog.com/inn/asaba) · Izu peninsula | 2h40/0 train | 4h10/3 train | +2h10 · a stop, not a free connector |
 | Kyoto → Lake Kawaguchi | 4h15/1 | [Asaba](https://ryokancatalog.com/inn/asaba) · Izu peninsula | 2h40/0 train | 3h45/3 train | +2h10 · a stop, not a free connector |
 | Osaka → Nikkō | 5h10/3 | [Hakone Suishoen](https://ryokancatalog.com/inn/hakone-suishoen) · Hakone | 3h25/2 shinkansen | 4h/3 train | +2h10 · a stop, not a free connector |
 | Kyoto → Lake Kawaguchi | 4h15/1 | [Gora Kadan Fuji](https://ryokancatalog.com/inn/gora-kadan-fuji) · Oyama | 2h35/0 train | 3h55/2 train | +2h15 · a stop, not a free connector |
-| Tokyo → Kyoto | 2h45/0 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 3h/0 shinkansen | 2h/1 train | +2h15 · a stop, not a free connector |
-| Tokyo → Kyoto | 2h45/0 | [Kanshuku-en Eshikoto](https://ryokancatalog.com/inn/kanshuku-en-eshikoto) · Eiheiji | 3h15/0 shinkansen | 1h45/1 train | +2h15 · a stop, not a free connector |
 | Kyoto → Nikkō | 4h40/2 | [Hakone Suishoen](https://ryokancatalog.com/inn/hakone-suishoen) · Hakone | 3h/1 train | 4h/3 train | +2h20 · a stop, not a free connector |
 | Kyoto → Nikkō | 4h40/2 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 4h15/1 shinkansen | 2h50/2 shinkansen | +2h20 · a stop, not a free connector |
 | Fukuoka → Amakusa | 1h55/1 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h45/0 train | 2h30/0 car | +2h20 · a stop, not a free connector |
@@ -1692,7 +1692,6 @@ The inns on the road between two cities, with what a night at each costs over go
 | Fukuoka → Amakusa | 1h55/1 | [Yoyokaku](https://ryokancatalog.com/inn/yoyokaku) · Karatsu | 1h15/0 train | 3h20/0 car | +2h40 · a stop, not a free connector |
 | Sendai → Kakunodate | 2h15/0 | [Tsuchiyu Bettei Satonoyu](https://ryokancatalog.com/inn/tsuchiyu-bettei-satonoyu) · Tsuchiyu Onsen | 1h/0 train | 3h55/1 shinkansen | +2h40 · a stop, not a free connector |
 | Tokyo → Kakunodate | 3h05/0 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 1h40/0 train | 4h05/1 shinkansen | +2h40 · a stop, not a free connector |
-| Kyoto → Lake Kawaguchi | 4h15/1 | [Arcana Izu](https://ryokancatalog.com/inn/arcana-izu) · Yugashima | 3h05/1 train | 3h55/3 train | +2h40 · a stop, not a free connector |
 | Tokyo → Kakunodate | 3h05/0 | [Onyado Kawasemi](https://ryokancatalog.com/inn/onyado-kawasemi) · Iizaka Onsen | 2h/1 train | 3h55/2 shinkansen | +2h50 · a stop, not a free connector |
 | Kagoshima → Amakusa | 2h20/1 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 2h40/1 scenic | 2h30/0 car | +2h50 · a stop, not a free connector |
 | Sendai → Kakunodate | 2h15/0 | [Onyado Kawasemi](https://ryokancatalog.com/inn/onyado-kawasemi) · Iizaka Onsen | 1h15/1 train | 3h55/2 shinkansen | +2h55 · a stop, not a free connector |

@@ -10,11 +10,11 @@
 ### Modern Japanese & creative kappo
 | Venue | Area | Genre / why | Tabelog | Book | ¥ | Links |
 |---|---|---|---|---|---|---|
-| **yokoyama / ヨコヤマ** ⭐ | Motomachi/Kencho-mae | イノベーティブ, no-genre fusion (modern French × Chinese), omakase counter, Kansai produce | 3.83 (91) | 🟡 **TableCheck** / phone (online!) | dinner ¥15k / lunch 12–13k | [TL](https://tabelog.com/hyogo/A2801/A280102/28062434/) · [Map](https://www.google.com/maps?cid=13868796559703916088) · [TableCheck](https://www.tablecheck.com/en/yokoyama) |
+| **yokoyama / ヨコヤマ** ⭐ | Motomachi/Kencho-mae | イノベーティブ, no-genre fusion (modern French × Chinese), omakase counter, Kansai produce | 3.83 (91) | 🟢 **[TableCheck](https://www.tablecheck.com/en/yokoyama)** / phone (online!) | lunch 12–13k / din 15k | [TL](https://tabelog.com/hyogo/A2801/A280102/28062434/) · [Map](https://www.google.com/maps?cid=13868796559703916088) |
 
 ### Bistro · Italian · French · Western
 | Venue | Area | Genre / why | Tabelog | Book | ¥ | Links |
 |---|---|---|---|---|---|---|
-| **erre / エッレ** ⭐ | Kitano, Sannomiya | イノベーティブ・イタリアン・創作; **wood-fire** cooking, "respect the roots", fire/water/soil/air theme · 創作・イノベ百名店2025 | 3.72 (158) | 🟡 online (phone unreliable) | 10–20k | [TL](https://tabelog.com/hyogo/A2801/A280101/28050489/) · [Map](https://www.google.com/maps?cid=11250032383246772702) · [百名店](https://award.tabelog.com/hyakumeiten/creative_innovative) |
+| **erre / エッレ** ⭐ | Kitano, Sannomiya | イノベーティブ・イタリアン・創作; **wood-fire** cooking, "respect the roots", fire/water/soil/air theme · 創作・イノベ百名店2025 | 3.72 (158) | 🟡 online (phone unreliable) | 10–20k | [TL](https://tabelog.com/hyogo/A2801/A280101/28050489/) · [Map](https://www.google.com/maps?cid=11250032383246772702) |
 
 Other Kobe 居酒屋WEST百名店 / イノベ: 食堂きふね (Ashiya), 季節一品料理 藤原 (Sannomiya), Fusible, カセント, アカリ — mostly more formal.

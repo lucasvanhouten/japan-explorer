@@ -1,10 +1,10 @@
 {
  "_meta": {
-  "generated_by": "ryokans/build_agent_surface.py — GENERATED, do not edit",
+  "generated_by": "catalog/build_agent_surface.py — GENERATED, do not edit",
   "site": "https://ryokancatalog.com",
-  "as_of": "2026-09-07",
-  "count": 199,
-  "src_sha": "aca541190ec170b3af427d5b4762abf4fe2ca466834b57e56491102142049e40",
+  "as_of": "2026-12-04",
+  "count": 202,
+  "src_sha": "550be23b5a1f0135ed3a5a910612f21ac614df897bce6932a514688f05657e59",
   "score_scale": "1-10 overall (evidence-adjusted), 1-5 per aspect",
   "source": "KI-NRT's FlyerTalk 'Japan Luxury Ryokans' thread + TripAdvisor + Japanese booking sites"
  },
@@ -3259,6 +3259,139 @@
     ]
    },
    "as_of": "2026-09-07"
+  },
+  {
+   "slug": "okuyugawara-yui",
+   "name": "Okuyugawara Yui",
+   "url": "https://ryokancatalog.com/inn/okuyugawara-yui",
+   "location": "Okuyugawara",
+   "prefecture": "Kanagawa",
+   "region": "Hakone",
+   "geo": {
+    "lat": 35.1629,
+    "lng": 139.0578
+   },
+   "tier": "A",
+   "score": 8.6,
+   "score_scale": "1-10",
+   "unscored": false,
+   "confidence": "low",
+   "evidence": {
+    "units": 2,
+    "op_stays": 1,
+    "member_stays": 0
+   },
+   "kinrt_rank_claim": null,
+   "rooms": 7,
+   "property_type": "Onsen ryokan",
+   "style": "Riverside onsen villas",
+   "features": {
+    "in_room_onsen": "Yes",
+    "meals_in_room": "No"
+   },
+   "summary": "Okuyugawara Yui is a seven-room hideaway in the Fujiki River gorge above Yugawara, with four detached villas and three main-building suites, each with its own free-flowing open-air onsen. KI-NRT calls it among the best onsen ryokans in Japan for its sublime river-view baths, an okami whose hospitality outshines most owner-run inns and excellent kaiseki. The inn cut from 11 rooms to seven and renovated the main building in May 2026, so older reviews describe a different property.",
+   "aspect_scale": "1-5",
+   "aspects": {
+    "cuisine": {
+     "label": "Food",
+     "score": 4.5,
+     "text": "Dinner is seasonal kaiseki in a private or semi-private dining room, and KI-NRT calls it excellent, nicely executed and beautifully presented if not especially imaginative. The matsutake dobin mushi beat most versions he has had, and the hoba miso-yaki with sea urchin, tiger prawn and cod milt was a standout. Breakfast nearly tops dinner, with superb condiments and the owner's own Minamiuonuma rice. The one miss was a tonkatsu beef substitute."
+    },
+    "onsen": {
+     "label": "Bath",
+     "score": 5.0,
+     "text": "Every room has its own open-air onsen fed straight from the source, a sodium and calcium chloride-sulfate spring that flows through without recirculation or filtration, and there is no communal bath. KI-NRT calls Shiyu's river-view rotenburo sublime, roomy enough for two, with the waterfalls close up and glass doors to close on cold nights. The main-building rooms add a private sauna and cold plunge, and Ikyu guests rate the baths 4.96."
+    },
+    "service": {
+     "label": "Service",
+     "score": 5.0,
+     "text": "The okami, Tomomi Kagaya, a former professional marathon runner, served KI-NRT's dinner herself, and he puts her warmth above the vast majority of owner-okami he has met. After a piping fault forced her to cancel his first booking, she apologized again at checkout and put the evening's sake on the house, and a birthday plate appeared without being asked for. Her team is equally warm, with two multilingual staff for foreign guests."
+    },
+    "room": {
+     "label": "Room",
+     "score": 4.5,
+     "text": "Since May 2026 there are seven suites, four detached villas of 100 to 155 m² and three renovated main-building rooms, and every one has its own onsen (Suirin, the largest, is the only room open to children). KI-NRT's Shiyu villa has a living room, a sunken-table dining area, a footbath deck, two bedrooms and a home theater, and his wife loved it. A second toilet and fewer stairs would have made it perfect."
+    },
+    "setting": {
+     "label": "Place",
+     "score": 4.5,
+     "text": "Yui sits alone up the Fujiki River valley, a steep walk of 40 minutes or more above Yugawara's onsen town, and every room faces the clear river, its terraced waterfalls and a wooded ravine wall. Hardly any cars come this far, and Cafe Haku next door is about the only neighbor. Lake Ashi is about 20 minutes away by car and Atami 15, so Hakone and Atami make easy day trips."
+    }
+   },
+   "transit": {
+    "cities": [
+     {
+      "city": "Tokyo",
+      "hours": 1.25,
+      "time": "1h15",
+      "transfers": 0,
+      "estimated": false,
+      "text": "Reverse of: JR Ltd Exp 'Odoriko' Tokyo→Yugawara (~70 min, one seat), then a short taxi up Mt. Wakakusa to the inn."
+     },
+     {
+      "city": "Kyoto",
+      "hours": 2.3,
+      "time": "2h20",
+      "transfers": 1,
+      "estimated": false,
+      "text": "Reverse of: Tōkaidō line Yugawara→Atami (~7 min, one stop), then 'Hikari' Atami→Kyoto (~1h57; 'Nozomi' skips Atami). ~2h20, one change at Atami."
+     }
+    ],
+    "note": ""
+   },
+   "photos": [
+    {
+     "url": "/img/yui-0-043b30ae.jpg",
+     "tag": "bath",
+     "width": 400,
+     "height": 266
+    },
+    {
+     "url": "/img/yui-1-a2eca61c.jpg",
+     "tag": "setting",
+     "width": 400,
+     "height": 266
+    },
+    {
+     "url": "/img/yui-2-0cdf82a9.jpg",
+     "tag": "room",
+     "width": 400,
+     "height": 266
+    },
+    {
+     "url": "/img/yui-3-12ad7b69.jpg",
+     "tag": "room",
+     "width": 400,
+     "height": 300
+    },
+    {
+     "url": "/img/yui-4-41ca9cbc.jpg",
+     "tag": "food",
+     "width": 400,
+     "height": 366
+    }
+   ],
+   "links": {
+    "website": "https://okuyugawara.jp/en/",
+    "map": "https://www.google.com/maps?cid=8470626712096617604",
+    "jp_site": {
+     "source": "Ikyu",
+     "score": 4.88,
+     "reviews": 26,
+     "url": "https://www.ikyu.com/00001700/review/",
+     "as_of": "2026-10-26"
+    },
+    "flyertalk_reviews": [
+     {
+      "post": 832,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/37986896-post832.html"
+     }
+    ],
+    "flyertalk_discussion": [],
+    "tripadvisor": []
+   },
+   "as_of": "2026-10-26"
   },
   {
    "slug": "soneka",
@@ -6689,9 +6822,9 @@
    "unscored": false,
    "confidence": "med",
    "evidence": {
-    "units": 3,
+    "units": 4,
     "op_stays": 1,
-    "member_stays": 1
+    "member_stays": 2
    },
    "kinrt_rank_claim": null,
    "rooms": 26,
@@ -6701,33 +6834,33 @@
     "in_room_onsen": "Yes",
     "meals_in_room": null
    },
-   "summary": "A 2019 all-suite riverside ryokan that KI-NRT calls Jozankei's premier luxury stay, with Aman-grade design, an involved okami and memorable Hokkaido kaiseki, an easy hop from Sapporo. The one drawback is the bathing, because the source water is tempered with tap water and there is no open-air bath, so Takinoya still wins on onsen while Chalet Ivy wins nearly everything else. Both first-hand stays were happy ones, with nothing said against it.",
+   "summary": "A 2019 all-suite riverside ryokan that KI-NRT calls Jozankei's premier luxury stay, with Aman-grade design, an involved okami and memorable Hokkaido kaiseki, an easy hop from Sapporo. The one drawback is the bathing, because the source water is tempered with tap water and there is no open-air bath, so Takinoya still wins on onsen while Chalet Ivy wins nearly everything else. A member who stayed in October 2026 was less taken, calling it relatively satisfactory after weak air conditioning and communal dining rooms.",
    "aspect_scale": "1-5",
    "aspects": {
     "cuisine": {
      "label": "Food",
      "score": 4.5,
-     "text": "Dinner was the highlight of KI-NRT's stay: A5 Hida beef wrapped in komatsuna, local sashimi and above all a miso-marinated abura bozu (skillfish) with fried sakura leaves and a condensed-milk hollandaise, full of good fat and flavor. He found the two-hour meal far superior to his dinner at Ao no Za, and breakfast impressed him equally. Stays include a preloaded card for the self-serve alcohol dispenser, and there is a lounge with free snacks."
+     "text": "Dinner was the highlight of KI-NRT's stay: A5 Hida beef wrapped in komatsuna and above all a miso-marinated abura bozu (skillfish) with a condensed-milk hollandaise. He found the two-hour meal far superior to his dinner at Ao no Za. A member in October 2026 thought the food good but the communal dining rooms short on privacy, and the teppanyaki counter closes when its one chef is off."
     },
     "onsen": {
      "label": "Bath",
      "score": 3.5,
-     "text": "All 26 suites have their own onsen tub, and the gender-segregated communal bath is modest in size and often blissfully empty, with a full spa, a sauna and a gym alongside. The water comes from the Jozankei source but is cut with tap water to bring the 88°C spring down to 41°C, and KI-NRT wished for a more advanced system like Myoken Ishiharaso's and for a terrace with an open-air bath. Takinoya has purer water and bigger communal baths."
+     "text": "All 26 suites have their own onsen tub, and the gender-segregated communal bath is modest in size, with a sauna but no views or cold plunge. The water comes from the Jozankei source but is cut with tap water to bring the 88°C spring down to 41°C, and KI-NRT wished for a more advanced system like Myoken Ishiharaso's and for a terrace with an open-air bath. Takinoya has purer water and bigger communal baths."
     },
     "service": {
      "label": "Service",
      "score": 4.5,
-     "text": "KI-NRT calls the service outstanding, better than at the Tsuruga Group's luxury properties. The okami, Mayumi Yamamoto, was the first hospitality hire and spent 18 months helping develop the place before it opened, and her presence is felt throughout as she warmly interacts with guests. kyeung2 found the English-speaking staff very friendly, and they picked him up at the bus stop and arranged his car to the airport."
+     "text": "KI-NRT calls the service outstanding, better than at the Tsuruga Group's luxury properties. The okami, Mayumi Yamamoto, was the first hospitality hire and her presence is felt throughout as she warmly interacts with guests. kyeung2 found the English-speaking staff very friendly, and a member in October 2026 found most staff well intentioned to excellent, with one or two in the restaurant very junior."
     },
     "room": {
      "label": "Room",
      "score": 4.5,
-     "text": "Every suite is at least 67 square metres with its own onsen tub, in warm beige and light gray, country charm meeting modern Japanese design, which KI-NRT says could pass for an Aman or Zecha property. He took the top Premium 2-Bedroom Suite (137 square metres), bigger than he needed but with better views, and found it spacious, well appointed and soul-soothing. The one thing he would add is a terrace with an open-air bath."
+     "text": "Every suite is at least 67 square metres with its own onsen tub, in warm beige and light gray, which KI-NRT says could pass for an Aman or Zecha property. He took the top Premium 2-Bedroom Suite (137 square metres) and found it spacious, well appointed and soul-soothing. The one thing he would add is a terrace with an open-air bath, and a member in October 2026 found the air conditioning weak."
     },
     "setting": {
      "label": "Place",
      "score": 3.5,
-     "text": "The ryokan stands on the Toyohira River in Jozankei, Hokkaido's largest onsen town, with around 20 ryokans and 1.5 million visitors a year, public footbaths, canoeing on the river and kappa statues around town. KI-NRT found it a comfortable 24°C in the green season while Tokyo baked at 35°C, and says one night is enough unless you ski or hike. Inside there is a private media room, one of the unusual amenities of a ryokan this size."
+     "text": "The ryokan stands on the Toyohira River in Jozankei, Hokkaido's largest onsen town, with around 20 ryokans, public footbaths, canoeing on the river and kappa statues around town. A member found the gorge beautiful in the fall foliage, and KI-NRT says one night is enough unless you ski or hike. Inside there is a private media room, one of the unusual amenities of a ryokan this size."
     }
    },
    "transit": {
@@ -6786,6 +6919,11 @@
       "post": 585,
       "author": "KI-NRT",
       "url": "https://www.flyertalk.com/forum/37176812-post585.html"
+     },
+     {
+      "post": 838,
+      "author": "Buster CT1K",
+      "url": "https://www.flyertalk.com/forum/38002965-post838.html"
      }
     ],
     "flyertalk_discussion": [
@@ -6802,7 +6940,7 @@
     ],
     "tripadvisor": []
    },
-   "as_of": "2026-09-07"
+   "as_of": "2026-11-06"
   },
   {
    "slug": "hakone-suishoen",
@@ -13144,6 +13282,328 @@
    "as_of": "2026-09-07"
   },
   {
+   "slug": "momoyama-onsen-tsukimikan",
+   "name": "Momoyama Onsen Tsukimikan",
+   "url": "https://ryokancatalog.com/inn/momoyama-onsen-tsukimikan",
+   "location": "Kyoto (Fushimi)",
+   "prefecture": "Kyoto",
+   "region": "Kansai",
+   "geo": {
+    "lat": 34.9283,
+    "lng": 135.7702
+   },
+   "tier": "B",
+   "score": 7.5,
+   "score_scale": "1-10",
+   "unscored": false,
+   "confidence": "low",
+   "evidence": {
+    "units": 2,
+    "op_stays": 1,
+    "member_stays": 0
+   },
+   "kinrt_rank_claim": null,
+   "rooms": 4,
+   "property_type": "Boutique ryokan",
+   "style": "Heritage boutique ryokan",
+   "features": {
+    "in_room_onsen": "Yes",
+    "meals_in_room": "No"
+   },
+   "summary": "Momoyama Onsen Tsukimikan is a four-suite ryokan in a 1933 wooden pavilion on the Uji River in Fushimi, a registered cultural property on the site of Hideyoshi's Shigetsu Castle, relaunched in 2025 with two private baths on its own cold spring, a spa, a bar and an art gallery. KI-NRT found the renewal artful, the food excellent if unshowy and the staff a highlight, though the spring water is heated and filtered. It is pricey and well south of central Kyoto, and he would send first-timers to Tawaraya or Hiiragiya, but it suits veteran Kyoto travelers who want an onsen.",
+   "aspect_scale": "1-5",
+   "aspects": {
+    "cuisine": {
+     "label": "Food",
+     "score": 4.0,
+     "text": "Dinner is booked in advance from partner restaurants such as Uosaburo, a Fushimi house founded in 1764 that once held a Michelin star, and is served at a counter or in a private room. KI-NRT's Uosaburo dinner, served by its chef-proprietor, was excellent, with walnut tofu under uni, a suppon and truffle chawanmushi and a perfectly grilled butterfish, though nothing screamed \"OMG\". Breakfast is plainer, but the rice was fantastic."
+    },
+    "onsen": {
+     "label": "Bath",
+     "score": 3.5,
+     "text": "Tsukimikan has Fushimi's only natural spring, but it is a cold mineral spring, so the water is heated, circulated and filtered. Guests book the two private open-air baths, Jo and Cho, in two-hour slots, and with four rooms one is nearly always free (Jo has a stone tub and a dry sauna). The in-room tubs take spring water too, but you fill them yourself, which KI-NRT found too much of a hassle."
+    },
+    "service": {
+     "label": "Service",
+     "score": 4.5,
+     "text": "Service was a highlight for KI-NRT. About two-thirds of guests come from abroad, so the staff are chattier than at inns geared to Japanese guests, and several speak Japanese, Chinese and English. The general manager spent more than 20 years with Hyatt in Japan, most recently at Park Hyatt Tokyo, and a kimono-clad server kept the conversation going all through dinner."
+    },
+    "room": {
+     "label": "Room",
+     "score": 4.0,
+     "text": "The four suites run from Shin (46 m²) through Myo (58 m², the sweet spot for the price) and the corner suite Ku (65 m²) to Yu, the 76 m² upper-floor corner at more than twice Shin's price. KI-NRT loved Yu's mix of tatami and modern European furniture, and the bed and pillows were so good they bought the same pillows on the way home. There are no TVs, and trees hide the river from the upper rooms despite the website."
+    },
+    "setting": {
+     "label": "Place",
+     "score": 4.0,
+     "text": "The main pavilion is a three-storey wooden inn from 1933, now a registered cultural property, on the riverside site of Hideyoshi's Shigetsu Castle. The renewal blends Showa woodwork with modern minimalism, and an open-air lounge by a former Tadao Ando apprentice, an art gallery, a spa and the Kan bar fill it out. Some of the Indian and Chinese sculpture feels out of place in Kyoto, and Higashiyama and Arashiyama are a long way off."
+    }
+   },
+   "transit": {
+    "cities": [
+     {
+      "city": "Kyoto",
+      "hours": 0,
+      "time": "0h",
+      "transfers": 0,
+      "estimated": false,
+      "text": ""
+     },
+     {
+      "city": "Tokyo",
+      "hours": 2.75,
+      "time": "2h45",
+      "transfers": 0,
+      "estimated": false,
+      "text": "Tokaido Shinkansen Nozomi direct Tokyo→Kyoto (~2h15)."
+     },
+     {
+      "city": "Osaka",
+      "hours": 0.75,
+      "time": "0h45",
+      "transfers": 0,
+      "estimated": false,
+      "text": "JR Special Rapid Kyoto→Osaka Stn (~29–30 min, ¥580, frequent, no change) — central station to central station, so ~45 min door-to-door with the hotel ends. Alternatives from the Gion/Kawaramachi side: Hankyu Kyoto-Kawaramachi→Osaka-Umeda ~40 min ¥410, Keihan Sanjō→Yodoyabashi ~50 min ¥490."
+     },
+     {
+      "city": "Kanazawa",
+      "hours": 2.5,
+      "time": "2h30",
+      "transfers": 1,
+      "estimated": false,
+      "text": "Hokuriku Shinkansen Kanazawa→Tsuruga (~50 min), change to Thunderbird Ltd Exp→Kyoto (post-2024 routing). Snow-risk in January."
+     },
+     {
+      "city": "Nagoya",
+      "hours": 0.9,
+      "time": "0h55",
+      "transfers": 0,
+      "estimated": false,
+      "text": "Reverse of: Tōkaidō 'Nozomi' Kyoto→Nagoya ~35 min (several an hour; 'Hikari'/'Kodama' 40–60 min), ¥5,170 unreserved / ~¥6,000 reserved. The shortest Shinkansen hop on the board."
+     },
+     {
+      "city": "Hiroshima",
+      "hours": 1.9,
+      "time": "1h55",
+      "transfers": 0,
+      "estimated": false,
+      "text": "Sanyo+Tokaido Shinkansen Nozomi direct Hiroshima→Kyoto (~1h35)."
+     },
+     {
+      "city": "Fukuoka",
+      "hours": 3.5,
+      "time": "3h30",
+      "transfers": 0,
+      "estimated": false,
+      "text": "Sanyo/Tokaido Shinkansen Nozomi/Mizuho Hakata→Kyoto, no change (~3h)."
+     },
+     {
+      "city": "Kagoshima",
+      "hours": 5.25,
+      "time": "5h15",
+      "transfers": 1,
+      "estimated": false,
+      "text": "Kyushu Shinkansen Mizuho Kagoshima-Chūō→Shin-Osaka (~3h45), change to Tokaido→Kyoto."
+     }
+    ],
+    "note": ""
+   },
+   "photos": [
+    {
+     "url": "/img/tsukimikan-0-c661fcbb.jpg",
+     "tag": "setting",
+     "width": 400,
+     "height": 266
+    },
+    {
+     "url": "/img/tsukimikan-1-6150c53a.jpg",
+     "tag": "bath",
+     "width": 400,
+     "height": 266
+    },
+    {
+     "url": "/img/tsukimikan-2-e0968cf2.jpg",
+     "tag": "room",
+     "width": 400,
+     "height": 266
+    },
+    {
+     "url": "/img/tsukimikan-3-71dcc095.jpg",
+     "tag": "interior",
+     "width": 400,
+     "height": 300
+    },
+    {
+     "url": "/img/tsukimikan-4-ef644a48.jpg",
+     "tag": "food",
+     "width": 400,
+     "height": 266
+    }
+   ],
+   "links": {
+    "website": "https://www.tsukimikan.jp/",
+    "map": "https://www.google.com/maps?cid=9004065813096877054",
+    "jp_site": null,
+    "flyertalk_reviews": [
+     {
+      "post": 831,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/37986573-post831.html"
+     }
+    ],
+    "flyertalk_discussion": [],
+    "tripadvisor": []
+   },
+   "as_of": "2026-10-26"
+  },
+  {
+   "slug": "tokachigawa-moor-onsen-seijyakubo",
+   "name": "Tokachigawa Moor Onsen Seijyakubo",
+   "url": "https://ryokancatalog.com/inn/tokachigawa-moor-onsen-seijyakubo",
+   "location": "Tokachigawa",
+   "prefecture": "Hokkaido",
+   "region": "Hokkaido",
+   "geo": {
+    "lat": 42.932,
+    "lng": 143.3
+   },
+   "tier": "B",
+   "score": 7.5,
+   "score_scale": "1-10",
+   "unscored": false,
+   "confidence": "low",
+   "evidence": {
+    "units": 1,
+    "op_stays": 0,
+    "member_stays": 1
+   },
+   "kinrt_rank_claim": null,
+   "rooms": 24,
+   "property_type": "Onsen ryokan",
+   "style": "Modern design ryokan",
+   "features": {
+    "in_room_onsen": "Yes",
+    "meals_in_room": "No"
+   },
+   "summary": "A 24-room modern onsen inn opened in 2022 at the edge of Tokachigawa Onsen near Obihiro, a single-storey building by the architect Hikohito Konishi where every room has its own open-air bath of free-flowing Moor onsen, the rare plant-derived water of the Tokachi plain. Buster CT1K, the one FlyerTalk member to have stayed (October 2026, in the largest room grade), praised the service, the cuisine and the soft water, and his one reservation was the lack of views. Ikyu guests rate it 4.80 from 338 reviews, second in Hokkaido.",
+   "aspect_scale": "1-5",
+   "aspects": {
+    "cuisine": {
+     "label": "Food",
+     "score": 4.0,
+     "text": "Dinner is a creative Japanese kaiseki built on Hokkaido produce (Tokachi wagyu, hairy crab, abalone) in the Wakei dining room, and there is also a teppanyaki counter, Grill & Dining Tokachigawa, with the courtyard fire behind the chef. Buster CT1K enjoyed the cuisine very much, along with the sake served with it. Breakfast is a Japanese set only. Ikyu guests put the meals at 4.69, their lowest mark, and a few find dinner short of the price."
+    },
+    "onsen": {
+     "label": "Bath",
+     "score": 4.5,
+     "text": "Every one of the 24 rooms has an open-air bath of free-flowing Moor onsen, the amber, plant-derived water of the Tokachigawa river plain that feels silky on the skin, and the Deluxe rooms add a source-fed cypress tub indoors. Buster CT1K found the water very soft and also liked the large communal bath with its löyly sauna and cold plunge. Ikyu guests rate the bath 4.89, their highest mark."
+    },
+    "service": {
+     "label": "Service",
+     "score": 4.5,
+     "text": "Buster CT1K called the service excellent. Ikyu guests rate it 4.71 and often mention small kindnesses, such as staff remembering a dietary request from an earlier stay, though a few recent reviews describe slips with allergy requests and at the front desk."
+    },
+    "room": {
+     "label": "Room",
+     "score": 4.0,
+     "text": "The rooms come in four grades named for the compass points, North Standard, East Superior and West Deluxe at 51 square metres and South Executive at 64, and each has a terrace with its own open-air bath, a shower booth and a queen-size bed. Buster CT1K stayed in the largest grade and found it very well organized and spacious. Ikyu guests rate the rooms 4.87."
+    },
+    "setting": {
+     "label": "Place",
+     "score": 3.5,
+     "text": "The inn is one long single-storey building by the architect Hikohito Konishi, with the rooms on the outside, the dining rooms and baths inside them and a courtyard bonfire kept burning at the centre. Buster CT1K found everything artfully organized and well designed. Walls enclose each terrace and the farmland around is flat, so there are few views. KI-NRT (who has not stayed) calls the Moor onsen worth the trip to Tokachi."
+    }
+   },
+   "transit": {
+    "cities": [
+     {
+      "city": "Obihiro",
+      "hours": 0.35,
+      "time": "0h20",
+      "transfers": 0,
+      "estimated": false,
+      "text": "~20 min by taxi from JR Obihiro Station, or ~30 min on Tokachi Bus route 45 to Tokachigawa Onsen (official access page)."
+     },
+     {
+      "city": "New Chitose",
+      "hours": 2.0,
+      "time": "2h",
+      "transfers": 0,
+      "estimated": false,
+      "text": "~2 hr by car on the Doto Expressway to Otofuke-Obihiro IC (official access page); by rail ~2.5 hr via Minami-Chitose and Obihiro."
+     },
+     {
+      "city": "Sapporo",
+      "hours": 3.0,
+      "time": "3h",
+      "transfers": 1,
+      "estimated": false,
+      "text": "Ltd Exp Ozora/Tokachi Sapporo to Obihiro 2h27-2h47, then ~20 min by taxi; or ~210 km by car on the Doto Expressway."
+     }
+    ],
+    "note": "Tokachi-Obihiro Airport is ~40 min by car (official access page)."
+   },
+   "photos": [
+    {
+     "url": "/img/nc_tokachigawamooronsenseijyakubo-0-7c4db36c.jpg",
+     "tag": "bath",
+     "width": 400,
+     "height": 300
+    },
+    {
+     "url": "/img/nc_tokachigawamooronsenseijyakubo-1-ede027d2.jpg",
+     "tag": "setting",
+     "width": 400,
+     "height": 300
+    },
+    {
+     "url": "/img/nc_tokachigawamooronsenseijyakubo-2-e0c718f1.jpg",
+     "tag": "room",
+     "width": 400,
+     "height": 300
+    },
+    {
+     "url": "/img/nc_tokachigawamooronsenseijyakubo-3-2d2c27b2.jpg",
+     "tag": "bath",
+     "width": 400,
+     "height": 300
+    },
+    {
+     "url": "/img/nc_tokachigawamooronsenseijyakubo-4-b1cd2b2a.jpg",
+     "tag": "food",
+     "width": 400,
+     "height": 300
+    }
+   ],
+   "links": {
+    "website": "https://www.seijyakubow.jp/",
+    "map": "https://www.google.com/maps?cid=17052353596555315603",
+    "jp_site": {
+     "source": "Ikyu",
+     "score": 4.8,
+     "reviews": 338,
+     "url": "https://www.ikyu.com/00003001/review/",
+     "as_of": "2026-12-04"
+    },
+    "flyertalk_reviews": [
+     {
+      "post": 837,
+      "author": "Buster CT1K",
+      "url": "https://www.flyertalk.com/forum/38002956-post837.html"
+     }
+    ],
+    "flyertalk_discussion": [
+     {
+      "post": 792,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/37806712-post792.html"
+     }
+    ],
+    "tripadvisor": []
+   },
+   "as_of": "2026-12-04"
+  },
+  {
    "slug": "amakusa-tenku-no-fune",
    "name": "Amakusa Tenku no Fune",
    "url": "https://ryokancatalog.com/inn/amakusa-tenku-no-fune",
@@ -13271,6 +13731,11 @@
       "post": 1,
       "author": "KI-NRT",
       "url": "https://www.flyertalk.com/forum/34617783-post1.html"
+     },
+     {
+      "post": 715,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/37479557-post715.html"
      }
     ],
     "flyertalk_discussion": [
@@ -13278,11 +13743,6 @@
       "post": 247,
       "author": "KI-NRT",
       "url": "https://www.flyertalk.com/forum/36036683-post247.html"
-     },
-     {
-      "post": 715,
-      "author": "KI-NRT",
-      "url": "https://www.flyertalk.com/forum/37479557-post715.html"
      }
     ],
     "tripadvisor": [
@@ -13866,8 +14326,8 @@
    "prefecture": "Hokkaido",
    "region": "Hokkaido",
    "geo": {
-    "lat": 42.85,
-    "lng": 143.1667
+    "lat": 42.932,
+    "lng": 143.3
    },
    "tier": "B",
    "score": 7.4,
@@ -14699,6 +15159,175 @@
     ]
    },
    "as_of": "2026-09-07"
+  },
+  {
+   "slug": "takinoya",
+   "name": "Takinoya",
+   "url": "https://ryokancatalog.com/inn/takinoya",
+   "location": "Noboribetsu",
+   "prefecture": "Hokkaido",
+   "region": "Hokkaido",
+   "geo": {
+    "lat": 42.4231,
+    "lng": 141.1758
+   },
+   "tier": "B",
+   "score": 7.3,
+   "score_scale": "1-10",
+   "unscored": false,
+   "confidence": "med",
+   "evidence": {
+    "units": 3,
+    "op_stays": 1,
+    "member_stays": 1
+   },
+   "kinrt_rank_claim": null,
+   "rooms": 30,
+   "property_type": "Onsen ryokan",
+   "style": "Kaiseki",
+   "features": {
+    "in_room_onsen": "Yes (open-air, suite)",
+    "meals_in_room": "Yes (in room)"
+   },
+   "summary": "The top luxury name in Noboribetsu, and KI-NRT keeps recommending it as exactly that: a very solid property with superb pure source-fed water and wonderful forest-facing communal baths. He repeats every time, though, that nothing beyond the onsen blew him away, with food that was only good, no uni served, and a nakai who refused simple requests. A member who stayed in October 2026 met much warmer staff and hopes to return. The water alone makes it worth a stay, and the rest is solid without being transcendent.",
+   "aspect_scale": "1-5",
+   "aspects": {
+    "cuisine": {
+     "label": "Food",
+     "score": 3.5,
+     "text": "Dinner was good and some of it great, but for Hokkaido, which KI-NRT calls one of the world's top seafood locales, it did not stand out from the pack, and no uni was served in two nights. He allows that his 2020 stay may have caught a bad time. A member in October 2026 found both meals well presented, delicious and wholesome, without unnecessary extravagance."
+    },
+    "onsen": {
+     "label": "Bath",
+     "score": 4.5,
+     "text": "The water is the one thing that blew KI-NRT away: 100% pure Noboribetsu hot spring water fed straight into the open-air bath on the DW suite. Four communal baths draw on four sources (sulphur, radium, salt and iron) and switch between men and women overnight, with a landscaped basement bath, outdoor pool and cold plunge, and top-floor baths looking over the forested hillside."
+    },
+    "service": {
+     "label": "Service",
+     "score": 3.0,
+     "text": "Service has split the reviewers. On his 2020 stay KI-NRT found it a mixed bag: the nakai was robotic and told him that arranging dishes for a photo is not how it is done in Japan, which he found snide and petty, and the front desk would not help with a booking at the Upopoy Ainu museum. A member in October 2026 found everyone filled with omotenashi and trying very hard to please, despite limited English."
+    },
+    "room": {
+     "label": "Room",
+     "score": 3.5,
+     "text": "The Japanese Suite DW type is a hybrid of Western and Japanese, with a dining room with table and chairs, a Japanese-style room and a bedroom with real Western beds, and at 92 square metres it is reasonably spacious. Meals are served in the room. KI-NRT says the DW should satisfy even the most demanding luxury traveller, while a member found the layout a bit cramped in parts. Book one of the DW suites."
+    },
+    "setting": {
+     "label": "Place",
+     "score": 4.0,
+     "text": "Takinoya sits steps from Jigokudani (Hell's Valley), the top sight in Noboribetsu, with Oyunuma Pond, Oku no Yu and a natural foot bath close by and worth the hike, and you can smell the sulfur as soon as you arrive. The grounds are not as expansive as at other world-class ryokans, though what is there is pretty nice, including a beautiful small water garden. KI-NRT lists Takinoya among the traditional ryokans with great forest and garden views."
+    }
+   },
+   "transit": {
+    "cities": [
+     {
+      "city": "New Chitose",
+      "hours": 1,
+      "time": "~1h",
+      "transfers": 0,
+      "estimated": true,
+      "text": "~1 hr by car from New Chitose Airport (CTS) to Noboribetsu Onsen."
+     },
+     {
+      "city": "Sapporo",
+      "hours": 1.5,
+      "time": "~1h30",
+      "transfers": 0,
+      "estimated": true,
+      "text": "~1.5 hr by car from Sapporo down the coast to Noboribetsu."
+     }
+    ],
+    "note": ""
+   },
+   "photos": [
+    {
+     "url": "/img/nc_takinoya-0-d298565f.jpg",
+     "tag": "bath",
+     "width": 400,
+     "height": 300
+    },
+    {
+     "url": "/img/nc_takinoya-1-f1e6d855.jpg",
+     "tag": "setting",
+     "width": 400,
+     "height": 265
+    },
+    {
+     "url": "/img/nc_takinoya-2-433605c2.jpg",
+     "tag": "room",
+     "width": 400,
+     "height": 266
+    },
+    {
+     "url": "/img/nc_takinoya-3-4873e064.jpg",
+     "tag": "interior",
+     "width": 400,
+     "height": 312
+    },
+    {
+     "url": "/img/nc_takinoya-4-32474a44.jpg",
+     "tag": "food",
+     "width": 266,
+     "height": 400
+    }
+   ],
+   "links": {
+    "website": "http://www.takinoya.co.jp/",
+    "map": "https://www.google.com/maps?cid=12342889879031163398",
+    "jp_site": null,
+    "flyertalk_reviews": [
+     {
+      "post": 1,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/34617783-post1.html"
+     },
+     {
+      "post": 839,
+      "author": "Buster CT1K",
+      "url": "https://www.flyertalk.com/forum/38002977-post839.html"
+     }
+    ],
+    "flyertalk_discussion": [
+     {
+      "post": 165,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/35556631-post165.html"
+     },
+     {
+      "post": 200,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/35794688-post200.html"
+     },
+     {
+      "post": 314,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/36227060-post314.html"
+     },
+     {
+      "post": 564,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/37141490-post564.html"
+     },
+     {
+      "post": 585,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/37176812-post585.html"
+     },
+     {
+      "post": 792,
+      "author": "KI-NRT",
+      "url": "https://www.flyertalk.com/forum/37806712-post792.html"
+     }
+    ],
+    "tripadvisor": [
+     {
+      "rating": 3,
+      "stay": "September 2020",
+      "url": "https://www.tripadvisor.com/ShowUserReviews-g325583-d1155425-r774867190-Takinoya-Noboribetsu_Hokkaido.html"
+     }
+    ]
+   },
+   "as_of": "2026-11-06"
   },
   {
    "slug": "bourou-noguchi-toya",
@@ -15632,170 +16261,6 @@
      }
     ],
     "tripadvisor": []
-   },
-   "as_of": "2026-09-07"
-  },
-  {
-   "slug": "takinoya",
-   "name": "Takinoya",
-   "url": "https://ryokancatalog.com/inn/takinoya",
-   "location": "Noboribetsu",
-   "prefecture": "Hokkaido",
-   "region": "Hokkaido",
-   "geo": {
-    "lat": 42.4231,
-    "lng": 141.1758
-   },
-   "tier": "B",
-   "score": 7.0,
-   "score_scale": "1-10",
-   "unscored": false,
-   "confidence": "low",
-   "evidence": {
-    "units": 2,
-    "op_stays": 1,
-    "member_stays": 0
-   },
-   "kinrt_rank_claim": null,
-   "rooms": 30,
-   "property_type": "Onsen ryokan",
-   "style": "Kaiseki",
-   "features": {
-    "in_room_onsen": "Yes (open-air, suite)",
-    "meals_in_room": "Yes (in room)"
-   },
-   "summary": "The top luxury name in Noboribetsu, and KI-NRT keeps recommending it as exactly that: a very solid property with superb pure source-fed water and wonderful forest-facing communal baths. He repeats every time, though, that nothing beyond the onsen blew him away, with food that was only good, no uni served, and a nakai who refused simple requests. The water alone makes it worth a stay, and the rest is solid without being transcendent.",
-   "aspect_scale": "1-5",
-   "aspects": {
-    "cuisine": {
-     "label": "Food",
-     "score": 3.5,
-     "text": "Dinner was good and some of it great, but for Hokkaido, which KI-NRT calls one of the world's top seafood locales, it did not stand out from the pack. The buri (amberjack) seemed to have come previously frozen, creativity ran to minor novelties like a foam soy sauce, and no uni was served in two nights, which sorely disappointed him. He has repeated the letdown for years, while allowing that his 2020 stay may have caught a bad time."
-    },
-    "onsen": {
-     "label": "Bath",
-     "score": 4.5,
-     "text": "The water is the one thing that blew KI-NRT away: 100% pure Noboribetsu hot spring water fed straight into the open-air bath on the DW suite, so you will not feel cheated as at ryokans that dilute their onsen. The communal baths are wonderful and face a scenic forest, and he rates them more expansive and better-viewed than Chalet Ivy's. He adds that Noboribetsu has awesome onsen everywhere, so every ryokan in town likely has the same quality."
-    },
-    "service": {
-     "label": "Service",
-     "score": 2.5,
-     "text": "Service was a mixed bag, without the vaunted omotenashi. The nakai was never rude but robotic and formulaic, showing experience without warmth. When KI-NRT asked her to set dinner in the Japanese-style room she answered 'that is not possible', and when he arranged dishes for a photo she told him that is not how it is done in Japan, which he found snide and petty. The front desk would not help with a booking at the new Upopoy Ainu museum either."
-    },
-    "room": {
-     "label": "Room",
-     "score": 3.5,
-     "text": "The Japanese Suite DW type is a hybrid of Western and Japanese, with a dining room with table and chairs, a Japanese-style room and a bedroom with real Western beds, and at 92 square metres it is reasonably spacious. Meals are served in the room. There is no Presidential Suite or equivalent for anyone wanting the ultimate bling factor, but KI-NRT says the DW should satisfy even the most demanding luxury traveller. Book one of the DW suites."
-    },
-    "setting": {
-     "label": "Place",
-     "score": 4,
-     "text": "Takinoya sits steps from Jigokudani (Hell's Valley), the top sight in Noboribetsu, with Oyunuma Pond, Oku no Yu and a natural foot bath close by and worth the hike, and you can smell the sulfur as soon as you arrive. The grounds are not as expansive as at other world-class ryokans, though what is there is pretty nice, including a beautiful small water garden. KI-NRT lists Takinoya among the traditional ryokans with great forest and garden views."
-    }
-   },
-   "transit": {
-    "cities": [
-     {
-      "city": "New Chitose",
-      "hours": 1,
-      "time": "~1h",
-      "transfers": 0,
-      "estimated": true,
-      "text": "~1 hr by car from New Chitose Airport (CTS) to Noboribetsu Onsen."
-     },
-     {
-      "city": "Sapporo",
-      "hours": 1.5,
-      "time": "~1h30",
-      "transfers": 0,
-      "estimated": true,
-      "text": "~1.5 hr by car from Sapporo down the coast to Noboribetsu."
-     }
-    ],
-    "note": ""
-   },
-   "photos": [
-    {
-     "url": "/img/nc_takinoya-0-d298565f.jpg",
-     "tag": "bath",
-     "width": 400,
-     "height": 300
-    },
-    {
-     "url": "/img/nc_takinoya-1-f1e6d855.jpg",
-     "tag": "setting",
-     "width": 400,
-     "height": 265
-    },
-    {
-     "url": "/img/nc_takinoya-2-433605c2.jpg",
-     "tag": "room",
-     "width": 400,
-     "height": 266
-    },
-    {
-     "url": "/img/nc_takinoya-3-4873e064.jpg",
-     "tag": "interior",
-     "width": 400,
-     "height": 312
-    },
-    {
-     "url": "/img/nc_takinoya-4-32474a44.jpg",
-     "tag": "food",
-     "width": 266,
-     "height": 400
-    }
-   ],
-   "links": {
-    "website": "http://www.takinoya.co.jp/",
-    "map": "https://www.google.com/maps?cid=12342889879031163398",
-    "jp_site": null,
-    "flyertalk_reviews": [
-     {
-      "post": 1,
-      "author": "KI-NRT",
-      "url": "https://www.flyertalk.com/forum/34617783-post1.html"
-     }
-    ],
-    "flyertalk_discussion": [
-     {
-      "post": 165,
-      "author": "KI-NRT",
-      "url": "https://www.flyertalk.com/forum/35556631-post165.html"
-     },
-     {
-      "post": 200,
-      "author": "KI-NRT",
-      "url": "https://www.flyertalk.com/forum/35794688-post200.html"
-     },
-     {
-      "post": 314,
-      "author": "KI-NRT",
-      "url": "https://www.flyertalk.com/forum/36227060-post314.html"
-     },
-     {
-      "post": 564,
-      "author": "KI-NRT",
-      "url": "https://www.flyertalk.com/forum/37141490-post564.html"
-     },
-     {
-      "post": 585,
-      "author": "KI-NRT",
-      "url": "https://www.flyertalk.com/forum/37176812-post585.html"
-     },
-     {
-      "post": 792,
-      "author": "KI-NRT",
-      "url": "https://www.flyertalk.com/forum/37806712-post792.html"
-     }
-    ],
-    "tripadvisor": [
-     {
-      "rating": 3,
-      "stay": "September 2020",
-      "url": "https://www.tripadvisor.com/ShowUserReviews-g325583-d1155425-r774867190-Takinoya-Noboribetsu_Hokkaido.html"
-     }
-    ]
    },
    "as_of": "2026-09-07"
   },

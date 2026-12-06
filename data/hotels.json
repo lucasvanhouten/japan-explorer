@@ -1,7 +1,7 @@
 {
  "_meta": {
   "what": "City hotels, by city — researched picks with a nightly band in US dollars for two people, room only.",
-  "generated_by": "planning/build-kit.js (from HOTELS in trip-data.js)",
+  "generated_by": "trip-kit/build-kit.js (from HOTELS in trip-data.js)",
   "cities": 11,
   "count": 50,
   "reads": "Rates are brackets for a January stay — Japan's low season — researched mid-2026, so read them as a floor rather than an average: spring blossom, autumn colour, Golden Week and mid-August run higher. A guide to the tier, never a quote. City hotels do not include meals."

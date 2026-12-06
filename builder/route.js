@@ -25,7 +25,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto");
 
-/* ───────────── 1. headless loader (inline copy of planning/load-builder.js) ───────────── */
+/* ───────────── 1. headless loader (inline copy of engine/load-builder.js) ───────────── */
 function loadBuilder(dir) {
   const stub = new Proxy(function () {}, {
     get(t, p) { if (p === Symbol.toPrimitive) return () => ""; if (p === Symbol.iterator) return function* () {};

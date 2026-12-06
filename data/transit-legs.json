@@ -1,8 +1,8 @@
 {
  "_meta": {
   "what": "Every travel leg in the Japan Trip Kit's dataset: door-to-door hours and number of changes between two places, each looked up in a real timetable.",
-  "generated_by": "planning/build-kit.js (from LEGS in route-builder-logic.js)",
-  "catalog_as_of": "2026-09-07",
+  "generated_by": "trip-kit/build-kit.js (from LEGS in route-builder-logic.js)",
+  "catalog_as_of": "2026-12-04",
   "count": 790,
   "reads": "Times are door to door and run both ways. `transfers` is how many times you change vehicle. `source` is \"researched\" for a looked-up leg and \"composed\" where two researched halves were added together.",
   "note": "Places are short keys (e.g. \"tokyo\", \"tanigawa\"). The region table below says which keys sit in which region and which big cities that region is normally entered from."

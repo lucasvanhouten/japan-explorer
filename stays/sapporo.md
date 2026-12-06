@@ -4,13 +4,14 @@
 
 **Every band here needs confirming for your dates.** Inn rates were researched for January; hotel rates are three-night stays for two, taxes included, checked across February, May and October. Japanese holidays run well above them: **11 February** (National Foundation Day), **Golden Week**, **Obon** and the **autumn-colour weekends**. One room can differ by a third between a Tuesday and a Saturday. **Off those months, read an inn band as a floor:** blossom and autumn colour run a third higher, high summer and the rainy season lower, and the property's own page for the actual dates is the only quote.
 
-## The inns — 6 within reach
+## The inns — 7 within reach
 
 - `soneka` · Soneka · A 8.6 · bath yes · ask · [book on Ikyu](https://www.ikyu.com/en-us/00003285/) · 35 min/0 from Sapporo
 - `kuramure` · Kuramure · B 7.8 · bath yes · ask · [book on Ikyu](https://www.ikyu.com/en-us/00001350/) · 35 min/0 from Sapporo
 - `chalet-ivy-jozankei` · Chalet Ivy Jozankei · A 8.2 · bath yes · $900–1400 · [book on Ikyu](https://www.ikyu.com/en-us/00002679/) · 1h/0 from Sapporo
 - `shiguchi` · Shiguchi · A 8.8 · bath yes · ask · 3h/0 from Sapporo — _long day; another gateway is closer_
 - `zaborin` · Zaborin · B 7.9 · bath yes · ask · [book on Ikyu](https://www.ikyu.com/en-us/00002195/) · 3h/0 from Sapporo — _long day; another gateway is closer_
+- `tokachigawa-moor-onsen-seijyakubo` · Tokachigawa Moor Onsen Seijyakubo · B 7.5 · bath yes · ask · [book on Ikyu](https://www.ikyu.com/en-us/00003001/) · 3h/1 from Sapporo — _long day; another gateway is closer_
 - `akan-tsuruga-besso-hinanoza` · Akan Tsuruga Besso Hinanoza · B 7.8 · bath yes · ask · 6h45/1 from Sapporo — _long day; another gateway is closer_
 
 ## City hotels

@@ -6,7 +6,7 @@
 
 *The whole brief in one file: how to run the conversation, the two opening stages, and where the rest of the kit lives. Read it once, then start talking to them.*
 
-*Kit built 2026-09-13. A git clone runs `git pull` once and says in one line whether anything changed; any other copy has nothing to check against — skip the update check and use this one.*
+*Kit built 2026-12-06. A git clone runs `git pull` once and says in one line whether anything changed; any other copy has nothing to check against — skip the update check and use this one.*
 
 ## How to run this
 

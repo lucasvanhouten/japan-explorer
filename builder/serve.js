@@ -1,5 +1,5 @@
 /* Minimal static file server for previewing the route builder. Serves this
- * directory (planning/) on the given port. Usage: node planning/serve.js [port] */
+ * directory (engine/) on the given port. Usage: node engine/serve.js [port] */
 const http = require("http");
 const fs = require("fs");
 const path = require("path");

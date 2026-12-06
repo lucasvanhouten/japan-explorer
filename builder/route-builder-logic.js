@@ -93,7 +93,7 @@ Object.keys(G.HOTELS||{}).forEach(l=>{CITY_PALETTE.add(l);if(!CITY_LABEL[l])CITY
 /* Each region declares the LOCS it owns; its `ryokans` swap list is DERIVED from
    G.RYOKANS just below (every inn whose loc is in the region, minus BUILDER_HIDE).
    So adding an inn to the selector needs NO edit here unless its loc is brand-new —
-   then add that one loc to ONE region's `locs`. planning/validate.js fails loudly
+   then add that one loc to ONE region's `locs`. engine/validate.js fails loudly
    if any inn's loc has no region. */
 /* inns deliberately NOT offered in the builder — data-driven: set `hide:1` on the inn in trip-data.js
    (e.g. guntu, the README-eliminated cruise). Hiding an inn is a data edit, not a code edit. */
@@ -130,7 +130,7 @@ const REGIONS={
 const REGION_ORDER=["tokyo","kyushu","north","central","hokuriku","kansai","inlandsea"];
 /* Each region's nearest logical bookend cities — the one-or-two cities an inn there naturally
    connects to. Single authored copy: validate.js check #7 (coverage invariant) and
-   export-transit.js (→ ryokans/transit-derived.json) both read it from here. */
+   export-transit.js (→ catalog/transit-derived.json) both read it from here. */
 const SENSIBLE={
   north:    ["tokyo","kanazawa"],
   central:  ["tokyo","kyoto"],
@@ -1615,7 +1615,7 @@ function renderSummary(){
 }
 
 /* Decision-tree branch panel (renderTree/branchRow/pickBranch) archived 2026-07-05 →
-   planning/archive/decision-tree-panel.js. REGIONS.leadsTo/.fill were its data and are
+   engine/archive/decision-tree-panel.js. REGIONS.leadsTo/.fill were its data and are
    kept in REGIONS as documentation of each region's default block. */
 
 /* researched is the norm — only the exception (a computed estimate) gets a tag */
@@ -1724,7 +1724,7 @@ function hcatChip(c){
    different-author reviews (e.g. #133 is both KI-NRT's Iki Kairi post and Nagasaki Joe's Hanzuiryo
    post). Every catalog inn with reviews is now in FTPOST — the old FTREVIEWS page-level fallback
    is gone, so no link ever resolves to a thread page. FTREVIEWS survives only as the audit ledger
-   (ryokans/audit.py cross-checks its per-inn review counts against ryokan_data.json). Sourced from
+   (catalog/audit.py cross-checks its per-inn review counts against ryokan_data.json). Sourced from
    KI-NRT's index post #512 (flyertalk.com/forum/36986165-post512.html). */
 const FT_AUTHOR=G.FTAUTHOR||{};
 function ftPostUrl(pid,pn){return `https://www.flyertalk.com/forum/${pid}-post${pn}.html`;}
@@ -2268,7 +2268,7 @@ if($("#vtCal"))$("#vtCal").onclick=()=>setView("cal");
 if($("#vtMap"))$("#vtMap").onclick=()=>setView("map");
 
 /* ===================== Map view (third itinerary view; app context only) =====================
-   In planning/app.html the Catalog tab's map SVG lives under #cat-root with the contract
+   In engine/app.html the Catalog tab's map SVG lives under #cat-root with the contract
    selectors: inn dots [data-bk], hotel diamonds [data-city], gateway marks [data-gw].
    initMap() records that source SVG; renderMapView() deep-clones it into #mapview (ids stripped
    so the document keeps unique ids; catalog hover <title>s dropped — the overlay carries its own),
@@ -2610,7 +2610,7 @@ if(SHARE){try{
 autoDepart();
 initMap();   // app.html only — clones the Catalog map into the sidebar before the first render
 renderAll();
-/* app shell (planning/app.html) dispatches "tabshown" on tab switches; if the Catalog tab's
+/* app shell (engine/app.html) dispatches "tabshown" on tab switches; if the Catalog tab's
    ★ shortlist changed while we were hidden, re-render so the swap grids re-pin. No-op standalone. */
 let _slSnap=null;
 try{

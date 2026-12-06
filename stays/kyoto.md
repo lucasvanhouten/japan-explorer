@@ -4,7 +4,7 @@
 
 **Every band here needs confirming for your dates.** Inn rates were researched for January; hotel rates are three-night stays for two, taxes included, checked across February, May and October. Japanese holidays run well above them: **11 February** (National Foundation Day), **Golden Week**, **Obon** and the **autumn-colour weekends**. One room can differ by a third between a Tuesday and a Saturday. **Off those months, read an inn band as a floor:** blossom and autumn colour run a third higher, high summer and the rainy season lower, and the property's own page for the actual dates is the only quote.
 
-## The inns — 22 within reach
+## The inns — 23 within reach
 
 - `hiiragiya` · Hiiragiya editor's pick · A 8.7 · bath no · ask · in Kyoto
 - `tsukihitei` · Tsukihitei editor's pick · A 8.1 · bath unstated · $750–950 · [book on Ikyu](https://www.ikyu.com/en-us/00001181/) · 45 min/0 from Kyoto
@@ -18,6 +18,7 @@
 - `beniya-mukayu` · Beniya Mukayu editor's pick · A 8.4 · bath some · $800–1200 · [book on Ikyu](https://www.ikyu.com/en-us/00001145/) · 2h/1 from Kyoto
 - `auberge-yusura` · Auberge Yusura · B 7.6 · bath yes · $870–1200 · [book on Ikyu](https://www.ikyu.com/en-us/00002538/) · 2h/1 from Kyoto
 - `migiwatei-ochi-kochi` · Migiwatei Ochi Kochi · A 8.5 · bath yes · $470–800 · [book on Ikyu](https://www.ikyu.com/en-us/00001673/) · 2h10/1 from Kyoto
+- `okuyugawara-yui` · Okuyugawara Yui · A 8.6 · bath yes · $1180–1900 · [book on Ikyu](https://www.ikyu.com/en-us/00001700/) · 2h20/1 from Kyoto
 - `ryokan-nishiyama` · Ryokan Nishiyama · B 7.6 · bath unstated · $540–650 · [book on Ikyu](https://www.ikyu.com/en-us/00003049/) · 2h20/1 from Kyoto
 - `nishimuraya-honkan` · Nishimuraya Honkan · A 8.8 · bath no · $700–1000 · [book on Ikyu](https://www.ikyu.com/en-us/00000476/) · 2h30/0 from Kyoto
 - `sanso-amanosato` · Sanso Amanosato editor's pick · A 8.6 · bath no · $650–1000 · [book on Ikyu](https://www.ikyu.com/en-us/00002284/) · 2h30/2 from Kyoto

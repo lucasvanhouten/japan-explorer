@@ -1,8 +1,8 @@
 # The design language
 
 Extracted from the project's own working surfaces — the Five Januaries route console
-(`planning/five-januaries/`), One January (`planning/one-january/`), the route builder
-(`planning/route-builder.html`) and the ryokan catalog (`deploy/index.html`). A page built for a
+(`engine/five-januaries/`), One January (`trip/one-january/`), the route builder
+(`engine/route-builder.html`) and the ryokan catalog (`catalog/site/index.html`). A page built for a
 traveller must read as a sibling of those, not as a dashboard. `trip-visual-template.html` is that
 sibling, and it is the starting point for every trip page — fill it, do not re-invent it.
 
