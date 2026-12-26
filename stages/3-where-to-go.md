@@ -15,6 +15,8 @@ Do      first the spine: run the menu at the profile's nights and offer the two 
 Ask     one decision per message, each message closing on that decision's question; the first folds the offer to open any option into its question
 Output  the stop string and its timeline; then the itinerary table, opened. Every message in this
         stage carries the line **Open beside this chat: <route> — <address>**, on its own
+Done    the nights add up to their trip; it starts and ends at their airports; every answer
+        they gave is still in it; every journey has a time and mode, or says to confirm
 Next    Stage 4 — where to stay.
 ```
 
@@ -22,15 +24,15 @@ Next    Stage 4 — where to stay.
 
 A **spine** is an order of major cities with decisions hanging off each city and leg. Nine cover the country; theirs sit on two or three. **Lead with the comparison**:
 
-1. **Each route under its name in bold, in four short labelled parts**, in your own words: **The route** — what the trip is about, in two sentences. **The cities it is built around** — each in trip order, its usual nights from the run's *Usual nights* line, then two or three sentences as vivid as the Stage 2 cards. **Optional ryokan nights** — say once that each is a yes/no added, not on by default, then every one the *Ryokan nights* line prints: what the place is, what a night there is like, where it sits. **Optional town stops** — the *Town stops* line the same way. No defaults or travel figures here. **Every place and range comes from one run per route** — `spine <name> --total N --in X --out Y`.
-2. **Which one, and why** — a paragraph as you would say it across a table: the one you would take for this couple, what they would miss, the case for the other. Then one "pick A if… pick B if…" paragraph tied to their profile. Never a list of contrasts.
+1. **Each route under its name in bold, in four short labelled parts**, in your own words: **The route** — what the trip is about, in two sentences. **The cities it is built around** — each in trip order, its usual nights from the run's *Usual nights* line, then two or three sentences as vivid as the Stage 2 cards. **Optional ryokan nights** — say once that each is a yes/no, and which are already on in the timeline, then every one the *Ryokan nights* line prints: what the place is, what a night there is like, where it sits. **Optional town stops** — the *Town stops* line the same way. No defaults or travel figures here. **Every place and range comes from one run per route** — `spine <name> --total N --in X --out Y`.
+2. **Which one, and why** — a paragraph as you would say it across a table: the one you would take for them, what they would miss, the case for the other. Then one "pick A if… pick B if…" paragraph tied to their profile. Never a list of contrasts.
 3. **The route explorer is opened with the comparison, not offered.** One command: **`compare <spine> <spine> [<spine> …] --total N --in X --out Y`** — spine names, not stop strings, as many as you are showing — which assembles each **at its defaults** for that ticket and length, prints the comparison table and **one `Explorer:` address** whose sections are the spines themselves, every decision still switchable. Hand it on its own bold line: **Open beside this chat: <route names> — <address>**. Never turn every optional night on, and never hand a `plan=` address for a route that has a spine — a frozen section, nothing left to try. Once they have chosen, the address carries that route alone. Then the closing line: *"want more on any of them, a different mix, or to play with one of them on the page?"*
 
    **A second visit to a city is written `@2`** — `tokyo@2` — everywhere: the address, a `plan` stop string, `--nights tokyo@2=N`. Never `#2` (see the appendix).
 
 4. **A different order is priced, not refused.** Price it with `plan "<stops>"` and open the `Explorer:` line it prints — any stop string draws as its own tab. Never say a route cannot be shown.
 
-5. **Serving the explorer** — the `kit-explorer` server, never `file://`; read the page before saying it shows (steps in Stage 2).
+5. **Showing it** — as START-HERE says, with `--page`; check the page before saying it shows. **On a phone**, send each route in two sentences and one line of extras, and leave the rest to the page.
 
 **Where a region carries more than one route, show them all before any pick.** Kyushu has four, The Long Line included, and they are different trips: roll each out in the four parts above, in one message, then close on the question that separates them — inns first or cities first, the coast or the volcano. **Its two southern routes open at an inn**, Kirishima beside Kagoshima airport; the north-east opens at Nagasaki. Fukuoka sits in the middle or is left out, never straight after Tokyo. **Where a place sits in the order is the spine's** — Unzen after Nagasaki on South & West, before it on North & East. **A note under a route's header is said when you offer it** — Hokkaido's thin research, and the rental car Kurokawa, Takachiho and Unzen bring.
 
@@ -41,17 +43,19 @@ A **spine** is an order of major cities with decisions hanging off each city and
 
 | Route | Who it's for | The trip | Nights | Travel | Ryokan nights | Flights | Fly in / home from |
 |---|---|---|---|---|---|---|---|
-| **The Classic** · 7–15 nights | A first trip. | Tokyo → Nikkō → Tokyo → Hakone → Kyoto | 12 | 11h05 | 2 | 0 | Haneda (HND) / Kansai (KIX) |
-| **The Kanazawa Loop** · 9–16 nights | A first trip that wants mountains, crafts and the best small food city; or a second trip. | Tokyo → Yudanaka → Kanazawa → Kyoto | 12 | 9h10 | 1 | 0 | Haneda (HND) / Kansai (KIX) |
-| **Stretched West** · 12–18 nights | A first trip with two weeks or more. | Tokyo → Hakone → Kyoto → Hiroshima | 12 | 8h35 | 1 | 0 | Haneda (HND) / Hiroshima (HIJ) |
-| **Snow Country** · 9–16 nights | Winter: snow country and the northern hot-spring towns. | Tokyo → Minakami / Tanigawa → Echigo-Yuzawa → Kanazawa → Kyoto | 13 | 10h55 | 2 | 0 | Haneda (HND) / Kansai (KIX) |
+| **The Classic** · 7–15 nights | A first trip: temples, a hot-spring inn and the big cities. | Tokyo → Nikkō → Tokyo → Hakone → Kyoto | 12 | 11h | 2 | 0 | Haneda (HND) / Kansai (KIX) |
+| **The Kanazawa Loop** · 9–16 nights | A first trip that wants mountains, crafts and the best small food city; or a second trip. | Tokyo → Yudanaka → Kanazawa → Kyoto | 12 | 9h05 | 1 | 0 | Haneda (HND) / Kansai (KIX) |
+| **Stretched West** · 12–18 nights | A longer first trip, out to the Inland Sea. | Tokyo → Hakone → Kyoto → Hiroshima | 12 | 8h30 + 1h45 connecting | 1 | 1 | Haneda (HND) / Hiroshima (HIJ) |
+| **Snow Country** · 9–16 nights | Winter: two snow-country inns, then Kanazawa and Kyoto. | Tokyo → Minakami / Tanigawa → Echigo-Yuzawa → Kanazawa → Kyoto | 13 | 10h55 | 2 | 0 | Haneda (HND) / Kansai (KIX) |
 | **The Long Line** · 11–18 nights | Kyushu without a flight: one train line the whole way. | Tokyo → Hakone → Kyoto → Hiroshima → Fukuoka | 14 | 9h05 | 1 | 0 | Haneda (HND) / Fukuoka (FUK) |
-| **Hokkaido** · 8–12 nights | The northern island in snow. The kit is thin here. | Tokyo → Sapporo → Niseko → Sapporo | 9 | 11h20 (69 min per night) | 1 | 1 | Haneda (HND) / New Chitose (CTS) |
-| **Kyushu South & East** · 9–15 nights | Kyushu when the hot springs are the point. | Tokyo → Kirishima → Kagoshima → Yufuin | 9 | 9h40 | 2 | 1 | Haneda (HND) / Ōita (OIT) |
-| **Kyushu North & East** · 10–17 nights | Kyushu on a shorter trip, either way round. | Tokyo → Nagasaki → Takeo Onsen → Fukuoka → Kurokawa Onsen → Takachiho → Kumamoto | 13 | 13h05 | 3 | 1 | Haneda (HND) / Kumamoto (KMJ) |
-| **Kyushu South & West** · 11–20 nights | Kyushu for people who have done Tokyo and Kyoto. | Tokyo → Kirishima → Kagoshima → Fukuoka → Takeo Onsen → Nagasaki | 13 | 9h20 | 2 | 1 | Haneda (HND) / Nagasaki (NGS) |
+| **Hokkaido** · 8–12 nights | The northern island after a stay in Tokyo: open country, seafood and winter snow. | Tokyo → Sapporo → Niseko → Sapporo | 9 | 11h20 (69 min per night) | 1 | 1 | Haneda (HND) / New Chitose (CTS) |
+| **Kyushu South & East** · 9–15 nights | Kyushu when the hot springs are the point. | Tokyo → Kirishima → Kagoshima → Yufuin | 9 | 11h15 + 2h15 connecting (62 min per night) | 2 | 2 | Haneda (HND) / Ōita (OIT) |
+| **Kyushu North & East** · 10–17 nights | Kyushu's west coast and its volcanic middle, either way round. | Tokyo → Nagasaki → Takeo Onsen → Fukuoka → Kurokawa Onsen → Takachiho → Kumamoto | 13 | 13h05 + 2h connecting | 3 | 2 | Haneda (HND) / Kumamoto (KMJ) |
+| **Kyushu South & West** · 11–20 nights | Kyushu for people who have done Tokyo and Kyoto. | Tokyo → Kirishima → Kagoshima → Fukuoka → Takeo Onsen → Nagasaki | 13 | 10h40 + 2h15 connecting | 2 | 2 | Haneda (HND) / Nagasaki (NGS) |
 
 - Hokkaido: **flag** 69 min of travel per night — 60 minutes or more; say why (4h of it is flying, counted at 3h a leg) and show a lighter order beside it.
+
+- Kyushu South & East: **flag** 62 min of travel per night — 60 minutes or more; say why (5h of it is flying, counted at 3h a leg) and show a lighter order beside it.
 
 *Hokkaido — read this first: The kit's thinnest route — the least research behind it, fewer inns and fewer researched journey times. Say so, and help them research the island (the appendix has the method) rather than treating these defaults as settled.*
 <!-- /generated:spines-menu -->
@@ -64,7 +68,7 @@ A **spine** is an order of major cities with decisions hanging off each city and
 
 1. **Explore first.** Once the spine is picked, the first message shows its default timeline and the first decision, closing on that question: *"Tokyo first, or straight into Kansai?"*
 2. **The default is the recommendation.** One option arrives taken, and you say why. Never volunteer a place to sleep before they have chosen the area (Stage 4), but **a direct question about a town's inns gets its shortlist there and then**: `stays <place>`, names linked, your pick first.
-3. **Re-price after every answer, and re-open the page.** Each answer is a `--set`; the timeline that comes back is what they see next, and **every run prints an `Explorer:` address carrying the answers so far.** Hand it on its own bold line — **Open beside this chat: <route name> — <address>** — in every message. Never ask whether they want it. **The page remembers what they changed on it**: before each run, read its "Give this to your assistant" line and carry those nights and answers into the run, so nothing they set is undone.
+3. **Re-price after every answer, and re-open the page.** Each answer is a `--set`; the timeline that comes back is what they see next, and **every run prints an `Explorer:` address carrying the answers so far.** Hand it on its own bold line — **Open beside this chat: <route name> — <address>** — in every message. Never ask whether they want it. **The page remembers what they changed on it**: carry the nights and answers from its "Give this to your assistant" text into the next run, so nothing they set is undone.
 4. **Say what the spine can't do.** An option *not offered here*: name the nearest thing this spine does; a place it never reaches gets one no with its reason. **An ending is never withheld for the airport**: the ride to the ticketed airport is priced and said (Kōyasan to Haneda: 3h10 via Kansai).
 5. **Never type a number.** Every figure comes from the engine.
 
@@ -95,7 +99,7 @@ Before and after get a row each:
 
 | Route | Stops | Nights | Total transit | Separate stays | Ryokan nights | Flights | In / out |
 |---|---|---|---|---|---|---|---|
-| before | Tokyo → Hakone → Kyoto | 10 | 7h18 | 44 min | 3 | 1 | 0 | Haneda (HND) / Kansai (KIX) |
+| before | Tokyo → Hakone → Kyoto | 10 | 7h18 | 3 | 1 | 0 | Haneda (HND) / Kansai (KIX) |
 
 Then the next decision. `--nights <place>=N` moves a stop (`=0` drops it), `--total N` the length, both fine beside a `--set`; an explicit `--nights` holds against the total. **A total outside the band still assembles**, and so does a place under its range; say once what that costs. At 60 minutes of travel a night or more the engine prints a **`Lighter:`** line, a real assembly at the same length: **paste it beside the route they asked for and say which you would take**. `--nights <place>=1r` is a room-only night, so the dinner run resets. **When the nights asked cannot all be spent**, the engine switches on the ryokan and stop nights it left off, says so under What moved, then names the nights left over: offer another city night or a shorter trip. **It never fills by adding nights in Tokyo at the end, and neither do you** — a ticket home out of Haneda is no reason to close in Tokyo; the last leg is the ride back to the airport, priced like any other, and Tokyo at the end is offered only if they ask.
 
@@ -108,12 +112,12 @@ A booked ticket rides on every run as `--in <code> --out <code>`, which prices t
 **One out-and-back splits Tokyo, and only one: Nikkō, or the Fuji lakes** (**Fufu Kawaguchiko**, a lakeside inn with Mount Fuji in the window). Offer one or the other, never both, and split Tokyo's nights as evenly as they go: six 3 and 3, five 3 then 2, seven 4 then 3. **The on-the-way Fuji slot is a different decision** — a hot-spring inn on the line west to Kyoto, costing almost no travel — and it is **Hakone or Izu** (`stays fuji`), not the lakes, whose onward ride to Kyoto is long; the lakes are `stays fujilakes`.
 
 <!-- generated:tokyo-satellites -->
-*The five ryokan trips out of Tokyo, with the researched leg from Tokyo on each. Every one is out and back except Hakone and Izu, which sit on the way west; that and the hours below are the difference between them. `fits` is the tag to filter the master inn table by in Stage 4.*
+*The six ryokan trips out of Tokyo, with the researched leg from Tokyo on each. Every one is out and back except Hakone and Izu, which sit on the way west; that and the hours below are the difference between them. `fits` is the tag to filter the master inn table by in Stage 4.*
 
 | From Tokyo to | Door to door | Changes | `fits` tag | What it is | Stays index |
 |---|---|---|---|---|---|
 | Nikkō | 2h | 0 | `tokyo-splitter` | carved shrines in cedar forest, a lake and a waterfall above them; out and back, so it splits a long Tokyo stay | `stays/nikko.md` |
-| Hakone | 2h10 | 1 | `golden-route-stop` | the hot-spring belt on the way to Kyoto, so the night costs nothing in travel; no view of Mt Fuji | `stays/hakone-izu-fuji.md` |
+| Hakone | 2h10 | 1 | `golden-route-stop` | the hot-spring belt on the way to Kyoto, so the night costs nothing in travel; Mt Fuji shows from the lake on a clear day, not from the inns | `stays/hakone-izu-fuji.md` |
 | Izu peninsula (Shuzenji) | 1h45 | 0 | `golden-route-stop` | a warmer coastal peninsula of hot-spring villages; quieter than Hakone and a little further off the line west | `stays/hakone-izu-fuji.md` |
 | Lake Kawaguchi (Mt Fuji) | 2h | 0 | `fuji-lakes` | where the mountain is actually in the window, clearest on a cold winter morning and never guaranteed | `stays/hakone-izu-fuji.md` |
 | Echigo-Yuzawa (snow country) | 1h45 | 0 | `snow-country` | snow country on the bullet train with no changes — villages buried to the first floor, winter only | `stays/tokyo.md` |
@@ -124,466 +128,14 @@ Times are door to door and run both ways. Nothing here needs Stage 5 open: these
 
 ### The nine spines
 
-<!-- generated:spines -->
-*The nine spines, each at its default assembly. A spine is an order of cities, and every decision belongs to a city or to the leg between two cities: a CITY switch (which cities, which way round, where the trip starts), an attachment — one city's own extra night, a yes or a no — the yes/no slots that sit on one leg, and END. Nights are never part of a decision: each place starts at its usual count and moves inside its range. Every timeline below was priced leg by leg through the kit's route engine; a leg reads as time to five minutes and one mode word. With the engine, `spine <id> --set <decision>=<option>` re-prices any change and prints before and after; without it, the stop string under each timeline is what a chat window re-prices by hand from the corridor tables, labelled unvalidated until run.*
-
-#### The Classic
-
-Tokyo, Kyoto or Osaka, a ryokan or two. The first trip. Tokyo, a ryokan on the road west, then Kansai. Band 7–15 nights · HND → KIX.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · CITY · Where does the trip start? `start` | **1 Tokyo first** — Tokyo, then the road west into Kansai. · 2 Straight into Kansai — No Tokyo: fly into Kansai airport, Osaka first, and give the whole trip to Osaka and Kyoto. |
-|  | 2 · RYOKAN · One night out of Tokyo: Nikkō, Lake Kawaguchi (Mt Fuji) or none — which? `tokyo.choice` | **1 Nikkō** — Carved shrines in cedar forest north of Tokyo; out and back from the city. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · 3 None — No Nikkō; the Tokyo stay runs unbroken. |
-| **Tokyo → Kyoto** | 3 · RYOKAN · A ryokan near Mount Fuji on the way west? `tokyo-kansai.fuji` | **1 Yes** — Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way west. · 2 No — Straight through to Kansai. |
-| **Kyoto** | 4 · CITY · Which Kansai city? `kansai` | **1 Kyoto** — Temples, gardens and the old capital. · 2 Osaka — Osaka only; Kyoto as a day out or skipped. · 3 Kyoto and Osaka — Kyoto first, then Osaka for eating and going out. |
-|  | 5 · STOP · A night at Nara? — Yes is on by default from 13 nights, and can be chosen on a shorter trip `kyoto.nara` | 1 Yes — A night among the temples and the deer park, after Kyoto. · **2 No** — Nara as a day trip instead. |
-| **The end** | 6 · END · How does the trip end? `end` | **1 Fly home from Kansai** — Out through Kansai airport. · 2 Sansō Amanosato, below Kōyasan — An eight-room auberge in the Wakayama hills below Kōyasan, booked for its French-Japanese dinner — the FlyerTalk author left calling it one of the best culinary destinations anywhere, and stays through 2025 say the kitchen is still there. A last night built around one dinner, then home. · 3 Kinosaki — The Japan Sea hot-spring town of old inns and public baths. · 4 Back to Tokyo — Two more Tokyo nights, then Haneda. |
-
-**The Classic** · 12 nights · 5 separate stays · 11h05 total transit · in Haneda (HND), out Kansai (KIX) · band 7–15
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 3 | 2h train |
-| Nikkō | 1 | 2h train |
-| Tokyo | 3 | 2h10 train |
-| Hakone | 1 | 3h train |
-| Kyoto | 4 | 1h15 train · out to Kansai (KIX) |
-
-Stop string: `plan "tokyo:3,nikko:1,tokyo:3,hakone:1,kyoto:4" --in HND --out KIX`
-
-#### The Kanazawa Loop
-
-Tokyo, Kanazawa, a ryokan or two, then onward or back. Over the mountains instead of the shuttle. After Kanazawa, on to Kansai or back to Tokyo. Band 9–16 nights · HND → KIX, or HND → HND / NGO.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · RYOKAN · One night out of Tokyo: Yudanaka (Shibu Onsen), Lake Kawaguchi (Mt Fuji), Nikkō or none — which? `tokyo.choice` | **1 Yudanaka (Shibu Onsen)** — A hot-spring valley in Nagano where the snow monkeys bathe, on the way over the mountains. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · 3 Nikkō — Carved shrines in cedar forest north of Tokyo; the Kanazawa train is caught at Ōmiya. · 4 None — Straight through to Kanazawa. |
-| **Kanazawa → Kyoto** | 2 · RYOKAN · A ryokan in the Kaga towns after Kanazawa? — Yes is on by default from 13 nights, and can be chosen on a shorter trip `kanazawa-onward.kaga` | 1 Yes — The hot-spring towns an hour down the coast from Kanazawa. · **2 No** — Straight on from Kanazawa. |
-|  | 3 · STOP · A stop at Takayama on the way? `kanazawa-onward.takayama` | 1 Yes — A preserved timber merchant town in the mountains, on the way; the bus from Kanazawa stops at the Shirakawa-gō farmhouses. · **2 No** — Direct to the next city. |
-| **Kyoto** | 4 · CITY · Which city next? `next` | **1 Kyoto** — On to Kyoto, then Kansai airport. · 2 Osaka — Straight to Osaka for eating and going out, then Kansai airport. · 3 Kyoto and Osaka — Kyoto, then Osaka, then Kansai airport. · 4 Back to Tokyo — Loop back over the mountains for a Haneda flight. |
-|  | 5 · STOP · A night at Nara? `kyoto.nara` | 1 Yes — A night among the temples and the deer park, after Kyoto. · **2 No** — Nara as a day trip instead. |
-| **The end** | 6 · END · How does the trip end? `end` | **1 Fly home from the last city** — Out through its own airport. · 2 Sansō Amanosato, below Kōyasan — An eight-room auberge in the Wakayama hills below Kōyasan, booked for its French-Japanese dinner — the FlyerTalk author left calling it one of the best culinary destinations anywhere, and stays through 2025 say the kitchen is still there. A last night built around one dinner, then home. · 3 Kinosaki — The Japan Sea hot-spring town of old inns and public baths. · 4 Back to Tokyo, a Fuji ryokan on the way — Hakone, the Fuji lakes or Izu on the road back, then the last nights in Tokyo. · 5 A Fuji ryokan, then fly home from Haneda — Hakone, the Fuji lakes or Izu as the last night, then the airport; no more Tokyo. · 6 Back to Tokyo — Two more Tokyo nights, then Haneda. |
-
-**The Kanazawa Loop** · 12 nights · 4 separate stays · 9h10 total transit · in Haneda (HND), out Kansai (KIX) · band 9–16
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 4 | 2h35 train |
-| Yudanaka (Shibu Onsen) | 1 | 2h10 train |
-| Kanazawa | 3 | 2h30 train |
-| Kyoto | 4 | 1h15 train · out to Kansai (KIX) |
-
-Stop string: `plan "tokyo:4,yudanaka:1,kanazawa:3,kyoto:4" --in HND --out KIX`
-
-#### Stretched West
-
-Tokyo, Kyoto or Osaka, Hiroshima, one to three ryokan. The first trip stretched west to the inland sea. Band 12–18 nights · HND → HIJ.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · RYOKAN · One night out of Tokyo: Nikkō, Lake Kawaguchi (Mt Fuji) or none — which? `tokyo.choice` | 1 Nikkō — Carved shrines in cedar forest north of Tokyo; out and back from the city. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · **3 None** — No Nikkō; the Tokyo stay runs unbroken. |
-| **Tokyo → Kyoto** | 2 · RYOKAN · A ryokan near Mount Fuji on the way west? `tokyo-kansai.fuji` | **1 Yes** — Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way west. · 2 No — Straight through to Kansai. |
-| **Kyoto** | 3 · CITY · Which Kansai city? `kansai` | **1 Kyoto** — Temples, gardens and the old capital. · 2 Osaka — Osaka only; Kyoto as a day out or skipped. · 3 Kyoto and Osaka — Kyoto first, then Osaka for eating and going out. |
-|  | A night at Nara? | _Yes: not offered here — this trip carries on west, so Nara only fits between Kyoto and Osaka — a day trip otherwise_ |
-| **Kyoto → Hiroshima** | 4 · RYOKAN · A ryokan at Tomonoura on the inland sea? `kansai-hiroshima.tomonoura` | 1 Yes — A small harbour town on the inland sea, an hour short of Hiroshima. · **2 No** — Straight through to Hiroshima. |
-|  | 5 · RYOKAN · A night on Naoshima, the art island? `kansai-hiroshima.naoshima` | 1 Yes — The art island, reached by ferry from Okayama (no kit write-up — book Benesse House direct). · **2 No** — Straight through to Hiroshima. |
-| **Hiroshima** | 6 · RYOKAN · A night on Miyajima? — Yes is on by default from 12 nights, and can be chosen on a shorter trip `hiroshima.miyajima` | 1 Yes — A night on the shrine island, under the torii that stands in the sea. · **2 No** — Miyajima as a day trip from Hiroshima. |
-| **The end** | 7 · END · How does the trip end? `end` | **1 Fly home from Hiroshima** — Out through Hiroshima airport. · 2 Back to Tokyo — Two more Tokyo nights, then Haneda. |
-
-**Stretched West** · 12 nights · 4 separate stays · 8h35 total transit · in Haneda (HND), out Hiroshima (HIJ) · band 12–18
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 5 | 2h10 train |
-| Hakone | 1 | 3h train |
-| Kyoto | 4 | 1h55 train |
-| Hiroshima | 2 | 50 min bus · out to Hiroshima (HIJ) |
-
-Stop string: `plan "tokyo:5,hakone:1,kyoto:4,hiroshima:2" --in HND --out HIJ`
-
-#### Snow Country
-
-Tokyo and the north, then Kanazawa and onward. Tokyo, then north into the snow, then Kanazawa and on to Kyoto or back to Tokyo. Band 9–16 nights · HND → KIX / ITM, or HND → HND.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · RYOKAN · One night out of Tokyo: Nikkō, Lake Kawaguchi (Mt Fuji) or none — which? `tokyo.choice` | 1 Nikkō — Carved shrines in cedar forest north of Tokyo; out and back from the city. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · **3 None** — No Nikkō; the Tokyo stay runs unbroken. |
-| **Tokyo → Kanazawa** | 2 · RYOKAN · Two nights in snow country on the way? `tokyo-kanazawa.snow` | **1 Yes** — Two valley ryokan on the bullet train north of Tokyo. · 2 No — No snow-country nights. |
-|  | 3 · RYOKAN · The Sendai loop and the Tōhoku hot-spring towns? `tokyo-kanazawa.tohoku` | 1 Yes — Sendai, then the north's hot-spring towns: a mountain ryokan and a samurai town. · **2 No** — No Tōhoku leg. |
-| **Kanazawa → Kyoto** | 4 · STOP · A stop at Takayama on the way? `kanazawa-onward.takayama` | 1 Yes — A preserved timber merchant town in the mountains, on the way; the bus from Kanazawa stops at the Shirakawa-gō farmhouses. · **2 No** — Direct to the next city. |
-| **Kyoto** | 5 · CITY · Which city next? `next` | **1 Kyoto** — On to Kyoto, then Kansai airport. · 2 Osaka — Straight to Osaka, then Kansai airport. · 3 Kyoto and Osaka — Kyoto, then Osaka, then Kansai airport. · 4 Back to Tokyo — Loop back over the mountains for a Haneda flight. |
-|  | 6 · STOP · A night at Nara? `kyoto.nara` | 1 Yes — A night among the temples and the deer park, after Kyoto. · **2 No** — Nara as a day trip instead. |
-| **The end** | 7 · END · How does the trip end? `end` | **1 Fly home from the last city** — Out through its own airport. · 2 Sansō Amanosato, below Kōyasan — An eight-room auberge in the Wakayama hills below Kōyasan, booked for its French-Japanese dinner — the FlyerTalk author left calling it one of the best culinary destinations anywhere, and stays through 2025 say the kitchen is still there. A last night built around one dinner, then home. · 3 Kinosaki — The Japan Sea hot-spring town of old inns and public baths. |
-
-**Snow Country** · 13 nights · 5 separate stays · 10h55 total transit · in Haneda (HND), out Kansai (KIX) · band 9–16
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 4 | 1h40 train |
-| Minakami / Tanigawa (snow country) | 1 | 1h25 car (rental or taxi) |
-| Echigo-Yuzawa (snow country) | 1 | 3h30 train |
-| Kanazawa | 3 | 2h30 train |
-| Kyoto | 4 | 1h15 train · out to Kansai (KIX) |
-
-Stop string: `plan "tokyo:4,tanigawa:1,echigoyuzawa:1,kanazawa:3,kyoto:4" --in HND --out KIX`
-
-#### Kyushu South & West
-
-Tokyo and Kyushu, south to west. Kirishima and Kagoshima first, then north and west through Fukuoka to Takeo and Nagasaki. Band 11–20 nights · HND → NGS.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · CITY · Where does the trip start? `start` | **1 Tokyo first** — Tokyo, then a flight to Kagoshima and up to the Kirishima inn. · 2 Straight into Kagoshima — No Tokyo: land at Kagoshima, the Kirishima inn an hour up the road. · 3 Straight into Nagasaki — No Tokyo: land at Nagasaki, hire a car, and run the route the other way round. |
-|  | 2 · RYOKAN · One night out of Tokyo: Nikkō, Lake Kawaguchi (Mt Fuji) or none — which? `tokyo.choice` | 1 Nikkō — Carved shrines in cedar forest north of Tokyo; out and back from the city. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · **3 None** — No Nikkō; the Tokyo stay runs unbroken. |
-| **Kagoshima** | 3 · RYOKAN · A ryokan at Kirishima, straight from the airport? `kagoshima.kirishima` | **1 Yes** — A riverside hot-spring ryokan an hour above Kagoshima, the airport beside it. · 2 No — Kagoshima on its own. |
-| **Kagoshima → Fukuoka** | 4 · STOP · A stop at Kumamoto on the way north? `kagoshima-fukuoka.kumamoto` | 1 Yes — The castle city under the Aso caldera, on the way north. · **2 No** — Straight on. |
-|  | 5 · RYOKAN · A ryokan night on the Amakusa islands? `kagoshima-fukuoka.amakusa` | 1 Yes — A night on the Amakusa islands, the bridged fishing chain west of Kumamoto. · **2 No** — Straight on. |
-| **Fukuoka → Nagasaki** | 6 · RYOKAN · A ryokan at Takeo, between Fukuoka and Nagasaki? `fukuoka-nagasaki.takeo` | **1 Yes** — A small hot-spring town on the line, an hour from Fukuoka, forty minutes from Nagasaki. · 2 No — Straight on to Nagasaki. |
-| **Nagasaki** | 7 · RYOKAN · A ryokan at Unzen after Nagasaki? `nagasaki.unzen` | 1 Yes — The volcano town east of Nagasaki: a hire car at the airport, an hour out. · **2 No** — Nagasaki, then home. |
-| **The end** | 8 · END · How does the trip end? `end` | **1 Fly home from the last stop** — Out through its own airport. · 2 Back to Tokyo — Two more Tokyo nights, then Haneda. |
-
-**Kyushu South & West** · 13 nights · 6 separate stays · 9h20 total transit · 1 flight · in Haneda (HND), out Nagasaki (NGS) · band 11–20
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 4 | 4h flight |
-| Kirishima (Myōken Onsen) | 1 | 55 min train |
-| Kagoshima | 2 | 1h25 train |
-| Fukuoka (Hakata) | 3 | 1h train |
-| Takeo Onsen | 1 | 40 min train |
-| Nagasaki | 2 | 45 min bus · out to Nagasaki (NGS) |
-
-Stop string: `plan "tokyo:4,kirishima:1,kagoshima:2,fukuoka:3,takeo:1,nagasaki:2" --in HND --out NGS`
-
-#### Kyushu South & East
-
-Tokyo and Kyushu, south to the hot-spring east. Kagoshima and its Kirishima ryokan, then up to the hot-spring east. Band 9–15 nights · HND → OIT.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · CITY · Where does the trip start? `start` | **1 Tokyo first** — Tokyo, then a flight to Kagoshima and up to the Kirishima inn. · 2 Straight into Kagoshima — No Tokyo: land at Kagoshima, the Kirishima inn an hour up the road. · 3 Straight into Ōita — No Tokyo: land at Ōita for the east, Kirishima last by the airport home. |
-|  | 2 · RYOKAN · One night out of Tokyo: Nikkō, Lake Kawaguchi (Mt Fuji) or none — which? `tokyo.choice` | 1 Nikkō — Carved shrines in cedar forest north of Tokyo; out and back from the city. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · **3 None** — No Nikkō; the Tokyo stay runs unbroken. |
-| **Kagoshima** | 3 · RYOKAN · A ryokan at Kirishima, straight from the airport? `kagoshima.kirishima` | **1 Yes** — A riverside hot-spring ryokan an hour above Kagoshima, the airport beside it. · 2 No — Kagoshima on its own. |
-| **Kagoshima → Yufuin** | 4 · RYOKAN · A ryokan night on the Amakusa islands? `kagoshima-east.amakusa` | 1 Yes — A night on the Amakusa islands, the bridged fishing chain west of Kumamoto. · **2 No** — Straight on. |
-|  | 5 · STOP · A stop at Kumamoto on the way north? `kagoshima-east.kumamoto` | 1 Yes — The castle city under the Aso caldera, on the way north. · **2 No** — Straight on. |
-| **Kagoshima → Yufuin** | 6 · RYOKAN · A gorge ryokan at Amagase on the way to the east? `kagoshima-yufuin.hita` | 1 Yes — A night in the river gorge on the way, so the east is two nights. · **2 No** — Straight on to the east. |
-| **Yufuin** | 7 · CITY · Which hot-spring town in the east? `east` | **1 Yufuin** — The valley town under Mount Yufu, small ryokans and a mountain skyline. · 2 Beppu — The big steaming hot-spring city on the east coast. · 3 Yufuin and Beppu — The valley town, then the steaming coast an hour down the hill. |
-| **The end** | 8 · END · How does the trip end? `end` | **1 Fly home from the last stop** — Out through its own airport. · 2 Back to Tokyo — Two more Tokyo nights, then Haneda. |
-
-**Kyushu South & East** · 9 nights · 4 separate stays · 9h40 total transit · 1 flight · in Haneda (HND), out Ōita (OIT) · band 9–15
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 5 | 4h flight |
-| Kirishima (Myōken Onsen) | 1 | 55 min train |
-| Kagoshima | 2 | 3h10 train |
-| Yufuin | 1 | 1h bus · out to Ōita (OIT) |
-
-Stop string: `plan "tokyo:5,kirishima:1,kagoshima:2,yufuin:1" --in HND --out OIT`
-
-#### Kyushu North & East
-
-Tokyo and Kyushu, the west coast and the volcanic middle. Nagasaki and the Takeo inn, then Fukuoka, then inland — or east to the hot springs. Band 10–17 nights · HND → KMJ, or HND → OIT.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · CITY · Where does the trip start? `start` | **1 Tokyo first** — Tokyo, then a flight to Nagasaki. · 2 Straight into Nagasaki — No Tokyo: land at Nagasaki, or drive out to the Unzen inn. |
-|  | 2 · CITY · Which way round? `order` | **1 Nagasaki first** — Land at Nagasaki for the city and the Takeo inn, finish inland or east. · 2 The east first — Start inland or east, finish at the Takeo inn and Nagasaki. |
-|  | 3 · RYOKAN · One night out of Tokyo: Nikkō, Lake Kawaguchi (Mt Fuji) or none — which? `tokyo.choice` | 1 Nikkō — Carved shrines in cedar forest north of Tokyo; out and back from the city. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · **3 None** — No Nikkō; the Tokyo stay runs unbroken. |
-| **Nagasaki** | 4 · RYOKAN · A ryokan at Unzen before Nagasaki? `nagasaki.unzen` | 1 Yes — The volcano town east of Nagasaki: fly in, hire a car, an hour out. · **2 No** — Straight to Nagasaki. |
-| **Nagasaki → Fukuoka** | 5 · RYOKAN · A ryokan at Takeo, between Fukuoka and Nagasaki? `nagasaki-fukuoka.takeo` | **1 Yes** — A small hot-spring town on the line, an hour from Fukuoka, forty minutes from Nagasaki. · 2 No — Straight on to Nagasaki. |
-| **Fukuoka → Kumamoto** | 6 · RYOKAN · A ryokan at Kurokawa in the caldera country? `fukuoka-kumamoto.kurokawa` | **1 Yes** — The wooden hot-spring village inland, black-roofed and lantern-lit. · 2 No — Straight on. |
-|  | 7 · STOP · A night at the Takachiho gorge? `fukuoka-kumamoto.takachiho` | **1 Yes** — The gorge and its night-time shrine dance; two hours by car to Kumamoto airport. · 2 No — Straight on to Kumamoto. |
-| **Kumamoto** | 8 · CITY · Where does the second half go? `east` | **1 The volcanic middle** — Inland: the hot-spring village at Kurokawa, the Takachiho gorge, out through Kumamoto. · 2 Yufuin — The valley town under Mount Yufu, small ryokans and a mountain skyline. · 3 Beppu — The big steaming hot-spring city on the east coast. · 4 Yufuin and Beppu — The valley town, then the steaming coast an hour down the hill. |
-|  | 9 · RYOKAN · A ryokan night on the Amakusa islands? `kumamoto.amakusa` | 1 Yes — A night on the Amakusa islands, the bridged fishing chain west of Kumamoto. · **2 No** — Kumamoto on its own. |
-| **The end** | 10 · END · How does the trip end? `end` | **1 Fly home from the last stop** — Out through its own airport. · 2 Back to Tokyo — Two more Tokyo nights, then Haneda. |
-| **Not on this route** | A gorge ryokan at Amagase before the east? | _Yes: not offered here — the leg from Fukuoka (Hakata) to Yufuin is not on this route_ |
-
-**Kyushu North & East** · 13 nights · 7 separate stays · 13h05 total transit · 1 flight · in Haneda (HND), out Kumamoto (KMJ) · band 10–17
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 4 | 4h15 flight |
-| Nagasaki | 2 | 40 min train |
-| Takeo Onsen | 1 | 1h train |
-| Fukuoka (Hakata) | 3 | 2h30 drive |
-| Kurokawa Onsen | 1 | 1h10 drive |
-| Takachiho | 1 | 2h drive |
-| Kumamoto | 1 | 55 min bus · out to Kumamoto (KMJ) |
-
-Stop string: `plan "tokyo:4,nagasaki:2,takeo:1,fukuoka:3,kurokawa:1,takachiho:1,kumamoto:1" --in HND --out KMJ`
-
-#### The Long Line
-
-West to east: Kyoto or Osaka, Hiroshima, Fukuoka. One bullet-train line from Kansai into Kyushu, ryokan along it. Band 11–18 nights · HND or KIX → FUK / OIT / NGS.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · CITY · Where does the trip start? `start` | **1 Tokyo first** — Tokyo, then the train west. · 2 Straight into Kansai — No Tokyo; fly into Kansai airport. |
-|  | 2 · RYOKAN · One night out of Tokyo: Nikkō, Lake Kawaguchi (Mt Fuji) or none — which? `tokyo.choice` | 1 Nikkō — Carved shrines in cedar forest north of Tokyo; out and back from the city. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · **3 None** — No Nikkō; the Tokyo stay runs unbroken. |
-| **Tokyo → Kyoto** | 3 · RYOKAN · A ryokan near Mount Fuji on the way west? `tokyo-kansai.fuji` | **1 Yes** — Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way west. · 2 No — Straight through to Kansai. |
-| **Kyoto** | 4 · CITY · Which Kansai city? `kansai` | **1 Kyoto** — Temples, gardens and the old capital. · 2 Osaka — Osaka only; Kyoto as a day out or skipped. · 3 Kyoto and Osaka — Kyoto first, then Osaka for eating and going out. |
-|  | A night at Nara? | _Yes: not offered here — this trip carries on west, so Nara only fits between Kyoto and Osaka — a day trip otherwise_ |
-| **Kyoto → Hiroshima** | 5 · RYOKAN · A ryokan at Tomonoura on the inland sea? `kansai-hiroshima.tomonoura` | 1 Yes — A small harbour town on the inland sea, an hour short of Hiroshima. · **2 No** — Straight through to Hiroshima. |
-|  | 6 · RYOKAN · A night on Naoshima, the art island? `kansai-hiroshima.naoshima` | 1 Yes — The art island, reached by ferry from Okayama (no kit write-up — book Benesse House direct). · **2 No** — Straight through to Hiroshima. |
-| **Hiroshima** | 7 · RYOKAN · A night on Miyajima? `hiroshima.miyajima` | 1 Yes — A night on the shrine island, under the torii that stands in the sea. · **2 No** — Miyajima as a day trip from Hiroshima. |
-| **The end** | 8 · END · How does the trip end? `end` | **1 Fly home from Fukuoka** — Out through Fukuoka airport. · 2 The hot-spring east — Two ryokan nights, Amagase then Yufuin, out through Ōita. · 3 Takeo and Nagasaki — A ryokan night, then Nagasaki, out through Nagasaki. · 4 Back to Tokyo — Two more Tokyo nights, then Haneda. |
-
-**The Long Line** · 14 nights · 5 separate stays · 9h05 total transit · in Haneda (HND), out Fukuoka (FUK) · band 11–18
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 4 | 2h10 train |
-| Hakone | 1 | 3h train |
-| Kyoto | 4 | 1h55 train |
-| Hiroshima | 2 | 1h05 train |
-| Fukuoka (Hakata) | 3 | 20 min train · out to Fukuoka (FUK) |
-
-Stop string: `plan "tokyo:4,hakone:1,kyoto:4,hiroshima:2,fukuoka:3" --in HND --out FUK`
-
-#### Hokkaido
-
-The northern island in snow, a flight each way. A flight each way, the island's snow and food. Band 8–12 nights · HND → CTS.
-
-| Where | Decision | Options (chosen in bold) |
-|---|---|---|
-| **Tokyo** | 1 · CITY · Where does the trip start? `start` | **1 Tokyo first** — Tokyo, then a flight to Sapporo. · 2 Straight into Sapporo — No Tokyo. |
-|  | 2 · RYOKAN · One night out of Tokyo: Nikkō, Lake Kawaguchi (Mt Fuji) or none — which? `tokyo.choice` | 1 Nikkō — Carved shrines in cedar forest north of Tokyo; out and back from the city. · 2 Lake Kawaguchi (Mt Fuji) — A lakeside ryokan under Mount Fuji, two hours from Tokyo, out and back, so it splits the Tokyo stay. · **3 None** — No Nikkō; the Tokyo stay runs unbroken. |
-| **Sapporo** | 3 · RYOKAN · A hot-spring night at Noboribetsu straight off the plane? `sapporo.noboribetsu` | 1 Yes — The island's big sulphur hot-spring town, an hour and a quarter from the airport. · **2 No** — Straight into Sapporo. |
-| **Niseko (Hirafu)** | 4 · CITY · A mountain night at Niseko? `mountain` | **1 Niseko** — The ski resort's inn night, two hours from Sapporo. · 2 No Niseko — Sapporo unbroken; a hot-spring night near the airport at the end instead. |
-| **The end** | 5 · END · How does the trip end? `end` | **1 Fly home from New Chitose** — Out through Sapporo's airport. · 2 A hot-spring ryokan — A last night at Noboribetsu or Jōzankei, near the airport. · 3 Back to Tokyo — Two more Tokyo nights, then Haneda. |
-
-**Hokkaido** · 9 nights · 4 separate stays · 11h20 total transit · 1 flight · in Haneda (HND), out New Chitose (CTS) · band 8–12
-
-| Stop | Nights | Onward |
-|---|---|---|
-| in from Haneda (HND) | — | 35 min train |
-| Tokyo | 4 | 4h flight |
-| Sapporo | 2 | 3h bus |
-| Niseko (Hirafu) | 1 | 3h bus |
-| Sapporo | 2 | 45 min train · out to New Chitose (CTS) |
-
-Stop string: `plan "tokyo:4,sapporo:2,niseko:1,sapporo:2" --in HND --out CTS`
-
-- **flag** 69 min of travel per night — 60 minutes or more; say why (4h of it is flying, counted at 3h a leg) and show a lighter order beside it.
-<!-- /generated:spines -->
+**With Node.js, `spine <name>` prints one route with its decisions and timeline; don't open the table.** Without it, read that route's section of `data/spines.md`.
 
 ### The corridor and airport tables
 
 **Every leg above is researched**; inn legs are in `data/transit-legs.md`.
 
 
-The same tables `stages/5-route.md` prints, repeated so a change is priced where it is shown. Folded away below: the spines are what this file is read for.
-
-<details>
-<summary>The corridor and airport tables</summary>
-
-<!-- generated:corridors -->
-*176 journeys, door to door — station or hotel at one end to the other, including the walk and the wait, not just the train's timetable. "Changes" is how many times you get off and on again. Every line was looked up in a real timetable; nothing here is calculated. **Every journey runs the same both ways**, and each row is printed in the direction its sourced description was written — read From/To as a pair, not as an order.*
-
-| From | To | Door to door | Changes | Mode | Route |
-|---|---|---|---|---|---|
-| Tokyo | Sendai | 1h40 | 0 | shinkansen | Tōhoku Shinkansen 'Hayabusa' direct Tokyo→Sendai (~1h31). |
-| Tokyo | Kanazawa | 2h40 | 0 | shinkansen | Hokuriku Shinkansen 'Kagayaki' direct Tokyo→Kanazawa (~2h28). |
-| Takayama | Tokyo | 4h55 | 1 | train | JR Ltd Exp 'Hida' Takayama→Nagoya (~2h30), change ~15 min to a Tōkaidō 'Nozomi'→Tokyo (~1h42) + hotel/station ends. (Via Toyama is nominally quicker — 'Hida' ~1h30 + Hokuriku Shinkansen ~2h06 — but only ~4 Toyama through-trains run per day.) |
-| Tokyo | Kyoto | 2h45 | 0 | shinkansen | Tokaido Shinkansen Nozomi direct Tokyo→Kyoto (~2h15). |
-| Osaka | Tokyo | 3h15 | 1 | shinkansen | Tōkaidō 'Nozomi' Tokyo→Shin-Osaka (~2h35, multiple per hour, ¥13,870 non-reserved / ¥14,500 reserved; 'Hikari' ~3h), then the Midōsuji subway Shin-Osaka→Umeda — a ~4-min ride, ~15 min with the walk and wait, and the leg's single self-handled change. ⚠ Tōkaidō services run all-reserved over the New Year peak — book ahead. |
-| Tokyo | Hakone | 2h10 | 1 | train | Odakyu Romancecar Shinjuku→Hakone-Yumoto (~85 min), Tozan railway→Kōwakudani (~35 min), 5-min inn shuttle (reserve). |
-| Tokyo | Nikkō | 2h | 0 | train | Tōbu Ltd Exp Asakusa→Tōbu-Nikkō (~2h), then ~5-min taxi. |
-| Tokyo | Izu peninsula (Shuzenji) | 1h45 | 0 | train | 'Kodama'/'Hikari' Tokyo→Mishima (~45-55 min, every ~30 min), then the flat-rate cab into the Shuzenji valley (~40-50 min, book with the room). No self-handled change. Rail alt: Izuhakone Sunzu line→Shuzenji (~35 min) + short taxi, +1 change. |
-| Tokyo | Echigo-Yuzawa (snow country) | 1h45 | 0 | train | Jōetsu Shinkansen Tokyo→Echigo-Yuzawa (~75 min), then ~30 min by car (inn can arrange). |
-| Tokyo | Minakami / Tanigawa (snow country) | 1h40 | 0 | train | Jōetsu Shinkansen Tokyo→Jōmō-Kōgen (~66–70 min), then a ~20-min taxi (¥5,500 on a 2024 guest report; rank taxis wait at the station). Senjuan's own access page gives this exact chain as 約100分 door-to-door from Tokyo Stn — that's the figure used here. Its free pickup runs from MINAKAMI Stn (Jōetsu-line local), not Jōmō-Kōgen, and the inn quotes that relay-bus-to-Minakami chain at 約110分 — so the taxi wins by ~10 min and a great deal of hassle. |
-| Lake Kawaguchi (Mt Fuji) | Tokyo | 2h | 0 | train | JR 'Fuji Excursion' Ltd Exp Kawaguchiko→Shinjuku direct (~2h, ~4/day). Miss it → Fujikyu→Ōtsuki + Chūō Ltd Exp = ~2h25, 1 change. |
-| Tokyo | Kakunodate | 3h05 | 0 | shinkansen | Akita Shinkansen 'Komachi' direct Tokyo→Kakunodate (~3h, one seat). Snow-prone on the single-track stretch past Morioka. |
-| Tokyo | Nyūtō Onsen | 4h | 1 | shinkansen | Akita Shinkansen 'Komachi' Tokyo→Tazawako ~2h50 (slower runs to 3h12), then the Ugo Kōtsū Nyūtō-line bus from Tazawako Station bay 1, 45-50 min to the Nyūtō Onsen-kyō stops, ~9-10 departures a day (¥800). The hourly headway means a 15-30 min wait, which is what makes it four hours door to door; a taxi is ~30 min / ~¥7,000. ⚠ January: the Komachi runs snow-prone single track past Morioka and the bus climbs a snow-walled mountain road. Tsuru-no-yu meets guests at the Alpa Komakusa stop by arrangement; Taenoyu runs no station shuttle. |
-| Tokyo | Nagoya | 2h05 | 0 | shinkansen | Tōkaidō 'Nozomi' Tokyo→Nagoya, ~1h35–1h40, every ~10 min ('Hikari' ~1h50; 'Kodama' ~2h50). Station-anchored like tokyo>kyoto — from a central hotel door add the walk to the trunk. |
-| Sendai | Kanazawa | 4h30 | 1 | train (two researched halves) | No single through-service — the real route changes at Tokyo (≈4 hr 30 min door-to-door). Times composed from the researched legs to and from Tokyo. |
-| Sendai | Takayama | 6h30 | 2 | train (two researched halves) | No single through-service — the real route changes at Tokyo (≈6 hr 30 min door-to-door). Times composed from the researched legs to and from Tokyo. |
-| Minakami / Tanigawa (snow country) | Sendai | 2h30 | 1 | train | Inn shuttle to Jōmō-Kōgen, Jōetsu Shinkansen→Ōmiya (~45 min), change to Tōhoku Shinkansen 'Hayabusa'→Sendai (~1h20) — all Shinkansen, one change. |
-| Kakunodate | Sendai | 2h15 | 0 | shinkansen | Akita Shinkansen 'Komachi' Kakunodate→Morioka→Sendai as one through train (~2h05, no change), then a ~12-min taxi/inn car at the Kakunodate end (reserve). |
-| Sendai | Nyūtō Onsen | 2h30 | 1 | shinkansen | The 'Komachi' is a through train at Sendai, so Sendai→Tazawako is 1h19 with no change, then the same 45-50 min hourly Nyūtō-line bus. ⚠ Same January exposure on the Morioka-Tazawako section and the mountain bus road. |
-| Takayama | Kanazawa | 2h25 | 0 | bus | Nohi/Hokutetsu highway bus Takayama Nohi Bus Center→Kanazawa Stn west exit via Shirakawa-gō (~2h15, direct, reserve — the bus centre is at Takayama Stn, a 7-min walk from the inn). No rail link exists; the bus is the fast way. |
-| Kanazawa | Kyoto | 2h30 | 1 | train | Hokuriku Shinkansen Kanazawa→Tsuruga (~50 min), change to Thunderbird Ltd Exp→Kyoto (post-2024 routing). Snow-risk in January. |
-| Osaka | Kanazawa | 2h45 | 1 | train | Ltd Exp 'Thunderbird' Osaka Stn→Tsuruga (~1h20), ~10-min change at Tsuruga, Hokuriku Shinkansen Tsuruga→Kanazawa (~40 min) — ~2h10–2h30 station to station. Departs central Osaka, so there is no Shin-Osaka hop; the Tsuruga change is the one the Mar 2024 extension imposed (the one-seat Thunderbird to Kanazawa is gone). ⚠ January snow on the Hokuriku coast delays this corridor. |
-| Kanazawa | Nikkō | 4h | 2 | shinkansen | Hokuriku Shinkansen Kanazawa→Ōmiya (~2h01), Tōhoku 'Yamabiko'/'Nasuno' Ōmiya→Utsunomiya (~25 min), change to the JR Nikkō Line local→Nikkō (~45 min, ~hourly) + inn shuttle. Two changes (Ōmiya, Utsunomiya) — reaches Fufu via the JR side, not the Asakusa Tōbu. |
-| Echigo-Yuzawa (snow country) | Kanazawa | 3h30 | 1 | shinkansen | Modern route is all-Shinkansen with ONE change: ~25-min inn car/flat-¥5,000 taxi to Echigo-Yuzawa, Jōetsu 'Toki'→Takasaki (~22 min), cross to the Hokuriku 'Hakutaka'→Kanazawa (~2h05, timetabled; timed pairings run the station chain in 2h55–3h00). ~3h30 door-to-door. (Hokuhoku alt via Jōetsumyōkō is ~3h40–4h over 2–3 changes on a sparse line where half the trains terminate at Muikamachi and no IC cards are accepted — no faster, far less robust.) |
-| Kanazawa | Yamashiro Onsen (Kaga) | 35 min | 0 | train | Kanazawa→Kaga-Onsen (~15–30 min), then Beniya Mukayu's free on-demand shuttle (~15 min; runs 14:20–18:00, call your arrival time ahead; returns every 30 min 8:45–11:15) — or a ~¥3k taxi. |
-| Kanazawa | Yamanaka Onsen (Kaga) | 55 min | 0 | train | Kanazawa→Kaga-Onsen (~25 min), then ~25-min taxi up to Yamanaka (inn can arrange). |
-| Minakami / Tanigawa (snow country) | Kanazawa | 3h15 | 1 | shinkansen | ~20-min taxi to Jōmō-Kōgen, Jōetsu Shinkansen→Takasaki (~15 min), cross to the Hokuriku 'Hakutaka'→Kanazawa (2h15–2h18, timetabled). One change, at Takasaki. Sibling of echigoyuzawa>kanazawa and ~30 min shorter for the same reasons Senjuan is always nearer: Jōmō-Kōgen is closer to Takasaki and the last mile is a shorter taxi. |
-| Takayama | Kyoto | 3h50 | 1 | train | JR Ltd Exp 'Hida' Takayama→Nagoya (~2h30; 10/day — hourly only ~11:30–16:30, with 2h gaps outside), ~15-min transfer to a Tōkaidō Shinkansen 'Nozomi'→Kyoto (34 min). Alt with NO change: Hida 36 departs Takayama 15:33 direct to Kyoto, arr 19:17. ⚠ The Takayama line is snow-exposed — JR Central posts 大雪 advisories most Januaries; keep same-day slack. (All-reserved Dec 25–Jan 5; mixed seating otherwise.) Equal-time alternative that dodges that exposure: the Nohi highway bus Takayama→Nagoya + the same Nozomi — Maps returns this chain, not the Hida, as its three fastest (3h25–3h33 station-to-station), so take whichever the weather favours. |
-| Takayama | Osaka | 3h55 | 2 | train | JR Ltd Exp 'Hida' Takayama→Nagoya (~2h25; 10/day, hourly only ~11:30–16:30, 2h gaps outside), ~20-min cross-platform transfer to a Tōkaidō Shinkansen 'Nozomi' Nagoya→Shin-Osaka (~50 min, frequent), then the Midōsuji subway Shin-Osaka→Umeda/Namba (~5–10 min) + the walk to the hotel. Two changes, at Nagoya and Shin-Osaka. ⚠ the Takayama Line is snow-exposed — JR Central posts 大雪 advisories most Januaries, and Dec 25–Jan 5 is all-reserved; keep same-day slack. Equal-time alternative that dodges the exposure: the Nohi highway bus Takayama→Nagoya + the same Nozomi. Sources: japan-guide Takayama access; JR Central Tōkaidō/Takayama Line timetables. |
-| Takayama | Yamashiro Onsen (Kaga) | 2h35 | 1 | train | JR Ltd Exp 'Hida' Takayama→Toyama (~1h30), cross to the Hokuriku Shinkansen down to Kaga-Onsen — Maps times the pair at 2h21 station-to-station (11:03→13:24, ¥8,710) — then Beniya Mukayu's free on-demand shuttle (~15 min; call your arrival ahead). One change at Toyama. ⚠ only ~4 Hida round trips/day run through to Toyama — pin the departure before booking. Fallback, and the more forgiving option if the morning doesn't line up: Nohi bus Takayama→Kanazawa (~2h15, direct, reserved) + Hokuriku Shinkansen Kanazawa→Kaga-Onsen (~20 min), which Maps times at 3h07 station-to-station → ~3.4h door-to-door. |
-| Takayama | Yamanaka Onsen (Kaga) | 2h50 | 1 | train | JR Ltd Exp 'Hida' Takayama 11:03→Toyama 12:32 (1h29), cross to a through Hokuriku Shinkansen→Kaga-Onsen (43 min, hourly) — Maps times the pair at 2h21 station-to-station — then a ~25-min taxi up to Yamanaka Onsen (the inn can arrange). One change at Toyama. ⚠ hangs on the 11:03 Hida: only ~4 through-trains/day reach Toyama, and every other departure is the Takayama Line local (2h16–2h25 to Toyama alone). Miss it and the fallback is the Nohi bus Takayama→Kanazawa (~2h15) + the southbound leg, ~3.3h — which is what |
-| Takayama | Nagoya | 2h45 | 0 | train | JR Ltd Exp 'Hida' Takayama→Nagoya, ~2h25 direct, 10 a day (hourly only ~11:30–16:30, 2h gaps outside), ¥5,610 unreserved / ¥6,140 reserved, + the 7-min walk from the inn/old town. ⚠ Snow-exposed — JR Central posts 大雪 advisories most Januaries, all-reserved Dec 25–Jan 5. Equal-time alternative when the line is under an advisory: the Nohi highway bus Takayama Nōhi BC→Meitetsu BC Nagoya, ~2h45, reserved. |
-| Kyoto | Nara | 45 min | 0 | train | Kintetsu Kyoto→Kintetsu-Nara (~45 min), ~5-min taxi. |
-| Osaka | Kyoto | 45 min | 0 | train | JR Special Rapid Kyoto→Osaka Stn (~29–30 min, ¥580, frequent, no change) — central station to central station, so ~45 min door-to-door with the hotel ends. Alternatives from the Gion/Kawaramachi side: Hankyu Kyoto-Kawaramachi→Osaka-Umeda ~40 min ¥410, Keihan Sanjō→Yodoyabashi ~50 min ¥490. |
-| Hiroshima | Kyoto | 1h55 | 0 | shinkansen | Sanyo+Tokaido Shinkansen Nozomi direct Hiroshima→Kyoto (~1h35). |
-| Fukuoka (Hakata) | Kyoto | 3h30 | 0 | shinkansen | Sanyo/Tokaido Shinkansen Nozomi/Mizuho Hakata→Kyoto, no change (~3h). |
-| Kagoshima | Kyoto | 5h15 | 1 | shinkansen | Kyushu Shinkansen Mizuho Kagoshima-Chūō→Shin-Osaka (~3h45), change to Tokaido→Kyoto. |
-| Hakone | Kyoto | 3h | 1 | train | Direct Tozan BUS Gōra/Sengokuhara→Odawara (~45 min — one seat; Tozan rail adds a Hakone-Yumoto change), then Tōkaidō Shinkansen→Kyoto (~1h50 on the ~2-hourly Odawara-calling 'Hikari'; 'Kodama'+change or ~2h40 all-Kodama otherwise). |
-| Kyoto | Nikkō | 4h40 | 2 | shinkansen | Tōkaidō 'Nozomi' Kyoto→Tokyo (~2h15, ~4/hr), cross the Tokyo Stn Shinkansen concourse to a Tōhoku 'Yamabiko'/'Nasuno'→Utsunomiya (~50 min), change to the JR Nikkō Line local→Nikkō (~45 min, ~1–2/hr) + inn shuttle. Two self-handled changes (Tokyo, Utsunomiya). Chosen over the Asakusa Tōbu 'Spacia' (same ~1h50 tail, but a ~20–25-min crosstown from Tokyo Stn on top = +1 change). ⚠ ends on the hourly, snow-slow Nikkō local; ⚠ Tōkaidō services run all-reserved over the New Year peak. |
-| Izu peninsula (Shuzenji) | Kyoto | 2h40 | 0 | train | The inn-bookable flat-rate cab Shuzenji valley→Mishima (~40-50 min; Asaba ¥12-15k, book with the room — Asaba runs NO shuttle), then the direct Mishima-calling 'Hikari'→Kyoto (1h50, ~2-hourly, dep Mishima :58 — reserve; hourly 'Kodama'+change fallback). No self-handled change. Rail alt: Sunzu line→Mishima (~35 min), +1 change. |
-| Yamashiro Onsen (Kaga) | Kyoto | 2h | 1 | train | Beniya Mukayu shuttle→Kaga-Onsen (~15 min), 'Tsurugi'→Tsuruga (~37 min), cross-platform change (~10 min), 'Thunderbird' Ltd Exp→Kyoto (~55 min) the old ~1h30 used a stale pre-extension Thunderbird time. |
-| Yamanaka Onsen (Kaga) | Kyoto | 1h35 | 1 | train | Kaga-Onsen→Tsuruga (~30 min), 'Thunderbird' Ltd Exp→Kyoto (~1h25). |
-| Kyoto | Lake Kawaguchi (Mt Fuji) | 4h15 | 1 | shinkansen | Round the south side of Fuji rather than back through Tokyo: Fujikyu 'Mishima·Kawaguchiko Liner' bus Kawaguchiko→Mishima (~1h30–1h40, roughly hourly, ¥2,700 — japan-guide, Oct 2025), one change at Mishima, then the Tōkaidō Shinkansen Mishima→Kyoto (~1h51 on a Hikari that calls at Mishima, ~2h27 on the all-stations Kodama — ekitan). ~4h15 door-to-door with the inn shuttle and the change. (Via Tokyo — 'Fuji Excursion'→Shinjuku, cross to Tokyo Station, 'Nozomi'→Kyoto — is ~4h30 and two changes, and the Fuji Excursion runs only ~4/day.) |
-| Kyoto | Miyajima | 2h40 | 2 | train | Shinkansen Kyoto→Hiroshima (~1h40), JR to Miyajimaguchi + ferry (~40 min), then ~3-min walk. |
-| Kyoto | Okayama | 1h30 | 0 | shinkansen | Tōkaidō/Sanyō Shinkansen Kyoto→Okayama, ~60 min on a 'Nozomi' (several an hour) or ~90 min on the hourly 'Hikari', no change; 1.5h is door to door with platform access. |
-| Kyoto | Nagoya | 55 min | 0 | shinkansen | Tōkaidō 'Nozomi' Kyoto→Nagoya ~35 min (several an hour; 'Hikari'/'Kodama' 40–60 min), ¥5,170 unreserved / ~¥6,000 reserved. The shortest Shinkansen hop on the board. |
-| Nara | Osaka | 1h | 0 | train | Kintetsu Nara Line Rapid Express Kintetsu-Nara→Osaka-Namba (~36 min, direct, ~every 15 min). |
-| Osaka | Hiroshima | 2h05 | 1 | shinkansen | San'yō 'Nozomi' Shin-Osaka→Hiroshima (~1h25; ~80 min on the fastest), plus the Midōsuji hop between Umeda and Shin-Osaka at the Osaka end. 'Sakura'/'Mizuho' run the same corridor a few minutes slower. |
-| Osaka | Fukuoka (Hakata) | 3h05 | 1 | shinkansen | San'yō 'Nozomi'/'Mizuho' Shin-Osaka→Hakata (~2h30, several per hour, one seat), plus the Midōsuji hop between Umeda and Shin-Osaka. Hakata Stn is central Fukuoka, so no last mile at the far end. |
-| Osaka | Hakone | 3h25 | 2 | shinkansen | Midōsuji hop Umeda→Shin-Osaka, Tōkaidō 'Hikari' Shin-Osaka→Odawara (~2h05 — the same ~2-hourly Odawara-calling 'Hikari' the hakone>kyoto leg uses at ~1h50 to Kyoto, plus the ~15-min Kyoto–Shin-Osaka segment; 'Nozomi' skips Odawara and all-'Kodama' is ~2h40), then the direct Tozan BUS Odawara→Gōra/Sengokuhara (~45 min, one seat; the Tozan rail adds a Hakone-Yumoto change). |
-| Osaka | Nikkō | 5h10 | 3 | shinkansen | Midōsuji hop Umeda→Shin-Osaka, Tōkaidō 'Nozomi' Shin-Osaka→Tokyo (~2h35, ~4/hr), cross to a Tōhoku 'Yamabiko'/'Nasuno'→Utsunomiya (~50 min), then the JR Nikkō Line local→Nikkō (~45 min, ~1–2/hr) + inn shuttle. Three self-handled changes (Shin-Osaka, Tokyo, Utsunomiya) — the extra half-hour over the Kyoto twin is the further Nozomi run plus the Midōsuji hop. ⚠ the hourly Nikkō local is the fragile end; ⚠ all-reserved Tōkaidō over New Year. |
-| Osaka | Nagoya | 1h35 | 1 | shinkansen | Tōkaidō 'Nozomi' Shin-Osaka→Nagoya (~50 min; 'Hikari'/'Kodama' 55–70 min), plus the Midōsuji hop between Umeda and Shin-Osaka. The shortest Shinkansen hop on the board out of Osaka. |
-| Hiroshima | Fukuoka (Hakata) | 1h05 | 0 | shinkansen | Sanyo Shinkansen Nozomi direct Hiroshima→Hakata, no change (~1h). |
-| Miyajima | Hiroshima | 1h | 1 | train | Ferry + JR back to Hiroshima (~50 min). |
-| Hiroshima | Okayama | 55 min | 0 | shinkansen | Sanyō Shinkansen Hiroshima→Okayama, 34-35 min on a 'Nozomi' (3+ an hour) or 39 min on a 'Sakura'/'Hikari', no change. |
-| Hiroshima | Naoshima (Miyanoura) | 2h45 | 3 | ferry | 'Nozomi' Hiroshima→Okayama (~35 min), Uno Line to Uno (~50 min, usually a change at Chayamachi), then the 20-min Shikoku Kisen ferry to Miyanoura. Work backwards from the 20:25 last sailing — leave Hiroshima by about 17:30. |
-| Beppu | Fukuoka (Hakata) | 2h | 0 | train | Ltd Exp 'Sonic' Beppu→Hakata, ~1h51–2h05, NO change — and it leaves about every 30 minutes from early morning to late evening (JR Kyushu; jrpass.com). ~¥6,380 unreserved / ¥6,910 reserved. The single easiest leg in Kyushu: one seat, turn-up-and-go frequency, up the Nippō line along Beppu Bay via Kokura. |
-| Kumamoto | Fukuoka (Hakata) | 40 min | 0 | shinkansen | Kyushu Shinkansen Kumamoto→Hakata — 'Mizuho' ~33 min, 'Sakura' ~38; several per hour. |
-| Fukuoka (Hakata) | Nagasaki | 2h | 1 | train | Nishi-Kyushu Shinkansen + Ltd Exp Hakata→Nagasaki via Takeo-Onsen (~2h). |
-| Fukuoka (Hakata) | Kagoshima | 1h25 | 0 | shinkansen | Kyushu Shinkansen 'Mizuho' Hakata→Kagoshima-Chūō (~1h17; 'Sakura' ~1h35), no change. |
-| Fukuoka (Hakata) | Miyajima | 2h15 | 2 | train | Sanyo Shinkansen Nozomi Hakata→Hiroshima (~1h), JR Sanyo Main Line→Miyajimaguchi (~25 min), then the ~10-min ferry to Miyajima + short walk. |
-| Yufuin | Fukuoka (Hakata) | 2h10 | 0 | train | Ltd Exp back toward Hakata (~2h10). |
-| Amakusa (Matsushima) | Fukuoka (Hakata) | 1h55 | 1 | train | Inn-arranged car Tayuta→JR Kumamoto ~1h (per Tayuta's own access chart) via the Five Bridges + Misumi — coastal, snow-proof — then Kyushu Shinkansen 'Sakura'/'Mizuho' Kumamoto→Hakata (~33 min, every 20-30 min). Rail alt: 20-min taxi/boat→Misumi + JR Misumi line 50 min→Kumamoto (+1 change). |
-| Kurokawa Onsen | Fukuoka (Hakata) | 2h30 | 0 | car | Rental car ~117 km / ~2h30: R212 to Hita IC, Ōita Expwy → Tosu JCT → Kyushu Expwy → Dazaifu IC (Kurokawa Onsen Ryokan Association and Ichinoi access pages, 2026-09-13). Studless tyres Dec–Feb. Without a car: the direct highway bus Kurokawa→Hakata (~2.5–3h, reserve). |
-| Amagase (Hita) | Fukuoka (Hakata) | 1h45 | 0 | train | Kyudai-line Ltd Exp 'Yufu'/'Yufuin no Mori' Amagase→Hakata, 1h35 ride + the Tensui pickup to Amagase Station. |
-| Beppu | Kumamoto | 2h30 | 1 | train | Ltd Exp 'Sonic' Beppu→Kokura (~1h25, ~2/hr), change inside Kokura to the Kyushu Shinkansen 'Mizuho'/'Sakura'→Kumamoto (~50 min). ~2h30 door-to-door, one change at a single station. (The DIRECT cross-island option — the Hōhi-line Ltd Exp over the Aso caldera — is the scenic one but takes ~3h–3h30 and runs only 2/day, departing Kumamoto just after 09:00 and 15:00; treat it as a sightseeing choice, not the transfer.) |
-| Beppu | Nagasaki | 4h | 2 | train | The long diagonal: Ltd Exp 'Sonic' Beppu→Hakata (~1h55–2h05), 'Relay Kamome'→Takeo-Onsen, timed cross-platform change to the Nishi-Kyushu Shinkansen 'Kamome'→Nagasaki (~2h Hakata→Nagasaki all told). ~4h, two changes, both high-frequency. By car ~245 km / ~3h15 (Ōita Expwy → Tosu JCT → Nagasaki Expwy) — the Nagasaki Expwy has no winter-regulated section, but the Hita–Hiji stretch at the Beppu end is an official winter-tire zone in January. |
-| Beppu | Kagoshima | 3h10 | 1 | train | Ltd Exp 'Sonic' Beppu→Kokura (~1h25, ~2/hr), change at Kokura to a through 'Mizuho' down the Kyushu Shinkansen→Kagoshima-Chūō (~1h35; Kokura is a Mizuho stop, so this is one change for the whole island). ~3h10–3h20. (Doubling back via Hakata — Sonic ~1h51 + 'Mizuho' ~1h17 — comes out the same or slightly worse; Kokura is the cleaner pivot. The Nippō line straight down the east coast is a half-day — don't.) |
-| Beppu | Yufuin | 1h | 0 | bus | Kamenoi bus Beppu Station→Yufuin Station, ~50 min, 1–2 per hour, ¥1,100 (japan-guide) — the turn-up-and-go option, and the reason Beppu and Yufuin pair so easily. ~1h05 by the Kurokawa association's reckoning; allow the inn shuttle at the Yufuin end. Scenic alt: the Ltd Exp 'Yufu'/'Yufuin-no-Mori' runs Beppu–Ōita–Yufuin direct in ~55 min, but only ~2–3/day and every seat is reserved (no unreserved cars at all) — book it as an experience, not a connection. Plain JR is ~80 min with a change at Ōita. By car ~1h over the top of the Yamanami. |
-| Beppu | Kurokawa Onsen | 2h25 | 0 | bus | Kyushu Ōdan Bus direct, one seat over the Yamanami: Beppu Station 08:09 → Kurokawa Onsen 10:35 (~2h26; it's the same Beppu–Yufuin–Kurokawa–Aso–Kumamoto cross-island line). ⚠ Only 2 buses/day each way and the Beppu departure is the morning one — reserve (tickets are not sold at the stop machines), and the last Kurokawa→Yufuin/Beppu return is 16:55, so a transfer day must move early. By car it's the better call here: ~66 km / ~1h10 via Beppu IC → Hiji JCT → Kuju IC and the Yamanami Highway, but budget ~1h45 in January — the road crosses the Kuju highlands above 1,000 m and shaded stretches hold ice for days (low-road fallback via Kokonoe IC + R387). |
-| Kumamoto | Nagasaki | 2h | 2 | train | Shinkansen→Shin-Tosu (~25 min), 'Relay Kamome'→Takeo-Onsen (timed cross-platform change), 'Kamome'→Nagasaki — ~2h all told. (The Ocean Arrow ferry + Shimabara Railway route is scenic and ~3.5h.) |
-| Kumamoto | Kagoshima | 50 min | 0 | shinkansen | 'Mizuho'/'Sakura' Kumamoto→Kagoshima-Chūō (~44–57 min, ~hourly+). |
-| Amakusa (Matsushima) | Kumamoto | 1h10 | 0 | car/train | By car ~1h10 via the Five Bridges, Misumi and R57 — coastal and effectively snow-proof. Carless parity (~1¼h): 15-min Takarajima-Line boat Matsushima Port⇄Misumi port (+2-min walk to the station) or 20-min taxi, then Misumi Line⇄Kumamoto ~50–60 min — both Tayuta and Amanojyaku sync pickups. ('Amakusa-gō' rapid bus Matsushima→Sakuramachi BT ~1h20, ~9/day, no reservation.) |
-| Kurokawa Onsen | Kumamoto | 1h50 | 0 | car | Rental car ~77 km / ~1h50 via Senomoto + R57 (or the Milk Road rim), budget 2h15–2h30 in January — the Aso rim roads can gate-close in ice (owner: the volcanic middle assumes a car, 2026-09-13). Without a car: Kyushu Ōdan bus one-seat Kurokawa→Kumamoto Stn (~2h38; 3/day down, only 2/day back up — reserve). Also stops at Kumamoto Airport (~1h50) en route. By car ~77 km / ~1h50 via Senomoto + R57 (or the Milk Road rim), budget 2h15–2h30 in January — the Aso rim roads can gate-close in ice. |
-| Takachiho | Kumamoto | 2h | 0 | car | By car ~85 km via R218 + the free E77 Kyushu-Chūō sections (open since Feb 2024): ~1h45 normal, budget 2h in January. R218 stays off the Aso rim (occasional chain regulation on the Kyushu-sanchi crossing; avoid the higher R325/Takamori route in ice). (Transit: 'Takachiho-gō' express bus→Sakuramachi BT ~2h45, only 2/day — reserve.) |
-| Kagoshima | Nagasaki | 3h | 2 | shinkansen | Kyushu Shinkansen 'Mizuho'/'Sakura' Kagoshima-Chūō→Shin-Tosu (~1h10–1h25), change to the 'Relay Kamome' Ltd Exp→Takeo-Onsen (~50 min), then cross-platform to the Nishi-Kyushu Shinkansen 'Kamome'→Nagasaki (~30 min). ~3h, 2 changes. |
-| Amakusa (Matsushima) | Nagasaki | 3h25 | 3 | train | Carless via the Misumi corridor: inn-synced 15–20-min boat/taxi to Misumi, Misumi Line→Kumamoto (~50–60 min), then Shinkansen→Shin-Tosu + Relay Kamome→Kamome to Nagasaki (~2h) — all-rail, snow-proof. Drivers' variant (the ferry drive): ~45 min to Oniike Port, Shimatetsu car ferry→Kuchinotsu (30 min, ~every 45), then ~1h45 down the Shimabara peninsula with Sakitsu Church and the Unzen jigoku en route (~3.5h; winter gales occasionally cancel the strait ferry). |
-| Kurokawa Onsen | Nagasaki | 4h35 | 2 | bus | Direct highway bus Kurokawa→Hakata (~3h, only 2–3/day — reserve), then 'Relay Kamome'→Takeo-Onsen + 'Kamome'→Nagasaki (~1.4h). January snow can detour the Kurokawa road. |
-| Kagoshima | Amakusa (Matsushima) | 2h20 | 1 | train | Kyushu Shinkansen 'Sakura' Kagoshima-Chūō→Kumamoto (~48 min), change to the JR Misumi line (~50 min — ⚠ 14-18/day, plan the connection), then the 20-min taxi/boat Misumi→Tayuta (the inn's own access chart; inn-synced Takarajima boat where sailing — Iruka 1/2 suspended Dec–Mar, 3-5 sailings remain). Carless, coastal, snow-proof. |
-| Izu peninsula (Shuzenji) | Hakone | 1h50 | 2 | train | Sunzu to Mishima (self-change to Tōkaidō), short trunk hop to Odawara, second self-change onto the Tozan railway to Kōwakudani. Low-elevation, snow-mild. |
-| Lake Kawaguchi (Mt Fuji) | Hakone | 3h45 | 3 | train | Fuji Excursion Kawaguchiko→Shinjuku (~4/day), cross to Tokyo, Tōkaidō to Odawara, Hakone Tozan up to Yumoto (self-change at Odawara) + inn shuttle. The seasonal Gotemba bus would cut a change but is January-unreliable. |
-| Echigo-Yuzawa (snow country) | Nikkō | 3h10 | 2 | shinkansen | Inn car to Echigo-Yuzawa, Jōetsu Shinkansen through to Ōmiya, change to the Tōhoku Shinkansen for Utsunomiya, then JR Nikkō Line local to Nikkō. Two changes (Ōmiya, Utsunomiya); ⚠ the Nikkō-Line finish is the fragile bit in January. |
-| Minakami / Tanigawa (snow country) | Nikkō | 2h50 | 2 | shinkansen | Taxi to Jōmō-Kōgen, Jōetsu Shinkansen through to Ōmiya, change to the Tōhoku Shinkansen for Utsunomiya, then the JR Nikkō Line local up to Nikkō + inn shuttle. ⚠ ends on the hourly Nikkō-Line local — snow-slow. |
-| Nikkō | Kakunodate | 4h35 | 2 | shinkansen | JR Nikkō Line local to Utsunomiya, a 'Yamabiko' up to Morioka, then change to the 'Komachi' onto the Akita branch for Kakunodate + taxi. The fast Hayabusa/Komachi skip Utsunomiya, so you ride the slower Yamabiko north; ⚠ long and on the fragile single-track Komachi branch in snow. (If no through Morioka Yamabiko lines up, add a Sendai change.) |
-| Lake Kawaguchi (Mt Fuji) | Izu peninsula (Shuzenji) | 3h45 | 3 | train | Fuji Excursion to Shinjuku (~4/day), cross to Tokyo, Tōkaidō to Mishima, then Izuhakone Sunzu to Shuzenji (self-change at Mishima) + taxi. ⚠ three changes plus the sparse Fuji Excursion. |
-| Echigo-Yuzawa (snow country) | Minakami / Tanigawa (snow country) | 1h25 | 0 | car | RAIL-primary: inn car→Echigo-Yuzawa (~30 min), one-stop Jōetsu Shinkansen→Jōmō-Kōgen (~13 min, ~hourly 'Toki'), ~20-min taxi to Senjuan. No self-handled change. Car alt: ~55 km/~55 min via the Kan-Etsu Expressway — faster on a clear day, but ⚠ chains banned in-tunnel, checkpoints, and NEXCO preventive closures in heavy snow (Dec-2020 precedent). (Minakami-local version: Senjuan shuttle→Minakami + Jōetsu-line local ~40 min, ~6-8/day — similar total.) |
-| Echigo-Yuzawa (snow country) | Kakunodate | 4h20 | 1 | shinkansen | Jōetsu Echigo-Yuzawa→Ōmiya, change to the through Akita 'Komachi' to Kakunodate + taxi. Single change at Ōmiya; ⚠ January snow can slow the Komachi north of Morioka. |
-| Yamanaka Onsen (Kaga) | Yamashiro Onsen (Kaga) | 30 min | 0 | car | Trivial shared-station pairing — both inns hang off Kaga-Onsen Stn, so it's a single direct taxi between the two onsen towns (~20–30 min), no rail at all. |
-| Minakami / Tanigawa (snow country) | Kakunodate | 4h05 | 1 | shinkansen | Jōetsu Shinkansen→Ōmiya (backtrack), change to Akita 'Komachi'→Kakunodate (Ōmiya→Kakunodate ~2h35) + ~12-min taxi. ⚠ Komachi on snow-prone conventional track past Morioka. |
-| Yufuin | Amakusa (Matsushima) | 3h05 | 0 | car | ~222 km, ~3h05: Oita Expwy → Tosu JCT → Kyushu Expwy → Matsubase IC (2h04, ¥4,640), then R266 via Misumi and the Five Bridges to Matsushima (~1h). Budget 3¾–4h — the Hita–Hiji zone at the start only; coastal and snow-free past Tosu. (Carless: Yufuin no Mori→Hakata + Shinkansen→Kumamoto + Misumi Line + boat/taxi ≈ 4.2h, 3 changes — the car saves over an hour here.) |
-| Kurokawa Onsen | Yufuin | 1h45 | 0 | bus | Kyushu Ōdan Bus direct (the Beppu–Yufuin–Kurokawa–Aso–Kumamoto cross-island line), ~1h45, ~¥2,370. ⚠ Only 2 buses/day each way — reserve; the last Kurokawa→Yufuin/Beppu departure is 16:55, so the transfer day must move by early afternoon. By car: 48 km straight over the Yamanami, ~1h05 (budget 1h30) — it crosses Makinoto Pass (1,330 m) itself and shaded stretches hold ice for days; iced over, the low road via Kokonoe IC + R387 (~600 m max) runs ~1h20. |
-| Yufuin | Takachiho | 2h30 | 0 | car | By car (~105 km): Yamanami Highway over the Makinoto Pass (1,330 m) past Kurokawa and the Aso rim, then R325/R218 — budget 3h in January. ⚠ The pass gets real snow/ice closures: studless tires, check regulations morning-of; low-road fallback via Taketa/R57 (+~30 min). (Transit is a full day, ~6.5h via Kumamoto — this leg is why the car exists.) |
-| Amagase (Hita) | Yufuin | 1h | 0 | train | Ltd Exp 'Yufu' / 'Yufuin no Mori' straight down the JR Kyudai Main Line, Yufuin→Amagase ~42–50 min ride + the Tensui pickup and Enowa-shuttle/taxi ends, no transfer — Amagase (天ヶ瀬) is a scheduled express stop and Sanso Tensui sits a few minutes from that station (the leg does NOT run to Hita Station proper). ~6 limited expresses/day toward Hakata (Yufu 09:08/14:15/19:27 · Yufuin-no-Mori 12:01/15:56/17:17 from Yufuin, 2026 timetable) — all reserved-seat; the scenic Yufuin-no-Mori sells out, so book ahead. Enowa's shuttle reaches Yufuin Station. Runs year-round, sidestepping the Mizuwake Pass winter-tire regulation that dogs the parallel car route. |
-| Kurokawa Onsen | Amakusa (Matsushima) | 2h55 | 0 | car | ~115–120 km, ~2h55: off the rim to Kumamoto IC (~1h30), a Kyushu Expwy hop to Matsubase IC (15 min, ¥810 — skips city traffic), then R266 via Misumi and the Five Bridges to Matsushima (~1h10). Budget 3¼–3½h — the Aso-rim descent is the only winter segment; coastal after. (The Takefue→Tayuta hop.) |
-| Takachiho | Amakusa (Matsushima) | 3h10 | 0 | car | By car (~140 km): R218 west off the highlands (~2h), then R266/R57 via Uto–Misumi and the Five Bridges to Matsushima (~1h10), skirting central Kumamoto. Transit alt: 'Takachiho-gō' + 'Amakusa-gō' buses via Sakuramachi (~4.5–5h, timed around the 2/day constraint). Front-load the mountain half before dusk in January. |
-| Amagase (Hita) | Amakusa (Matsushima) | 2h30 | 0 | car | ~180 km, ~2h30: Hita IC → Tosu JCT → Kyushu Expwy → Matsubase IC (1h27, ¥3,690), then R266 via Misumi and the Five Bridges (~1h). Budget ~2h45 — the least winter-exposed leg in the Hita set; sea-level last mile. |
-| Kurokawa Onsen | Takachiho | 1h10 | 0 | car | ~64 km / ~1h9 by car over the Aso highlands — no practical bus link; January snow or ice can slow the mountain road. (Drive-time only — verify before booking.) |
-| Amagase (Hita) | Kurokawa Onsen | 1h15 | 0 | car | ~55 km, ~1h–1h25, toll-free: R210 to Hita, then R212 up the valley → Oguni → R442 east — one of Kurokawa's three official approach roads, low until the final climb and it skips Mizuwake entirely. Budget 1h30–1h45 (the R442/Kurokawa approach is the only winter bit — Shinmeikan's live cams ⑤/⑥ are the morning check). ⚠ The shorter Farm Road WAITA plateau shortcut is untreated 600–900 m municipal road with closure history — not the January move. |
-| Okayama | Naoshima (Miyanoura) | 2h | 2 | ferry | Uno Line to Uno (~50 min, ¥590), a flat 5-min walk to Uno Port, then the Shikoku Kisen car ferry to Miyanoura: 20-min crossing, 13 sailings a day each way, ¥300, no reservations. ⚠ The LAST Uno→Miyanoura sailing is 20:25 (arr 20:45) — the binding constraint on a late start — and winter wind can suspend crossings. |
-| Amagase (Hita) | Takachiho | 3h | 0 | car | ~200 km, ~2h50–3h05: Hita IC → Tosu JCT → Kyushu Expwy → Kashima JCT → free E77 → Yamato-Tsujunkyō IC → R218 east (~¥3,750). Budget ~3h15 — only the well-treated R218 corridor is exposed. ⚠ The direct Aso crossing (R212 over Mizuwake → caldera → R325 Takamori) saves ~45 min but stacks three winter zones — dry, above-freezing days only. |
-| Sapporo | Niseko (Hirafu) | 3h | 0 | bus | Hokkaidō Chūō Bus 'Kōsoku Niseko-gō' Sapporo (Kita 3-jō, 5 min from the station)→Niseko Hirafu, ~3h, reserved, only ~2 morning departures (07:50, 09:20) in winter, ~¥6,000 in the 2025–26 season. Rail alt, 2 changes: 'Rapid Airport' Sapporo→Otaru (32 min), Hakodate-Line local Otaru→Kutchan (~1h–1h20, sparse), then a 15-min taxi (~¥2,500) to Hirafu — ~2h45 if the Otaru connection lines up. Zaborin/Shiguchi both quote ~2.5h by car from Sapporo; a private transfer is the comfortable answer here. |
-| Sapporo | Furano | 2h45 | 0 | bus | Hokkaidō Chūō Bus 'Kōsoku Furano-gō' Sapporo Stn bus terminal→Furano Stn, ~2h30, roughly every 1–2 hours, ~¥2,300–2,700, reserved. Rail alt, 1 change: Ltd Exp 'Lilac'/'Kamui' Sapporo→Takikawa (~50 min) then the Nemuro-Line local Takikawa→Furano (~66 min, sparse) — 2.5–3.5h depending on the Takikawa wait; the summer-only 'Furano Lavender Express' is the direct train and does not run in January. |
-| Sapporo | Noboribetsu Onsen | 1h45 | 1 | train | Ltd Exp 'Hokuto'/'Suzuran' Sapporo→Noboribetsu Stn, 1h05–1h14, all seats reserved, roughly hourly between the two services (¥3,250–4,890), then the Dōnan Bus up to Noboribetsu Onsen, 15 min, ¥450, 1–2 an hour (taxi ~¥3,000). One change at the station. Alt with no change: the reserved 'Kōsoku Onsen-gō' highway bus Sapporo→Noboribetsu Onsen, ~1h50–2h20, ~¥2,800–3,800. |
-| Sapporo | Otaru | 35 min | 0 | train | JR Hakodate Line Sapporo→Otaru: 'Rapid Airport' 32–35 min, locals ~45 min, several an hour, ¥800. Kuramure (Asarigawa Onsen) and Ginrinsō are then a ~15-min car from Otaru or Otaru-Chikkō — reserve the hotel shuttle or take a taxi. |
-| Sapporo | Lake Akan (Akanko Onsen) | 6h45 | 1 | train | Ltd Exp 'Ōzora' Sapporo→Kushiro, 4h08, 6 a day, ¥10,320 reserved, then the Akan Bus route bus Kushiro Stn→Akanko Onsen, ~110 min, ¥2,570, only 3 round trips a day — the connection wait, not the ride, makes it a full travel day. ⚠ The sensible way to Lake Akan is to fly: HND→Kushiro (KUH) 1h35–1h45, then the 'Akan Airport Liner' Kushiro Airport→Akanko Onsen, ~65 min, ¥2,190, 3 a day (reserve). |
-
-**Domestic flights.** Door to door again — city centre, both airports, the ride in at the far end — so these hours already carry the ground legs and the airport time, and a flight row is not comparable to a train row of the same length. Book the flight separately from any rail ticket, and leave the morning after it free. **Where a town has a row of its own, use that row** rather than adding an airport transfer to a city's flight row: it already carries both ground ends, and the two together count the same journey twice, and a town's own row wins over one you compose. These rows name the airports rather than the route; the sourced route for each is in `data/transit-legs.md`. Okinawa is absent from the dataset, so a trip there means looking every leg up; Hokkaido's Sapporo hub and its towns are here.
-
-| From | To | Door to door | Changes | Airports |
-|---|---|---|---|---|
-| Fukuoka (Hakata) | Mikuni / Awara | 3h45 | 2 | FUK → KMQ |
-| Fukuoka (Hakata) | Minakami / Tanigawa (snow country) | 5h30 | 3 | FUK → HND |
-| Fukuoka (Hakata) | Tokyo | 3h30 | 2 | FUK → HND |
-| Fukuoka (Hakata) | Toyama | 3h45 | 2 | FUK → TOY |
-| Fukuoka (Hakata) | Yakushima | 2h45 | 1 | FUK → KUM |
-| Fukuoka (Hakata) | Yamanaka Onsen (Kaga) | 3h45 | 2 | FUK → KMQ |
-| Fukuoka (Hakata) | Yamashiro Onsen (Kaga) | 3h30 | 2 | FUK → KMQ |
-| Kagoshima | Mikuni / Awara | 5h15 | 3 | KOJ → KMQ |
-| Kagoshima | Toyama | 5h15 | 3 | KOJ → TOY |
-| Kagoshima | Yakushima | 2h30 | 1 | KOJ → KUM |
-| Kagoshima | Yamanaka Onsen (Kaga) | 5h15 | 3 | KOJ → KMQ |
-| Kagoshima | Yamashiro Onsen (Kaga) | 5h | 3 | KOJ → KMQ |
-| Kanazawa | Amagase (Hita) | 5h15 | 3 | KMQ → FUK |
-| Kanazawa | Fukuoka (Hakata) | 3h45 | 2 | KMQ → FUK |
-| Kanazawa | Kagoshima | 5h15 | 3 | KMQ → KOJ |
-| Kanazawa | Karatsu | 5h | 3 | KMQ → FUK |
-| Kanazawa | Kirishima (Myōken Onsen) | 6h30 | 4 | KMQ → KOJ |
-| Kanazawa | Kumamoto | 4h30 | 3 | KMQ → KMJ |
-| Kanazawa | Kurokawa Onsen | 6h30 | 3 | KMQ → KMJ |
-| Kanazawa | Nagasaki | 5h45 | 4 | KMQ → NGS |
-| Kanazawa | Takeo Onsen | 4h45 | 3 | KMQ → FUK |
-| Kanazawa | Unzen | 6h45 | 5 | KMQ → NGS |
-| Kanazawa | Yufuin | 6h | 3 | KMQ → OIT |
-| Kumamoto | Mikuni / Awara | 4h30 | 3 | KMJ → KMQ |
-| Kumamoto | Toyama | 4h30 | 3 | KMJ → TOY |
-| Kumamoto | Yakushima | 3h20 | 2 | KMJ → KUM |
-| Kumamoto | Yamanaka Onsen (Kaga) | 4h30 | 3 | KMJ → KMQ |
-| Kumamoto | Yamashiro Onsen (Kaga) | 4h15 | 3 | KMJ → KMQ |
-| Nagasaki | Iki island | 2h40 | 1 | NGS → IKI |
-| Nagasaki | Mikuni / Awara | 5h45 | 4 | NGS → KMQ |
-| Nagasaki | Toyama | 5h45 | 4 | NGS → TOY |
-| Nagasaki | Yakushima | 4h | 3 | NGS → KOJ → KUM |
-| Nagasaki | Yamanaka Onsen (Kaga) | 5h45 | 4 | NGS → KMQ |
-| Nagasaki | Yamashiro Onsen (Kaga) | 5h30 | 4 | NGS → KMQ |
-| Tokyo | Amagase (Hita) | 5h | 3 | HND → FUK |
-| Tokyo | Amakusa (Matsushima) | 5h | 1 | HND → KMJ |
-| Tokyo | Kagoshima | 4h30 | 2 | HND → KOJ |
-| Tokyo | Kirishima (Myōken Onsen) | 4h | 2 | HND → KOJ |
-| Tokyo | Kumamoto | 4h30 | 2 | HND → KMJ |
-| Tokyo | Kurokawa Onsen | 5h15 | 2 | HND → KMJ |
-| Tokyo | Nagasaki | 4h15 | 2 | HND → NGS |
-| Tokyo | Sapporo | 4h | 2 | HND → CTS |
-| Tokyo | Takeo Onsen | 3h30 | 2 | HND → FUK · alternative HND → NGS (three researched halves), 3h35 · 2 |
-| Tokyo | Unzen | 5h | 3 | HND → NGS |
-| Tokyo | Yufuin | 4h | 1 | HND → OIT |
-
-**Airport transfers.** City centre to the terminal door and no check-in queue at either end, so add the airline's own cut-off on top. **Every row runs both ways: the journey IN from the terminal on arrival is the same one shown here, so read a row as the transfer, not as a direction.** Tokyo's two airports are a long way apart — check which one the flight uses. **The two Tokyo rows are timed from Tokyo Station; add 20–30 min from a hotel door.**
-
-| From | To | Door to door | Changes | Mode | Route |
-|---|---|---|---|---|---|
-| Tokyo | Tokyo · Haneda airport (HND) | 35 min | 1 | train | From Tokyo Stn/trunk: JR→Hamamatsuchō + Monorail, or Shinagawa + Keikyū (~25–30 min ride). Taxi ~40–60 min/0 changes and the hotel-doorstep Airport Limousine (~70 min) are the luggage-friendly versions. |
-| Tokyo | Tokyo · Narita airport (NRT) | 1h05 | 0 | train | JR Narita Express (N'EX) Tokyo Station→Narita Airport Terminal 2·3 ~53 min, Terminal 1 ~56–60 min — direct, 1–2 an hour (JR East timetable; japan-guide Narita access). The door-to-terminal Airport Limousine bus from the big hotels runs ~85–120 min depending on traffic, and the Keisei Skyliner from Ueno/Nippori is ~41–46 min if you are staying on that side. |
-| Hakone | Tokyo · Haneda airport (HND) | 2h10 | 2 | train | Direct Tozan BUS Gōra/Sengokuhara→Odawara (~45 min — one seat; the Tozan rail needs an extra change at Hakone-Yumoto), Tōkaidō Shinkansen Odawara→Shinagawa (~30 min), Keikyū→Haneda (~18 min); or the direct Odawara→HND limousine bus (~85 min). |
-| Izu peninsula (Shuzenji) | Tokyo · Haneda airport (HND) | 2h | 2 | train | Taxi/shuttle→Shuzenji, Izuhakone Sunzu line→Mishima (~35 min), Tōkaidō Shinkansen Mishima→Shinagawa (~40 min), Keikyū→Haneda (~18 min). |
-| Lake Kawaguchi (Mt Fuji) | Tokyo · Haneda airport (HND) | 3h | 1 | train | JR 'Fuji Excursion' Kawaguchiko→Shinjuku (~2h, direct), then the airport limousine bus Shinjuku→Haneda (~45 min). ⚠ limited morning Fuji departures. |
-| Kyoto | Osaka · Kansai airport (KIX) | 1h15 | 0 | train | JR Ltd Exp 'Haruka' Kyoto→Kansai Airport (~75 min, direct). |
-| Kyoto | Osaka · Itami airport (ITM) | 1h | 0 | bus | Airport limousine bus Kyoto Station→Osaka-Itami (~55 min). |
-| Nara | Osaka · Kansai airport (KIX) | 1h25 | 1 | train | JR Yamatoji rapid Nara→Tennoji (~40 min), change to Haruka→KIX (~30 min). |
-| Osaka | Osaka · Kansai airport (KIX) | 50 min | 0 | train | JR Ltd Exp 'Haruka' Osaka Stn→Kansai Airport ~45 min (¥2,380 unreserved; Shin-Osaka ~50 min, ¥2,540), or the Nankai 'Rapi:t' Osaka-Namba→KIX 35–40 min (¥1,520–1,670, reserved; the fastest services 34 min). Cheaper: Nankai airport express 45–50 min ¥970, JR Airport Rapid from Osaka Stn ~70 min ¥1,180, airport bus from Umeda ~60 min ¥1,800 / Namba ~45 min ¥1,400. ~1h door-to-door with bags and the terminal walk — airport processing on top. |
-| Osaka | Osaka · Itami airport (ITM) | 30 min | 0 | bus | Airport limousine bus Osaka Stn/Umeda→Itami (~30 min, ¥730, multiple per hour); Shin-Osaka ~25 min ¥600, Namba/OCAT ~30 min ¥730. Rail alt: Hankyu Takarazuka Line Osaka-Umeda→Hotarugaike (15–20 min, ¥240) + Osaka Monorail one stop to Osaka Airport (2 min, ¥200) ≈ 25 min, ¥440. Itami is the close-in domestic airport — the reason a Kansai finale flies ITM→HND. |
-| Hiroshima | Hiroshima airport (HIJ) | 50 min | 0 | bus | Airport limousine bus Hiroshima Station→Hiroshima Airport (~50 min; no rail link). |
-| Fukuoka (Hakata) | Fukuoka airport (FUK) | 20 min | 0 | subway | Fukuoka City Subway Hakata→Fukuoka Airport (2 stops, ~5 min). |
-| Beppu | Ōita airport (OIT) | 55 min | 0 | bus | Ōita Kōtsū 'Air Liner' airport bus Beppu Kitahama / Beppu Station→Ōita Airport (OIT), ~47–50 min, hourly, every day. ⚠ Take the 'Air Liner' — the separate 'Airport Express' for Ōita city does NOT stop in Beppu. OIT is Beppu's own gateway (OIT→Haneda ~1h40, frequent ANA/JAL/SNA — see oit>hnd), so a Beppu finale exits without crossing back to Fukuoka. |
-| Kumamoto | Kumamoto airport (KMJ) | 55 min | 0 | bus | Airport limousine bus Kumamoto Stn/Sakuramachi→Kumamoto Airport (KMJ) at Mashiki (~55 min). |
-| Nagasaki | Nagasaki airport (NGS) | 45 min | 0 | bus | Airport limousine bus Nagasaki Station→Nagasaki Airport (~45 min). |
-| Kagoshima | Kagoshima airport (KOJ) | 1h05 | 0 | bus | Airport limousine bus Kagoshima-Chūō→Kagoshima Airport (~40–60 min). |
-| Yufuin | Ōita airport (OIT) | 1h | 0 | bus | Airport bus Yufuin Station→Oita Airport (~55 min; the inn shuttle reaches the station). |
-| Kirishima (Myōken Onsen) | Kagoshima airport (KOJ) | 45 min | 0 | bus | Kagoshima Airport is Myōken's own gateway, ~30 km up the Amori river: the ¥450 Myōken route bus KOJ→Myōken Onsen runs ~25 min (Kirishima City's Myōken bus page; Kagoshima Kōtsū airport-bus timetable, Sep 2026), a pre-called taxi ~15 min. ~45 min door to door with bags. ⚠ Only ~8 airport departures a day on that bus, the inn's own shuttle-taxi was discontinued pre-Mar-2026, and called taxis want ~40 min notice. |
-| Kanazawa | Komatsu airport (KMQ) | 50 min | 0 | bus | Hokutetsu airport limousine Kanazawa Station→Komatsu Airport (KMQ), ~40–50 min, timed to the departures — the same bus leg the Kanazawa→Kyushu flight legs are built on. KMQ is Kanazawa's own airport; ANA/Oriental Air Bridge fly it to Fukuoka ~4×daily (~1h40). |
-| Takeo Onsen | Nagasaki airport (NGS) | 45 min | 1 | train | Nishi-Kyushu Shinkansen Takeo-Onsen→Shin-Ōmura (~12 min), then the airport shuttle to Nagasaki Airport (~15 min) — NGS sits between Takeo and Nagasaki, ~40 min door to door. |
-| Sapporo | Sapporo · New Chitose airport (CTS) | 45 min | 0 | train | JR 'Rapid Airport' New Chitose Airport→Sapporo, 37–40 min, 3 an hour through the day (fewer early/late), from the station under the domestic terminal; ~¥1,150. The one Hokkaido leg nobody has to think about. |
-| Niseko (Hirafu) | Sapporo · New Chitose airport (CTS) | 2h45 | 0 | bus | Chūō Bus/Niseko Bus New Chitose Airport→Niseko Hirafu, ~2h33, reserved, 4 a day in winter (10:00, 13:40, 14:40, 15:30), ~¥6,000; the reserved winter shuttles (Hokkaidō Resort Liner, White Liner, Sky Express) run the same ~2.5h with hotel drop-offs. Rail alt, 2 changes: 'Rapid Airport' through to Otaru (~72 min) + Hakodate-Line local to Kutchan (~1h–1h20) + 15-min taxi, ~3h+. The inns quote ~2h by car/private transfer straight from the airport — no Sapporo detour. |
-| Furano | Sapporo · New Chitose airport (CTS) | 2h15 | 0 | bus | Furano Bus airport liner New Chitose Airport (stop 23)→Furano, ~2h, 4 a day year-round (10:30, 11:45, 14:30, 17:30); in winter (Dec 1–Mar 30) the reserved Hokkaidō Resort Liner runs the same corridor in 2h15–2h30 with ski-hotel drop-offs (book ≥9 days ahead). Nothing on rail beats these — the train goes back through Sapporo and Takikawa. |
-| Noboribetsu Onsen | Sapporo · New Chitose airport (CTS) | 1h20 | 0 | bus | Dōnan Bus 'Noboribetsu Onsen Airport Express' New Chitose Airport→Noboribetsu Onsen direct, ~1h10, reserved, ~4 a day, ~¥2,200. Rail alt (2 changes): local one stop to Minami-Chitose, 'Hokuto' to Noboribetsu Stn, then the 15-min onsen bus. |
-| Nagoya | Nagoya · Centrair airport (NGO) | 30 min | 0 | train | Meitetsu 'μSKY' Meitetsu-Nagoya→Central Japan Airport (Centrair, NGO), 28 min, all-reserved, ¥1,430 (¥980 fare + ¥450 μ-ticket), ~2 an hour; the ordinary Meitetsu Ltd Exp ~38 min for the plain ¥980. Meitetsu-Nagoya is under the JR station's west side — allow 10 min to cross. |
-| Nikkō | Tokyo · Haneda airport (HND) | 2h50 | 1 | train | Taxi to Tōbu-Nikkō (~5 min), Tōbu Ltd Exp 'Spacia X'/'Kegon' Tōbu-Nikkō→Asakusa (~1h50, 6–7 a day, all reserved), walk to the Toei Asakusa-line platforms (~5 min), then the through train Asakusa→Haneda Airport Terminal 1·2 (37 min, no change on the Keikyū through services — check the destination board, otherwise change at Sengakuji). One change, at Asakusa; no Tokyo Station detour. |
-
-Any pair not in these tables was not in the source data. Look it up on a timetable (Jorudan, Navitime or Google Maps), say out loud that you looked it up, label it estimated, and never estimate it from the distance. The full set of 790 sourced legs — including every inn — is in `data/transit-legs.md`.
-<!-- /generated:corridors -->
-
-</details>
-
+**With Node.js, `legs <A> <B>` prints one journey; don't open the table.** Without it, search `data/corridors.md`, the city-to-city journeys and airport transfers, for the pair.
 
 ### The decision
 

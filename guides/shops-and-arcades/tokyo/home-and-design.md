@@ -1,0 +1,7 @@
+# Tokyo: Home & design
+
+| Place | Area | What it is | Good to know | Hours | Links |
+|---|---|---|---|---|---|
+| **Nakata Hanger / ナカタハンガー 青山ショールーム** | Aoyama-itchōme | Showroom of a Japanese maker of wooden clothes hangers, from suit hangers to engraved sets. | Try hangers for size and shape with your own jacket, and ask about engraving. Jacket hangers run from about ¥2,750 to ¥22,000, with a few far above. Known for the solid wood and friendly staff. | 10:00–18:00; closed Sun; also closed on public holidays | [map](https://www.google.com/maps?cid=16052217978710733401) · [site](https://www.nakatahanger.com/stores) |
+| **Ryogoku Takahashi / 両国 高はし** | Ryōgoku | Bedding shop that makes the big floor cushions sumo wrestlers sit on, and sells sumo goods up front. | Look for the cushions, hand towels, fans, wrestler prints and printed ranking sheets. Tiny and packed. The owner is kind and answers questions, mostly in Japanese. | ~9:30–18:15; closed Sun | [map](https://www.google.com/maps?cid=17787000792459827670) · [site](http://edo-sumo.d.dooo.jp/) |
+| **Midoriya / 竹工芸 翠屋** | Yanaka | Bamboo workshop and shop run by the same family of makers for three generations. | Look for the woven flower baskets by the owner, a bamboo artist who shows his work, and the insect cages. For something small to take home there are chopsticks, bookmarks and coasters shaped like lotus root. | ~11:00–17:00; closed Mon | [map](https://www.google.com/maps?cid=4628190529600107312) · [site](https://busekisuikou.com/store) |

@@ -17,10 +17,10 @@
    ],
    "pinned": false,
    "hook": "A one-party-per-day private-house ryokan in Higashiyama Onsen, converted in 2022 from the owner's grandfather's architect-built home, funded by the family's horsemeat restaurants and holding nothing back on the room, the minibar or the table.",
-   "writeup": "A one-party-per-day private-house ryokan in Higashiyama Onsen, converted in 2022 from the owner's grandfather's architect-built home, funded by the family's horsemeat restaurants and holding nothing back on the room, the minibar or the table. the thread author places it among the very best of Tohoku alongside Wabizakura and Kawasemi and says the off-the-charts word of mouth is deserved, after one stay. It combines easily with Atamiso, about an hour away.",
+   "writeup": "A one-party-per-day private-house ryokan in Higashiyama Onsen, converted in 2022 from the owner's grandfather's architect-built home, funded by the family's horsemeat restaurants and holding nothing back on the room, the minibar or the table. The thread author places it among the very best of Tohoku alongside Wabizakura and Kawasemi and says the off-the-charts word of mouth is deserved, after one stay. It combines easily with Atamiso, about an hour away.",
    "url": "https://ryokancatalog.com/inn/aizu-tsuruga-higashiyama-sohonzan",
    "ikyu": "https://www.ikyu.com/en-us/00003014/",
-   "map": "https://www.google.com/maps?cid=13003363582135088632"
+   "map": "https://www.google.com/maps?cid=7822465178880328129"
   },
   {
    "slug": "yamagata-the-takinami",
@@ -30,7 +30,7 @@
    "area": "Akayu Onsen (Nanyō)",
    "tier": "A 8.3",
    "score": 8.3,
-   "bath": "some",
+   "bath": "yes",
    "band": "$600–900",
    "reach": "sendai 1h35/1 shinkansen · tokyo 2h30/0 shinkansen · nikko 2h50/1 shinkansen",
    "fits": [
@@ -51,7 +51,7 @@
    "area": "Akayu Onsen (Nanyō)",
    "tier": "B 7.8",
    "score": 7.8,
-   "bath": "unstated",
+   "bath": "yes",
    "band": "$850–1100",
    "reach": "sendai 1h35/1 shinkansen · tokyo 2h30/0 shinkansen · nikko 2h50/1 shinkansen",
    "fits": [
@@ -73,9 +73,9 @@
    "area": "Amagase Onsen, Hita",
    "tier": "A 8.6",
    "score": 8.6,
-   "bath": "yes",
+   "bath": "some",
    "band": "$420–600",
-   "reach": "kumamoto 1h40/1 train · fukuoka 1h45/0 train · kagoshima 2h40/1 scenic",
+   "reach": "kumamoto 1h40/1 train · fukuoka 2h15/2 train · kagoshima 2h40/1 scenic",
    "fits": [
     "kyushu-yufuin"
    ],
@@ -96,7 +96,7 @@
    "score": 9.4,
    "bath": "yes",
    "band": "$1200–2700",
-   "reach": "kumamoto 1h10/0 car/train · fukuoka 1h55/1 train · kagoshima 2h20/1 train",
+   "reach": "kumamoto 1h10/0 car/train · nagasaki 3h25/3 train · fukuoka 3h45/4 train",
    "fits": [
     "kyushu-elsewhere"
    ],
@@ -120,6 +120,7 @@
    "reach": "osaka 1h05/0 bus · nara 1h35/2 train · kyoto 1h45/2 train",
    "fits": [
     "kansai-side-trip",
+    "no-children",
     "bed-not-futon"
    ],
    "pinned": false,
@@ -130,27 +131,6 @@
    "map": "https://www.google.com/maps?cid=16863403481532713287"
   },
   {
-   "slug": "atamiso",
-   "key": "atamiso",
-   "name": "Atamiso",
-   "loc": "bandaiatami",
-   "area": "Bandai-Atami Onsen",
-   "tier": "A 8.3",
-   "score": 8.3,
-   "bath": "some",
-   "band": "$450–800",
-   "reach": "sendai 1h/1 shinkansen · tokyo 2h10/1 shinkansen · nikko 2h50/2 shinkansen",
-   "fits": [
-    "tohoku"
-   ],
-   "pinned": false,
-   "hook": "An eleven-room ryokan above the Gohyakugawa River near Koriyama that ran effectively private when the thread author stayed in May 2022, taking just two parties at a time, with chef Asano serving and explaining every course himself.",
-   "writeup": "An eleven-room ryokan above the Gohyakugawa River near Koriyama that ran effectively private when the thread author stayed in May 2022, taking just two parties at a time, with chef Asano serving and explaining every course himself. He calls it one of the preeminent ryokans in Japan and prefers it to its flashier neighbor Suzukane, and only the rooms, which show slight signs of age, count against it. It has been closed since February 2025 for onsen plumbing work and a full renovation, so confirm it has reopened before planning around it.",
-   "url": "https://ryokancatalog.com/inn/atamiso",
-   "ikyu": "https://www.ikyu.com/en-us/00002188/",
-   "map": "https://www.google.com/maps?cid=17132349129364337311"
-  },
-  {
    "slug": "auberge-suzukane",
    "key": null,
    "name": "Auberge Suzukane",
@@ -158,7 +138,7 @@
    "area": "Bandai-Atami Onsen",
    "tier": "A 8.0",
    "score": 8,
-   "bath": "unstated",
+   "bath": "yes",
    "band": "ask",
    "reach": "sendai 1h/1 shinkansen · tokyo 2h10/1 shinkansen · nikko 2h50/2 shinkansen",
    "fits": [
@@ -167,7 +147,7 @@
    ],
    "pinned": false,
    "hook": "Suzukane is a corporate-owned ryokan in the center of Bandai Atami run by a former wedding coordinator, with a full suit of knight's armor at the entrance, and the reasons to stay are the food, the warmth of the staff and the big renovated rooms with source-fed in-room onsen.",
-   "writeup": "Suzukane is a corporate-owned ryokan in the center of Bandai Atami run by a former wedding coordinator, with a full suit of knight's armor at the entrance, and the reasons to stay are the food, the warmth of the staff and the big renovated rooms with source-fed in-room onsen. the thread author loved it and regretted nothing, but was plain that nearby Atamiso is on a slightly higher plane, because Suzukane is in town with only a courtyard for outdoor space and its dining is half-private. It is the one to pick when creativity at the table matters more to you than the view out the window.",
+   "writeup": "Suzukane is a corporate-owned ryokan in the center of Bandai Atami run by a former wedding coordinator, with a full suit of knight's armor at the entrance, and the reasons to stay are the food, the warmth of the staff and the big renovated rooms with source-fed in-room onsen. The thread author loved it and regretted nothing, but was plain that nearby Atamiso is on a slightly higher plane, because Suzukane is in town with only a courtyard for outdoor space and its dining is half-private. It is the one to pick when creativity at the table matters more to you than the view out the window.",
    "url": "https://ryokancatalog.com/inn/auberge-suzukane",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=9176194100503375080"
@@ -192,7 +172,7 @@
    "writeup": "A 19-room inn five minutes' walk from Dogo Onsen Honkan, built in 2015 with a classic look but a fresh, modern feel, and the thread author calls it far and away the top luxury option in the town. Every room has its own open-air onsen fed by the same spring as the Honkan, and an Iyo beef shabu-shabu hot pot stood out in a delicious kaiseki dinner. He still routes Shikoku itineraries through it years later, as the base for a Matsuyama swing, though he does not treat it as a destination in itself.",
    "url": "https://ryokancatalog.com/inn/bettei-oborozukiyo",
    "ikyu": null,
-   "map": "https://www.google.com/maps?cid=17760017554327096680"
+   "map": "https://www.google.com/maps?cid=1889624681133063125"
   },
   {
    "slug": "kanshuku-en-eshikoto",
@@ -202,7 +182,7 @@
    "area": "Eiheiji",
    "tier": "—",
    "score": null,
-   "bath": "unstated",
+   "bath": "yes",
    "band": "$750–1150",
    "reach": "kanazawa 1h/0 train · kyoto 1h45/1 train · takayama 2h55/1 train",
    "fits": [
@@ -210,10 +190,10 @@
    ],
    "pinned": true,
    "hook": "Kanshuku-en Eshikoto is an eight-villa auberge opened in November 2024 by the Kokuryu sake brewery beside its ESHIKOTO complex near Eiheiji, the Soto Zen head temple, and each is a whole-villa rental of about 103 square meters with a semi-open-air onsen bath and Echizen-craft art.",
-   "writeup": "Kanshuku-en Eshikoto is an eight-villa auberge opened in November 2024 by the Kokuryu sake brewery beside its ESHIKOTO complex near Eiheiji, the Soto Zen head temple, and each is a whole-villa rental of about 103 square meters with a semi-open-air onsen bath and Echizen-craft art. Dinner is at the Michelin one-star Japanese En or the French cadre, with the house Kokuryu sake. Ikyu guests give it 4.71 across 38 stays, with the villas and the bathing their high marks and breakfast the recurring quibble. Nobody in the thread has stayed yet, though the thread author recommends it to anyone visiting Eiheiji.",
+   "writeup": "Kanshuku-en Eshikoto is an eight-villa auberge opened in November 2024 by the Kokuryu sake brewery beside its ESHIKOTO complex near Eiheiji, the Soto Zen head temple, and each is a whole-villa rental of about 103 square meters with a semi-open-air onsen bath and Echizen-craft art. Dinner is at the Michelin one-star Japanese En or the French cadre, with the house Kokuryu sake. Ikyu guests give it 4.71 across 38 stays, with the villas and the bathing their high marks and breakfast the recurring quibble. No FlyerTalk member has stayed yet, though the thread author recommends it to anyone visiting Eiheiji.",
    "url": "https://ryokancatalog.com/inn/kanshuku-en-eshikoto",
    "ikyu": "https://www.ikyu.com/en-us/00003286/",
-   "map": "https://www.google.com/maps?cid=1328563867160387900"
+   "map": "https://www.google.com/maps?cid=1982438460568587050"
   },
   {
    "slug": "shogetsu",
@@ -231,7 +211,7 @@
    ],
    "pinned": false,
    "hook": "A 21-room hilltop ryokan overlooking the Gero Onsen valley, a tall, nondescript building outside but inside all rock gardens, artsy lounges, a spectacular creative-kaiseki kitchen, amazing Gero spring water and valley views from room, lounge and communal bath alike.",
-   "writeup": "A 21-room hilltop ryokan overlooking the Gero Onsen valley, a tall, nondescript building outside but inside all rock gardens, artsy lounges, a spectacular creative-kaiseki kitchen, amazing Gero spring water and valley views from room, lounge and communal bath alike. the thread author puts it in his personal top ten and far and away first in Gero. The charm is all inside, and the private-onsen rooms sell out early.",
+   "writeup": "A 21-room hilltop ryokan overlooking the Gero Onsen valley, a tall, nondescript building outside but inside all rock gardens, artsy lounges, a spectacular creative-kaiseki kitchen, amazing Gero spring water and valley views from room, lounge and communal bath alike. The thread author puts it in his personal top ten and far and away first in Gero. The charm is all inside, and the private-onsen rooms sell out early.",
    "url": "https://ryokancatalog.com/inn/shogetsu",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=12534049386318348459"
@@ -253,7 +233,7 @@
    ],
    "pinned": false,
    "hook": "A 23-room Fufu-group ryokan in Hakone that does not use the Fufu name, because it is more traditional in architecture and aesthetics and caters to a slightly more mature crowd, and its dining rooms are set in a Taisho-era Mitsui villa.",
-   "writeup": "A 23-room Fufu-group ryokan in Hakone that does not use the Fufu name, because it is more traditional in architecture and aesthetics and caters to a slightly more mature crowd, and its dining rooms are set in a Taisho-era Mitsui villa. the thread author returned deliberately, places it right up there with Gora Kadan, Ginyu and Yama no Chaya despite being less celebrated, and treats it as the group's service standard; a later member's stay confirmed the staff as the standout. Book the kaiseki, because the teppanyaki is a pleasant change of pace but it is not the kitchen's best work.",
+   "writeup": "A 23-room Fufu-group ryokan in Hakone that does not use the Fufu name, because it is more traditional in architecture and aesthetics and caters to a slightly more mature crowd, and its dining rooms are set in a Taisho-era Mitsui villa. The thread author returned deliberately, places it right up there with Gora Kadan, Ginyu and Yama no Chaya despite being less celebrated, and treats it as the group's service standard; a later member's stay confirmed the staff as the standout. Book the kaiseki, because the teppanyaki is a pleasant change of pace but it is not the kitchen's best work.",
    "url": "https://ryokancatalog.com/inn/hakone-suishoen",
    "ikyu": "https://www.ikyu.com/en-us/00001359/",
    "map": "https://www.google.com/maps?cid=5189077942476791715"
@@ -266,7 +246,7 @@
    "area": "Hottoyuda Onsen",
    "tier": "A 8.2",
    "score": 8.2,
-   "bath": "unstated",
+   "bath": "yes",
    "band": "$600–850",
    "reach": "sendai 2h/1 shinkansen · tokyo 4h/1 shinkansen · nikko 4h05/2 train",
    "fits": [
@@ -278,7 +258,7 @@
    "writeup": "A 12-room hot-spring retreat in the Iwate mountains with free-flowing source onsen in every room, a private bath suspended over the stream that is worth the trip on its own, and Iwate-proud staff whose hospitality stood out most for the thread author. The kitchen does regional fusion led by chicken and pork, which he admires without calling it destination dining. He has stayed once, and calls it well worth the journey for a quiet retreat with authentic hot springs.",
    "url": "https://ryokancatalog.com/inn/yamado",
    "ikyu": "https://www.ikyu.com/en-us/00001634/",
-   "map": "https://www.google.com/maps?cid=14398881118139389170"
+   "map": "https://www.google.com/maps?cid=1856695376897750861"
   },
   {
    "slug": "bettei-amafuru-oka",
@@ -288,7 +268,7 @@
    "area": "Ibusuki",
    "tier": "B 7.9",
    "score": 7.9,
-   "bath": "some",
+   "bath": "yes",
    "band": "ask",
    "reach": "see Fukuoka (town) — inn's own leg not sourced",
    "fits": [
@@ -309,15 +289,15 @@
    "area": "Iizaka Onsen",
    "tier": "A 8.3",
    "score": 8.3,
-   "bath": "no",
+   "bath": "some",
    "band": "$850–1150",
    "reach": "sendai 1h15/1 train · tokyo 2h/1 train · nikko 2h55/2 train",
    "fits": [
     "tohoku"
    ],
    "pinned": false,
-   "hook": "A twelve-room Iizaka Onsen ryokan where every room has an open-air onsen bath and meals served in the room, set around a pond garden, with a kitchen whose Japanese reputation drew the thread author there.",
-   "writeup": "A twelve-room Iizaka Onsen ryokan where every room has an open-air onsen bath and meals served in the room, set around a pond garden, with a kitchen whose Japanese reputation drew the thread author there. He left an admirer, and the fresh-tatami upkeep surprised him for a place in the boonies. Against that stands the January 2025 stay by jpit2107, who found it luxurious but dated and soulless, very comfortable yet not charming, in a locale not worth the trip from Tokyo on its own. It belongs as one stop on a Tohoku circuit, which is how the thread author places it in his own Tohoku routes.",
+   "hook": "A twelve-room Iizaka Onsen ryokan where the six ground-floor rooms have open-air onsen baths and meals are served in the room, set around a pond garden, with a kitchen whose Japanese reputation drew the thread author there.",
+   "writeup": "A twelve-room Iizaka Onsen ryokan where the six ground-floor rooms have open-air onsen baths and meals are served in the room, set around a pond garden, with a kitchen whose Japanese reputation drew the thread author there. He left an admirer, and the fresh-tatami upkeep surprised him for a place in the boonies. Against that stands the January 2025 stay by jpit2107, who found it luxurious but dated and soulless, very comfortable yet not charming, in a locale not worth the trip from Tokyo on its own. It belongs as one stop on a Tohoku circuit, which is how the thread author places it in his own Tohoku routes.",
    "url": "https://ryokancatalog.com/inn/onyado-kawasemi",
    "ikyu": "https://www.ikyu.com/en-us/00000292/",
    "map": "https://www.google.com/maps?cid=3628069488360504695"
@@ -334,11 +314,12 @@
    "band": "$870–1200",
    "reach": "kyoto 2h/1 train · nara 2h/2 train",
    "fits": [
-    "kansai-side-trip"
+    "kansai-side-trip",
+    "family-ok"
    ],
    "pinned": false,
    "hook": "Yusura is a five-villa auberge near Ise Jingu, opened in 2018, with standalone rooms around a saltwater pond, each with an open-air bath of Sakakibara spring water trucked in from 45 minutes away, and a kaiseki kitchen led by a Kitcho-trained chef.",
-   "writeup": "Yusura is a five-villa auberge near Ise Jingu, opened in 2018, with standalone rooms around a saltwater pond, each with an open-air bath of Sakakibara spring water trucked in from 45 minutes away, and a kaiseki kitchen led by a Kitcho-trained chef. Service is the standout, a gracious proprietress and a team wonderful with every age, while the kitchen falls short of its pedigree and the Matsusaka beef was the biggest letdown. Five rooms make a full buyout easy, and the thread author calls the whole setup hard to beat, so he has already booked a return visit with the same group.",
+   "writeup": "Yusura is a five-villa auberge near Ise Jingu, opened in 2018, with standalone rooms around a saltwater pond, each with an open-air bath of Sakakibara spring water trucked in from 45 minutes away, and a kaiseki kitchen led by a Kitcho-trained chef. Service is the standout, a gracious proprietress and a team wonderful with every age, while the kitchen falls short of its pedigree and the Matsusaka beef was the biggest letdown. Five rooms make a full buyout easy, and the thread author calls the whole setup hard to beat.",
    "url": "https://ryokancatalog.com/inn/auberge-yusura",
    "ikyu": "https://www.ikyu.com/en-us/00002538/",
    "map": "https://www.google.com/maps?cid=2356653672564801568"
@@ -353,7 +334,7 @@
    "score": 8.2,
    "bath": "yes",
    "band": "$900–1400",
-   "reach": "sapporo 1h/0 bus",
+   "reach": "sapporo 1h/0 train",
    "fits": [
     "hokkaido",
     "bed-not-futon"
@@ -381,7 +362,7 @@
    ],
    "pinned": false,
    "hook": "A ten-room destination ryokan in the quiet Akita countryside near Kakunodate's samurai district, where the owner drilled 1,000 meters to give a town with no onsen its own hot spring, piped to every room.",
-   "writeup": "A ten-room destination ryokan in the quiet Akita countryside near Kakunodate's samurai district, where the owner drilled 1,000 meters to give a town with no onsen its own hot spring, piped to every room. the thread author built an entire trip around it and gave it top honors in Tohoku (by a hair), with kaiseki that produced the best fish dish of his life. Reservations are really difficult to get, and repeat guests keep it that way.",
+   "writeup": "A ten-room destination ryokan in the quiet Akita countryside near Kakunodate's samurai district, where the owner drilled 1,000 meters to give a town with no onsen its own hot spring, piped to every room. The thread author built an entire trip around it and gave it top honors in Tohoku (by a hair), with kaiseki that produced the best fish dish of his life. Reservations are really difficult to get, and repeat guests keep it that way.",
    "url": "https://ryokancatalog.com/inn/wabizakura",
    "ikyu": "https://www.ikyu.com/en-us/00001740/",
    "map": "https://www.google.com/maps?cid=1809340668995954405"
@@ -396,13 +377,13 @@
    "score": 7.6,
    "bath": "yes",
    "band": "ask",
-   "reach": "kyoto 45 min/1 train · osaka 1h30/2 train",
+   "reach": "kyoto 45 min/0 train · osaka 1h30/1 train",
    "fits": [
     "kansai-side-trip"
    ],
    "pinned": false,
    "hook": "Suisen is a real, source-fed hot-spring ryokan in the Yunohana Onsen area of Kameoka, 30 minutes from Kyoto by direct train, with an open-air onsen bath on the balcony of every one of its 13 rooms and a kitchen good enough that breakfast matched dinner.",
-   "writeup": "Suisen is a real, source-fed hot-spring ryokan in the Yunohana Onsen area of Kameoka, 30 minutes from Kyoto by direct train, with an open-air onsen bath on the balcony of every one of its 13 rooms and a kitchen good enough that breakfast matched dinner. the thread author was plain that it is not a destination ryokan like the ones in his top ten. Given its proximity to Kyoto, legit onsen and succulent cuisine, he calls it a great option for people who want to try a ryokan without the time or energy to go farther afield, and a screaming bargain by Kansai standards, unusually cheap for what it delivers.",
+   "writeup": "Suisen is a real, source-fed hot-spring ryokan in the Yunohana Onsen area of Kameoka, 30 minutes from Kyoto by direct train, with an open-air onsen bath on the balcony of every one of its 13 rooms and a kitchen good enough that breakfast matched dinner. The thread author was plain that it is not a destination ryokan like the ones in his top ten. Given its proximity to Kyoto, legit onsen and succulent cuisine, he calls it a great option for people who want to try a ryokan without the time or energy to go farther afield, and a screaming bargain by Kansai standards, unusually cheap for what it delivers.",
    "url": "https://ryokancatalog.com/inn/kyo-yunohana-resort-suisen",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=3535492550949281404"
@@ -423,7 +404,7 @@
    ],
    "pinned": false,
    "hook": "A 19-room inn in Karatsu, Saga, formed in 1893, with museum-grade Meiji-era architecture, a magnificent old-pine garden, a Karatsu pottery gallery and excellent in-room kaiseki from the local catch, at prices near the very bottom of the high-end range.",
-   "writeup": "A 19-room inn in Karatsu, Saga, formed in 1893, with museum-grade Meiji-era architecture, a magnificent old-pine garden, a Karatsu pottery gallery and excellent in-room kaiseki from the local catch, at prices near the very bottom of the high-end range. The retired chairman lives on site and will happily host guests for hours in good English. the thread author calls it one of his most authentic ryokan stays ever, and Michaeljinnyc pronounced it sublime. The one drawback is that there is no onsen anywhere on site.",
+   "writeup": "A 19-room inn in Karatsu, Saga, formed in 1893, with museum-grade Meiji-era architecture, a magnificent old-pine garden, a Karatsu pottery gallery and excellent in-room kaiseki from the local catch, at prices near the very bottom of the high-end range. The retired chairman lives on site and will happily host guests for hours in good English. The thread author calls it one of his most authentic ryokan stays ever, and Michaeljinnyc pronounced it sublime. The one drawback is that there is no onsen anywhere on site.",
    "url": "https://ryokancatalog.com/inn/yoyokaku",
    "ikyu": "https://www.ikyu.com/en-us/00001186/",
    "map": "https://www.google.com/maps?cid=857665648456493491"
@@ -438,13 +419,13 @@
    "score": 8.6,
    "bath": "no",
    "band": "$650–1000",
-   "reach": "osaka 1h25/1 train · nara 2h15/2 train · kyoto 2h30/2 train",
+   "reach": "osaka 1h35/1 train · nara 2h15/2 train · kyoto 2h30/2 train",
    "fits": [
     "kansai-side-trip"
    ],
    "pinned": true,
    "hook": "A modern eight-room auberge in deep Wakayama countryside that people book for its French-Japanese dinner.",
-   "writeup": "A modern eight-room auberge in deep Wakayama countryside that people book for its French-Japanese dinner. the thread author left calling it one of the very best culinary destinations in existence, and stays through 2025 report the kitchen still at that level. Rooms, baths and scenery are comfortable but secondary, since its top-ten spot is earned at the table, so plan it as a one-night gastronomic detour paired with Koyasan.",
+   "writeup": "A modern eight-room auberge in deep Wakayama countryside that people book for its French-Japanese dinner. The thread author left calling it one of the very best culinary destinations in existence, and stays through 2025 report the kitchen still at that level. Rooms, baths and scenery are comfortable but secondary, since its top-ten spot is earned at the table, so plan it as a one-night gastronomic detour paired with Koyasan.",
    "url": "https://ryokancatalog.com/inn/sanso-amanosato",
    "ikyu": "https://www.ikyu.com/en-us/00002284/",
    "map": "https://www.google.com/maps?cid=12433710884879838433"
@@ -466,7 +447,7 @@
    ],
    "pinned": false,
    "hook": "Kumano Bettei Nakanoshima is an island ryokan off Nachikatsuura, a five-minute boat ride from shore and the only luxury option near Kumano Nachi Taisha and Nachi Falls, built around a seaside onsen that the thread author calls really nice and, at its best, spectacular and mystical.",
-   "writeup": "Kumano Bettei Nakanoshima is an island ryokan off Nachikatsuura, a five-minute boat ride from shore and the only luxury option near Kumano Nachi Taisha and Nachi Falls, built around a seaside onsen that the thread author calls really nice and, at its best, spectacular and mystical. Ultra-fresh Katsuura seafood and personable service are real strengths, but only one of the 44 rooms has an in-room onsen and the view is partly marred by oil tanks across the strait. the thread author calls it a good, relaxing base for exploring the area, and says to book Kihinshitsu, the top room, if you can.",
+   "writeup": "Kumano Bettei Nakanoshima is an island ryokan off Nachikatsuura, a five-minute boat ride from shore and the only luxury option near Kumano Nachi Taisha and Nachi Falls, built around a seaside onsen that the thread author calls really nice and, at its best, spectacular and mystical. Ultra-fresh Katsuura seafood and personable service are real strengths, but only one of the 44 rooms has an in-room onsen and the view is partly marred by oil tanks across the strait. The thread author calls it a good, relaxing base for exploring the area, and says to book Kihinshitsu, the top room, if you can.",
    "url": "https://ryokancatalog.com/inn/kumano-bettei-nakanoshima",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=14715259360430460165"
@@ -523,7 +504,7 @@
    "area": "Kinugawa Onsen, Nikkō",
    "tier": "B 7.8",
    "score": 7.8,
-   "bath": "no",
+   "bath": "some",
    "band": "ask",
    "reach": "see Nikkō (town) — inn's own leg not sourced",
    "fits": [
@@ -531,7 +512,7 @@
    ],
    "pinned": false,
    "hook": "Kinugawa Kanaya is a 41-room hotel billed as Japan's first Western-style luxury establishment, with shoes-on hotel formality, optional meals and a photogenic garden in Kinugawa Onsen near Nikko.",
-   "writeup": "Kinugawa Kanaya is a 41-room hotel billed as Japan's first Western-style luxury establishment, with shoes-on hotel formality, optional meals and a photogenic garden in Kinugawa Onsen near Nikko. the thread author put the kaiseki among the top five meals he has had at any top-flight hotel or ryokan in Japan, names the hotel among the few luxury ryokans with a teppanyaki table, and felt the service was perfect. He still gave it four stars rather than five, because the rooms run small for the exorbitant price and he would only maybe return, and that is what keeps the hotel from being an all-time great.",
+   "writeup": "Kinugawa Kanaya is a 41-room hotel billed as Japan's first Western-style luxury establishment, with shoes-on hotel formality, optional meals and a photogenic garden in Kinugawa Onsen near Nikko. The thread author put the kaiseki among the top five meals he has had at any top-flight hotel or ryokan in Japan, names the hotel among the few luxury ryokans with a teppanyaki table, and felt the service was perfect. He still gave it four stars rather than five, because the rooms run small for the exorbitant price and he would only maybe return, and that is what keeps the hotel from being an all-time great.",
    "url": "https://ryokancatalog.com/inn/kinugawa-kanaya-hotel",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=5406527911771866638"
@@ -544,9 +525,9 @@
    "area": "Kirishima",
    "tier": "S 9.5",
    "score": 9.5,
-   "bath": "yes",
+   "bath": "some",
    "band": "$550–900",
-   "reach": "kagoshima 55 min/0 train · kumamoto 2h30/1 train · fukuoka 2h45/1 train",
+   "reach": "kagoshima 1h15/2 train · kumamoto 2h30/1 train · fukuoka 2h45/1 train",
    "fits": [
     "kyushu-kirishima"
    ],
@@ -567,7 +548,7 @@
    "score": 7.7,
    "bath": "yes",
    "band": "ask",
-   "reach": "kagoshima 55 min/0 train · kumamoto 2h30/1 train · fukuoka 2h45/1 train",
+   "reach": "kagoshima 1h15/2 train · kumamoto 2h30/1 train · fukuoka 2h45/1 train",
    "fits": [
     "kyushu-kirishima",
     "bed-not-futon"
@@ -609,7 +590,7 @@
    "area": "Koshu",
    "tier": "B 7.5",
    "score": 7.5,
-   "bath": "yes",
+   "bath": "some",
    "band": "$450–650",
    "reach": "tokyo 1h30/0 train · hakone 3h15/3 train · kyoto 3h45/2 train",
    "fits": [
@@ -660,8 +641,8 @@
     "kyushu-kurokawa"
    ],
    "pinned": false,
-   "hook": "An eight-room hillside ryokan behind a massive gate in Kurokawa Onsen (renamed Gekkoju Kurokawa), with an onsen bath in every room plus private rental baths, including a man-made cave bath and the exposed hilltop Tenku (go after sundown).",
-   "writeup": "An eight-room hillside ryokan behind a massive gate in Kurokawa Onsen (renamed Gekkoju Kurokawa), with an onsen bath in every room plus private rental baths, including a man-made cave bath and the exposed hilltop Tenku (go after sundown). With Takefue it defines the top of Kurokawa, and the thread author says the area's luxury drops off steeply after these two; plenty of guests prefer it, and a 2025 visitor who tried both called it 'the overall best for me.' Book a suite higher up the hill for the valley views.",
+   "hook": "A ten-villa hillside ryokan behind a massive gate in Kurokawa Onsen (renamed Gekkoju Kurokawa), with an onsen bath in every room plus private rental baths, including a man-made cave bath and the exposed hilltop Tenku (go after sundown).",
+   "writeup": "A ten-villa hillside ryokan behind a massive gate in Kurokawa Onsen (renamed Gekkoju Kurokawa), with an onsen bath in every room plus private rental baths, including a man-made cave bath and the exposed hilltop Tenku (go after sundown). With Takefue it defines the top of Kurokawa, and the thread author says the area's luxury drops off steeply after these two; plenty of guests prefer it, and a 2025 visitor who tried both called it 'the overall best for me.' Book a suite higher up the hill for the valley views.",
    "url": "https://ryokancatalog.com/inn/gosho-gekkoju",
    "ikyu": "https://www.ikyu.com/en-us/00002369/",
    "map": "https://www.google.com/maps?cid=16012835382142548644"
@@ -676,7 +657,7 @@
    "score": 8.1,
    "bath": "some",
    "band": "$600–900",
-   "reach": "kyoto 2h30/0 train · nara 3h15/1 train · tokyo 5h/1 train",
+   "reach": "kyoto 3h05/1 train · nara 3h15/1 train",
    "fits": [
     "kansai-side-trip",
     "family-ok",
@@ -727,7 +708,7 @@
    ],
    "pinned": false,
    "hook": "A 25-room ryokan that is the top (and probably only) luxury option on Lake Akan, with terrific Hokkaido kaiseki, a free-flowing onsen bath in every room and an interesting corner of eastern Hokkaido with Ainu culture and marimo on the doorstep.",
-   "writeup": "A 25-room ryokan that is the top (and probably only) luxury option on Lake Akan, with terrific Hokkaido kaiseki, a free-flowing onsen bath in every room and an interesting corner of eastern Hokkaido with Ainu culture and marimo on the doorstep. Service is the weak point, corporate and unpolished on both stays in the thread. the thread author called it a great, memorable stay, though two years later he summed it up as really nice, with nothing that knocked their socks off.",
+   "writeup": "A 25-room ryokan that is the top (and probably only) luxury option on Lake Akan, with terrific Hokkaido kaiseki, a free-flowing onsen bath in every room and an interesting corner of eastern Hokkaido with Ainu culture and marimo on the doorstep. Service is the weak point, corporate and unpolished on both stays FlyerTalk members have reviewed. The thread author called it a great, memorable stay, though two years later he summed it up as really nice, with nothing that knocked his socks off.",
    "url": "https://ryokancatalog.com/inn/akan-tsuruga-besso-hinanoza",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=1464682252341430172"
@@ -784,7 +765,7 @@
    "area": "Matsue",
    "tier": "A 8.3",
    "score": 8.3,
-   "bath": "yes",
+   "bath": "some",
    "band": "ask",
    "reach": "see Hiroshima (town) — inn's own leg not sourced",
    "fits": [
@@ -792,11 +773,11 @@
     "bed-not-futon"
    ],
    "pinned": false,
-   "hook": "A renowned but still underrated 16-room Matsue ryokan that the thread author calls by far the top in all of Shimane, where he loved a full 3-night stay in Mizu no Oto, the 121-square-metre suite with its own excellent onsen bath.",
-   "writeup": "A renowned but still underrated 16-room Matsue ryokan that the thread author calls by far the top in all of Shimane, where he loved a full 3-night stay in Mizu no Oto, the 121-square-metre suite with its own excellent onsen bath. The famous dry rock garden, which is particularly picturesque at night, and the castle-town location add to it, and the value comes up in nearly every account, since even the top suite ran 40,000 yen per person half board. All three stays were happy ones, though nobody in the thread has written about the service or the rooms in any detail.",
+   "hook": "A renowned but still underrated 19-room Matsue ryokan that the thread author calls by far the top in all of Shimane, where he loved a full 3-night stay in Mizu no Oto, the 121-square-metre suite with its own excellent onsen bath.",
+   "writeup": "A renowned but still underrated 19-room Matsue ryokan that the thread author calls by far the top in all of Shimane, where he loved a full 3-night stay in Mizu no Oto, the 121-square-metre suite with its own excellent onsen bath. The famous dry rock garden, which is particularly picturesque at night, and the castle-town location add to it, and the value comes up in nearly every account, since even the top suite ran 40,000 yen per person half board. All three FlyerTalk members who have written about a stay enjoyed it.",
    "url": "https://ryokancatalog.com/inn/minamikan",
    "ikyu": null,
-   "map": "https://www.google.com/maps?cid=2116838045695298513"
+   "map": "https://www.google.com/maps?cid=12764978062883148053"
   },
   {
    "slug": "bettei-senjuan",
@@ -806,7 +787,7 @@
    "area": "Minakami (Tanigawa Onsen)",
    "tier": "A 8.7",
    "score": 8.7,
-   "bath": "some",
+   "bath": "yes",
    "band": "$550–750",
    "reach": "tokyo 1h40/0 train · sendai 2h30/1 train · nikko 2h50/2 shinkansen",
    "fits": [
@@ -815,7 +796,7 @@
    ],
    "pinned": true,
    "hook": "Established in 1997 as the upscale annex of Ryokan Tanigawa, Senjuan is an artistic showpiece in the shadow of Mt. Tanigawa, with carvings on every beam, a glass-walled corridor onto the Alps and source-fed baths in all 18 rooms.",
-   "writeup": "Established in 1997 as the upscale annex of Ryokan Tanigawa, Senjuan is an artistic showpiece in the shadow of Mt. Tanigawa, with carvings on every beam, a glass-walled corridor onto the Alps and source-fed baths in all 18 rooms. the thread author says it could easily crack his top ten and would not hesitate to return. There is little to do here beyond soaking, eating and the scenery, which is exactly why it shines in deep winter, when the garden turns into a private snow park.",
+   "writeup": "Established in 1997 as the upscale annex of Ryokan Tanigawa, Senjuan is an artistic showpiece in the shadow of Mt. Tanigawa, with carvings on every beam, a glass-walled corridor onto the Alps and source-fed baths in all 18 rooms. The thread author says it could easily crack his top ten and would not hesitate to return. There is little to do here beyond soaking, eating and the scenery, which is exactly why it shines in deep winter, when the garden turns into a private snow park.",
    "url": "https://ryokancatalog.com/inn/bettei-senjuan",
    "ikyu": "https://www.ikyu.com/en-us/00000604/",
    "map": "https://www.google.com/maps?cid=1387831041439524442"
@@ -878,7 +859,7 @@
    ],
    "pinned": false,
    "hook": "A 39-room Miyajima ryokan that won the thread author back to the island after a disappointing stay at Iwaso, provided you book one of the six renovated special rooms, because the regional kaiseki served there (conger eel, fugu, Hiroshima oysters) is the reason to stay.",
-   "writeup": "A 39-room Miyajima ryokan that won the thread author back to the island after a disappointing stay at Iwaso, provided you book one of the six renovated special rooms, because the regional kaiseki served there (conger eel, fugu, Hiroshima oysters) is the reason to stay. The kitchen has to carry a large operation, since nobody in the thread has written about the service and the in-room baths are not true onsen, so the inn ends up below what the plates alone would suggest. It is near the bottom of its price class and the thread author's choice for a night on the island.",
+   "writeup": "A 39-room Miyajima ryokan that won the thread author back to the island after a disappointing stay at Iwaso, provided you book one of the six renovated special rooms, because the regional kaiseki served there (conger eel, fugu, Hiroshima oysters) is the reason to stay. The in-room baths are not true onsen, though, so the inn ends up below what the plates alone would suggest. It is near the bottom of its price class and the thread author's choice for a night on the island.",
    "url": "https://ryokancatalog.com/inn/kinsuikan",
    "ikyu": "https://www.ikyu.com/en-us/00001261/",
    "map": "https://www.google.com/maps?cid=13741218361584250173"
@@ -902,7 +883,7 @@
    "writeup": "A 20-room hotel perched over Shikoku's remote Iya Valley that the thread author calls a great experience even though, as luxury ryokans go, it is on the lower end of the scale: the incredible gorge setting (astonishingly gorgeous in fall foliage season) and the cable-car ride down to the riverside baths on the valley floor more than make up for the minor shortcomings, and both the service and the kitchen impressed him more than he expected. He would return. Try for Tamayura (Room #505), the only room with an en-suite open-air onsen bath.",
    "url": "https://ryokancatalog.com/inn/hotel-iyaonsen",
    "ikyu": null,
-   "map": "https://www.google.com/maps?cid=2908702172802416910"
+   "map": "https://www.google.com/maps?cid=9260565683963718499"
   },
   {
    "slug": "kohanyu",
@@ -916,7 +897,8 @@
    "band": "$800–1700",
    "reach": "see Hiroshima (town) — inn's own leg not sourced",
    "fits": [
-    "inland-sea"
+    "inland-sea",
+    "no-children"
    ],
    "pinned": false,
    "hook": "A four-room adults-only hideaway on Shikoku, built by a retired couple around a lucky spring strike and the owner's world-class vintage audio collection, where the thread author came expecting the river and the food and left most moved by the sound.",
@@ -933,9 +915,9 @@
    "area": "Murasugi Onsen, Agano",
    "tier": "A 8.5",
    "score": 8.5,
-   "bath": "unstated",
+   "bath": "some",
    "band": "ask",
-   "reach": "tokyo 3h10/2 train",
+   "reach": "tokyo 3h10/1 train",
    "fits": [
     "snow-country"
    ],
@@ -954,7 +936,7 @@
    "area": "Nara",
    "tier": "A 8.1",
    "score": 8.1,
-   "bath": "unstated",
+   "bath": "no",
    "band": "$750–950",
    "reach": "nara in town · kyoto 45 min/0 train · osaka 1h/0 train",
    "fits": [
@@ -983,10 +965,10 @@
    ],
    "pinned": false,
    "hook": "A sleek modern Fufu resort in Nara with in-room open-air onsen even in the base rooms, and a restaurant set in a historic tea-house garden a shuttled five-minute walk downhill.",
-   "writeup": "A sleek modern Fufu resort in Nara with in-room open-air onsen even in the base rooms, and a restaurant set in a historic tea-house garden a shuttled five-minute walk downhill. Two member stays in late 2025 loved it outright, and one guest's five-out-of-five verdict put it among the top Fufu hotels, just below Nikko, on the strength of its service. the thread author has never reviewed a stay here and calls it hotel-like and corporate next to Tsukihitei's intimacy, so expect polish and comfort over old-Japan atmosphere.",
+   "writeup": "A sleek modern Fufu resort in Nara with in-room open-air onsen even in the base rooms, and a restaurant set in a historic tea-house garden a shuttled five-minute walk downhill. Two member stays in late 2025 loved it outright, and one guest's five-out-of-five verdict put it among the top Fufu hotels, just below Nikko, on the strength of its service. The thread author has never reviewed a stay here and calls it hotel-like and corporate next to Tsukihitei's intimacy, so expect polish and comfort over old-Japan atmosphere.",
    "url": "https://ryokancatalog.com/inn/fufu-nara",
    "ikyu": "https://www.ikyu.com/en-us/00002739/",
-   "map": "https://www.google.com/maps?cid=17972930374069941334"
+   "map": "https://www.google.com/maps?cid=18079522738507606417"
   },
   {
    "slug": "hotel-ridge",
@@ -1007,7 +989,7 @@
    "writeup": "An intimate nine-room Otsuka-owned property on a ridge above the Naruto Strait, and the thread author's default refined stop for anyone entering Shikoku from Osaka or Kobe. Service is the strongest part (staff who remembered his wine picks and his room from a cherry-blossom stay years back), backed by a strait panorama he calls breathtaking at sunrise. His first stay left him lukewarm, closing with 'not that type of place'. The 2023 Zeiso villa fixes that gap, and his return ended with 'mission accomplished'.",
    "url": "https://ryokancatalog.com/inn/hotel-ridge",
    "ikyu": "https://www.ikyu.com/en-us/00001682/",
-   "map": "https://www.google.com/maps?cid=3603593114332506772"
+   "map": "https://www.google.com/maps?cid=8674020147442783475"
   },
   {
    "slug": "yunohanaso",
@@ -1017,7 +999,7 @@
    "area": "Nasushiobara",
    "tier": "B 7.7",
    "score": 7.7,
-   "bath": "yes",
+   "bath": "some",
    "band": "ask",
    "reach": "see Nikkō (town) — inn's own leg not sourced",
    "fits": [
@@ -1026,10 +1008,32 @@
    ],
    "pinned": false,
    "hook": "A modern rural-Japanese onsen ryokan perched over the Hokigawa River in Nasushiobara, remote enough that most guests come purely for the springs, the food and the hospitality.",
-   "writeup": "A modern rural-Japanese onsen ryokan perched over the Hokigawa River in Nasushiobara, remote enough that most guests come purely for the springs, the food and the hospitality. The river is the attraction, with two large private rock baths on its bank and an open-air onsen on the top suite's balcony, and the kaiseki is careful and prettily plated. the thread author found the stay unexpectedly compelling, while an earlier visitor thought it solid but not distinctive enough to return to, and the spring water itself is honest but unremarkable.",
+   "writeup": "A modern rural-Japanese onsen ryokan perched over the Hokigawa River in Nasushiobara, remote enough that most guests come purely for the springs, the food and the hospitality. The river is the attraction, with two large private rock baths on its bank and an open-air onsen on the top suite's balcony, and the kaiseki is careful and prettily plated. The thread author found the stay unexpectedly compelling, while an earlier visitor thought it solid but not distinctive enough to return to, and the spring water itself is honest but unremarkable.",
    "url": "https://ryokancatalog.com/inn/yunohanaso",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=3338566009807069948"
+  },
+  {
+   "slug": "miyakowasure",
+   "key": "miyakowasure",
+   "name": "Miyakowasure",
+   "loc": "kakunodate",
+   "area": "Natsuse Onsen, Semboku",
+   "tier": "A 8.4",
+   "score": 8.4,
+   "bath": "yes",
+   "band": "$600–850",
+   "reach": "sendai 2h15/0 shinkansen · tokyo 3h05/0 shinkansen · nikko 4h35/2 shinkansen",
+   "fits": [
+    "tohoku",
+    "bed-not-futon"
+   ],
+   "pinned": false,
+   "hook": "A ten-room hideaway in remotest Akita with a source-fed open-air onsen in every room, memorable regional cooking and total silence.",
+   "writeup": "A ten-room hideaway in remotest Akita with a source-fed open-air onsen in every room, memorable regional cooking and total silence. The thread author called it worth a return, both reviewers left happy, and 8 of 10 fellow guests during his stay were repeaters. The interiors have not been touched since the 2005 opening, and the Edwardian furniture jars against the tatami, so the rooms are tired. You stay for the bath and the quiet and put up with the rooms.",
+   "url": "https://ryokancatalog.com/inn/miyakowasure",
+   "ikyu": "https://www.ikyu.com/en-us/00001102/",
+   "map": "https://www.google.com/maps?cid=8645720109165975015"
   },
   {
    "slug": "fufu-nikko",
@@ -1070,7 +1074,7 @@
    ],
    "pinned": false,
    "hook": "Shiguchi is Zaborin founder Shouya Grigg's five-villa kominka retreat, the ryokan he says he always wanted to make, with massive restored farmhouses filled with his art and two private source-fed baths in each.",
-   "writeup": "Shiguchi is Zaborin founder Shouya Grigg's five-villa kominka retreat, the ryokan he says he always wanted to make, with massive restored farmhouses filled with his art and two private source-fed baths in each. Four stays agree it is Niseko's most soulful luxury option. the thread author calls it 'a true gem' and gives the staff's warmth a chapter of its own, and one member put the dinner among the best meals of a two-week Japan trip. At roughly ¥268,000 a night it is one of the most expensive inns even in this company.",
+   "writeup": "Shiguchi is Zaborin founder Shouya Grigg's five-villa kominka retreat, the ryokan he says he always wanted to make, with massive restored farmhouses filled with his art and two private source-fed baths in each. Four stays agree it is Niseko's most soulful luxury option. The thread author calls it 'a true gem' and gives the staff's warmth a chapter of its own, and one member put the dinner among the best meals of a two-week Japan trip. At roughly ¥268,000 a night it is one of the most expensive inns even in this company.",
    "url": "https://ryokancatalog.com/inn/shiguchi",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=866470468358921405"
@@ -1113,7 +1117,7 @@
    ],
    "pinned": false,
    "hook": "Okuyugawara Yui is a seven-room hideaway in the Fujiki River gorge above Yugawara, with four detached villas and three main-building suites, each with its own free-flowing open-air onsen.",
-   "writeup": "Okuyugawara Yui is a seven-room hideaway in the Fujiki River gorge above Yugawara, with four detached villas and three main-building suites, each with its own free-flowing open-air onsen. the thread author calls it among the best onsen ryokans in Japan for its sublime river-view baths, an okami whose hospitality outshines most owner-run inns and excellent kaiseki. The inn cut from 11 rooms to seven and renovated the main building in May 2026, so older reviews describe a different property.",
+   "writeup": "Okuyugawara Yui is a seven-room hideaway in the Fujiki River gorge above Yugawara, with four detached villas and three main-building suites, each with its own free-flowing open-air onsen. The thread author calls it among the best onsen ryokans in Japan for its sublime river-view baths, an okami whose hospitality outshines most owner-run inns and excellent kaiseki. The inn cut from 11 rooms to seven and renovated the main building in May 2026, so older reviews describe a different property.",
    "url": "https://ryokancatalog.com/inn/okuyugawara-yui",
    "ikyu": "https://www.ikyu.com/en-us/00001700/",
    "map": "https://www.google.com/maps?cid=8470626712096617604"
@@ -1126,7 +1130,7 @@
    "area": "Onomichi",
    "tier": "B 7.6",
    "score": 7.6,
-   "bath": "unstated",
+   "bath": "no",
    "band": "$540–650",
    "reach": "hiroshima 1h/1 train · kyoto 2h20/1 shinkansen",
    "fits": [
@@ -1137,7 +1141,7 @@
    "writeup": "A design-forward ryokan in suburban Onomichi, with standalone-house rooms up to 81 square metres, an all-day lounge of complimentary sake, beer and whisky, and a Japanese-French dinner with a wine pairing. The one party to review it, ten people at Christmas 2025, called it a highlight of their trip, with immaculate rooms and extremely high-level service. At $540–650 a night it is toward the affordable end for this quality; the suburban location, with no famous sights nearby, is the drawback, and that one enthusiastic stay is the only account so far.",
    "url": "https://ryokancatalog.com/inn/ryokan-nishiyama",
    "ikyu": "https://www.ikyu.com/en-us/00003049/",
-   "map": "https://www.google.com/maps?cid=581498688505450535"
+   "map": "https://www.google.com/maps?cid=2685056992073333952"
   },
   {
    "slug": "kuramure",
@@ -1164,13 +1168,13 @@
    "slug": "iwanoyu",
    "key": "iwanoyu",
    "name": "Iwanoyu",
-   "loc": "suwa",
-   "area": "Shimosuwa",
+   "loc": "yamadaonsen",
+   "area": "Seni Onsen, Suzaka",
    "tier": "A 8.3",
    "score": 8.3,
-   "bath": "some",
+   "bath": "no",
    "band": "$400–750",
-   "reach": "tokyo 2h30/0 train · kanazawa 3h/2 shinkansen · takayama 3h15/1 bus",
+   "reach": "kanazawa 2h/0 train · tokyo 2h20/0 train · takayama 3h05/1 shinkansen",
    "fits": [
     "alps",
     "bed-not-futon"
@@ -1180,7 +1184,7 @@
    "writeup": "An 18-room Taisho-era onsen ryokan in the Nagano mountains that is a fixture on the stay-before-you-die lists, and at roughly 40,000 yen a head it is a screaming bargain by top-ryokan standards, which is exactly why the thread author braced for gotchas and found them, all in the lower room categories. Onsen, kitchen, staff and grounds are top notch, but the Sengotei shower and missing bath are teeth-gnashing. Both reviewers left net positive and would return, but only for Senzantei, the four rooms that erase most of the flaws and that you book by phone 11 months ahead or off a long waitlist.",
    "url": "https://ryokancatalog.com/inn/iwanoyu",
    "ikyu": null,
-   "map": "https://www.google.com/maps?cid=13871192557640907253"
+   "map": "https://www.google.com/maps?cid=16697754098401106440"
   },
   {
    "slug": "shiki-no-yado-michinokuan",
@@ -1190,7 +1194,7 @@
    "area": "Shiroishi",
    "tier": "B 7.7",
    "score": 7.7,
-   "bath": "unstated",
+   "bath": "some",
    "band": "ask",
    "reach": "see Sendai (town) — inn's own leg not sourced",
    "fits": [
@@ -1199,7 +1203,7 @@
    ],
    "pinned": false,
    "hook": "A nine-room ryokan from 1985 near Shiroishi Castle that doesn't scream opulent luxury and doesn't need to, because it is wrapped in forest, serves both meals in the room, cooks delectable local food and is elegantly staffed.",
-   "writeup": "A nine-room ryokan from 1985 near Shiroishi Castle that doesn't scream opulent luxury and doesn't need to, because it is wrapped in forest, serves both meals in the room, cooks delectable local food and is elegantly staffed. the thread author would return without hesitation, but only for one of the three suites with in-room onsen, ideally the top Akebono suite, renovated in 2024, because the six standard rooms share the communal baths and miss the point.",
+   "writeup": "A nine-room ryokan from 1985 near Shiroishi Castle that doesn't scream opulent luxury and doesn't need to, because it is wrapped in forest, serves both meals in the room, cooks delectable local food and is elegantly staffed. The thread author would return without hesitation, but only for one of the three suites with in-room onsen, ideally the top Akebono suite, renovated in 2024, because the six standard rooms share the communal baths and miss the point.",
    "url": "https://ryokancatalog.com/inn/shiki-no-yado-michinokuan",
    "ikyu": null,
    "map": "https://www.google.com/maps?cid=13078728546833781574"
@@ -1212,7 +1216,7 @@
    "area": "Shuzenji",
    "tier": "S 9.4",
    "score": 9.4,
-   "bath": "some",
+   "bath": "yes",
    "band": "$1100–1600",
    "reach": "tokyo 1h45/0 train · hakone 1h50/2 train · kyoto 2h40/0 train",
    "fits": [
@@ -1233,7 +1237,7 @@
    "area": "Sukagawa",
    "tier": "A 8.1",
    "score": 8.1,
-   "bath": "unstated",
+   "bath": "yes",
    "band": "$350–650",
    "reach": "sendai 1h20/1 train · tokyo 1h45/1 train · nikko 2h50/2 shinkansen",
    "fits": [
@@ -1244,28 +1248,7 @@
    "writeup": "Otogi no Yado Yoneya is a 17-room fairy-tale-themed onsen ryokan deep in rural Fukushima near Sukagawa, its rooms and seasonal 'Otogi Kaiseki' dinner built on a playful (but not gimmicky) storytelling concept, with a six-room Hanare 88 annex added in 2021. The bathing stands out most, with source water in every room plus communal rock baths, and the thread author counts it among the best onsen he has found. The remote setting has nothing famous nearby and the food drew real reservations, but he left calling it a place that stands out.",
    "url": "https://ryokancatalog.com/inn/otogi-no-yado-yoneya",
    "ikyu": "https://www.ikyu.com/en-us/00001344/",
-   "map": "https://www.google.com/maps?cid=276820336043547933"
-  },
-  {
-   "slug": "lamp-no-yado",
-   "key": null,
-   "name": "Lamp no Yado",
-   "loc": "suzu",
-   "area": "Suzu, Noto Peninsula",
-   "tier": "B 7.7",
-   "score": 7.7,
-   "bath": "no",
-   "band": "ask",
-   "reach": "see Kanazawa (town) — inn's own leg not sourced",
-   "fits": [
-    "kanazawa-loop"
-   ],
-   "pinned": false,
-   "hook": "A 14-room ryokan of old Japanese buildings in a cliffside alcove at the very tip of the Noto Peninsula, built around a long pool that runs between the buildings and the sea.",
-   "writeup": "A 14-room ryokan of old Japanese buildings in a cliffside alcove at the very tip of the Noto Peninsula, built around a long pool that runs between the buildings and the sea. the thread author calls it unlike any other ryokan he has stayed in, with top notch food and aged buildings that are in very good shape while still exuding rustic charm, though he says it is not Gora Kadan, Ginyu or Beniya Mukayu. The January 2024 Noto earthquake left only minor damage, but the inn was last reported closed pending structural inspections and power, so check that it has reopened before you plan around it.",
-   "url": "https://ryokancatalog.com/inn/lamp-no-yado",
-   "ikyu": null,
-   "map": "https://www.google.com/maps?cid=10927856674325837528"
+   "map": "https://www.google.com/maps?cid=3505913574110107263"
   },
   {
    "slug": "shinsen",
@@ -1275,7 +1258,7 @@
    "area": "Takachiho",
    "tier": "A 8.9",
    "score": 8.9,
-   "bath": "some",
+   "bath": "no",
    "band": "$600–1100",
    "reach": "kumamoto 2h/0 car · fukuoka 3h30/0 bus · kagoshima 4h10/1 bus",
    "fits": [
@@ -1284,7 +1267,7 @@
    ],
    "pinned": false,
    "hook": "A family-run 15-room gourmet inn in central Takachiho, spread across three distinct garden areas, where every meal is served in a rotating series of private dining rooms and the caviar comes from its own locally raised sturgeon.",
-   "writeup": "A family-run 15-room gourmet inn in central Takachiho, spread across three distinct garden areas, where every meal is served in a rotating series of private dining rooms and the caviar comes from its own locally raised sturgeon. the thread author counts the cooking among the top dining experiences of his life. The one drawback is that there is no real onsen, only heated baths, and that alone leaves it just outside his national top ten. He has a return booked for late 2026, and a new Beppu annex opening mid-2026 could stretch the staff a little.",
+   "writeup": "A family-run 15-room gourmet inn in central Takachiho, spread across three distinct garden areas, where every meal is served in a rotating series of private dining rooms and the caviar comes from its own locally raised sturgeon. The thread author counts the cooking among the top dining experiences of his life. The one drawback is that there is no real onsen, only heated baths, and that alone leaves it just outside his national top ten. A sister inn in Beppu, due to open in February 2027, could stretch the staff a little.",
    "url": "https://ryokancatalog.com/inn/shinsen",
    "ikyu": "https://www.ikyu.com/en-us/00001608/",
    "map": "https://www.google.com/maps?cid=1466296123340550254"
@@ -1309,7 +1292,7 @@
    "writeup": "An eight-room farmhouse ryokan on an idyllic river in the forest outside Takayama, with cooking that fans and detractors alike call superb; the thread author found the dining far superior to the equally renowned Honjin Hiranoya Kachoan in town. His 2020 stay surpassed his high expectations, but a 2023 guest found the Garyu villa mouldy and the staff too few and will not return, and a 2024 guest did not enjoy the stay either, so the whole falls short of what the parts alone would suggest. You stay for the setting and the food and should not expect polished upkeep.",
    "url": "https://ryokancatalog.com/inn/wanosato",
    "ikyu": null,
-   "map": "https://www.google.com/maps?cid=4355587044617725824"
+   "map": "https://www.google.com/maps?cid=1973055732578391745"
   },
   {
    "slug": "machiyado-ichiryu",
@@ -1319,11 +1302,12 @@
    "area": "Takayama",
    "tier": "—",
    "score": null,
-   "bath": "unstated",
+   "bath": "no",
    "band": "$600–950",
    "reach": "takayama in town · kanazawa 2h25/0 bus · kyoto 3h50/1 train",
    "fits": [
-    "alps"
+    "alps",
+    "no-children"
    ],
    "pinned": false,
    "hook": "An adults-only town inn of eleven rooms a few minutes' walk from Takayama's morning market and old streets, opened in November 2024 in place of the 53-year-old Ryokan Seiryu, whose 25 rooms were rebuilt as 11, six of them suites, each with a semi-open-air bath.",
@@ -1354,28 +1338,6 @@
    "map": "https://www.google.com/maps?cid=4892164048534672861"
   },
   {
-   "slug": "miyakowasure",
-   "key": "miyakowasure",
-   "name": "Miyakowasure",
-   "loc": "kakunodate",
-   "area": "Tohoku",
-   "tier": "A 8.4",
-   "score": 8.4,
-   "bath": "yes",
-   "band": "$600–850",
-   "reach": "sendai 2h15/0 shinkansen · tokyo 3h05/0 shinkansen · nikko 4h35/2 shinkansen",
-   "fits": [
-    "tohoku",
-    "bed-not-futon"
-   ],
-   "pinned": false,
-   "hook": "A ten-room hideaway in remotest Akita with a source-fed open-air onsen in every room, memorable regional cooking and total silence.",
-   "writeup": "A ten-room hideaway in remotest Akita with a source-fed open-air onsen in every room, memorable regional cooking and total silence. the thread author called it worth a return, both reviewers left happy, and 8 of 10 fellow guests during his stay were repeaters. The interiors have not been touched since the 2005 opening, and the Edwardian furniture jars against the tatami, so the rooms are tired. You stay for the bath and the quiet and put up with the rooms.",
-   "url": "https://ryokancatalog.com/inn/miyakowasure",
-   "ikyu": "https://www.ikyu.com/en-us/00001102/",
-   "map": "https://www.google.com/maps?cid=8645720109165975015"
-  },
-  {
    "slug": "tokachigawa-moor-onsen-seijyakubo",
    "key": null,
    "name": "Tokachigawa Moor Onsen Seijyakubo",
@@ -1385,7 +1347,7 @@
    "score": 7.5,
    "bath": "yes",
    "band": "ask",
-   "reach": "sapporo 3h/1 train",
+   "reach": "sapporo 3h/0 train",
    "fits": [
     "hokkaido"
    ],
@@ -1408,35 +1370,15 @@
    "band": "$470–800",
    "reach": "hiroshima 1h10/1 train · kyoto 2h10/1 train · fukuoka 2h30/0 shinkansen",
    "fits": [
-    "inland-sea"
+    "inland-sea",
+    "no-children"
    ],
    "pinned": false,
    "hook": "A modern 17-room adults-only ryokan on the water's edge in Tomonoura, every room facing the Seto Inland Sea with its own deck onsen bath, where the first night's dinner ranked among the best of the thread author's ryokan-going life.",
    "writeup": "A modern 17-room adults-only ryokan on the water's edge in Tomonoura, every room facing the Seto Inland Sea with its own deck onsen bath, where the first night's dinner ranked among the best of the thread author's ryokan-going life. He would place the inn around his top twenty nationally, and Japanese guests near-unanimously agree. Book one of the four Upper Suites, the only category with in-room dining, and know that it stands on a working harbor, so ferry and port sounds come with the view.",
    "url": "https://ryokancatalog.com/inn/migiwatei-ochi-kochi",
    "ikyu": "https://www.ikyu.com/en-us/00001673/",
-   "map": "https://www.google.com/maps?cid=14114894326779594382"
-  },
-  {
-   "slug": "yunotani-senkei",
-   "key": null,
-   "name": "Yunotani Senkei",
-   "loc": "totsukawa",
-   "area": "Totsukawa, Yoshino",
-   "tier": "B 7.6",
-   "score": 7.6,
-   "bath": "no",
-   "band": "ask",
-   "reach": "see Nara (town) — inn's own leg not sourced",
-   "fits": [
-    "kansai-side-trip"
-   ],
-   "pinned": false,
-   "hook": "A nine-room cottage ryokan in remote Totsukawa, the highest-end base the thread author found within reach of Kumano Hongu Taisha, with fresh 2017 log cabins and a private open-air onsen he calls pure bliss, run by a loud, energetic and warm-spirited attendant.",
-   "writeup": "A nine-room cottage ryokan in remote Totsukawa, the highest-end base the thread author found within reach of Kumano Hongu Taisha, with fresh 2017 log cabins and a private open-air onsen he calls pure bliss, run by a loud, energetic and warm-spirited attendant. He says it is not on the same level as Gora Kadan or Wanosato, nor among the top five ryokans he has stayed at. Still, there were no service flaws to speak of, and it has a charm all its own. His stay came at the height of the pandemic in the fall of 2020, and he recommends it as a good luxury option for trekking part of the Kumano Kodo.",
-   "url": "https://ryokancatalog.com/inn/yunotani-senkei",
-   "ikyu": null,
-   "map": "https://www.google.com/maps?cid=7428641257086210487"
+   "map": "https://www.google.com/maps?cid=17397192446310577810"
   },
   {
    "slug": "tsuchiyu-bettei-satonoyu",
@@ -1446,7 +1388,7 @@
    "area": "Tsuchiyu Onsen",
    "tier": "A 8.3",
    "score": 8.3,
-   "bath": "some",
+   "bath": "yes",
    "band": "$570–800",
    "reach": "sendai 1h/0 train · tokyo 2h15/0 shinkansen · nikko 2h45/1 shinkansen",
    "fits": [
@@ -1454,8 +1396,8 @@
     "bed-not-futon"
    ],
    "pinned": true,
-   "hook": "A seven-room hideaway deep in the Fukushima mountains, built around Shinpeki, a two-level private rotenburo beside a forest stream that the thread author ranks with Takefue's best bath.",
-   "writeup": "A seven-room hideaway deep in the Fukushima mountains, built around Shinpeki, a two-level private rotenburo beside a forest stream that the thread author ranks with Takefue's best bath. Setting and service run at the level of Tohoku's top inns, and the kitchen is the one relative weakness, finely crafted but below the region's best tables. Book Shinpeki the moment you arrive, because it can only be reserved on the day and the slots go fast.",
+   "hook": "A nine-room hideaway deep in the Fukushima mountains, built around Shinpeki, a two-level private rotenburo beside a forest stream that the thread author ranks with Takefue's best bath.",
+   "writeup": "A nine-room hideaway deep in the Fukushima mountains, built around Shinpeki, a two-level private rotenburo beside a forest stream that the thread author ranks with Takefue's best bath. Setting and service run at the level of Tohoku's top inns, and the kitchen is the one relative weakness, finely crafted but below the region's best tables. The inn limits bookings so that every guest gets a chance at Shinpeki, but slots can only be reserved on the day and fill up fast, so book yours the moment you arrive.",
    "url": "https://ryokancatalog.com/inn/tsuchiyu-bettei-satonoyu",
    "ikyu": "https://www.ikyu.com/en-us/00001149/",
    "map": "https://www.google.com/maps?cid=7462880395970264641"
@@ -1477,32 +1419,10 @@
    ],
    "pinned": false,
    "hook": "A luxury hotel rebuilt from scratch as a modern boutique property, right next to Unzen Jigoku, the steaming sulphur hells, with front-row views of them from most rooms and the lounge, and after a posh 2018 renovation it has a rooftop lounge over the hellscape and the feel of an all-inclusive.",
-   "writeup": "A luxury hotel rebuilt from scratch as a modern boutique property, right next to Unzen Jigoku, the steaming sulphur hells, with front-row views of them from most rooms and the lounge, and after a posh 2018 renovation it has a rooftop lounge over the hellscape and the feel of an all-inclusive. the thread author's three-night stay in a Hanare room was 'almost perfect', with food he puts up with the best ryokans and hotels in Japan, while Nagasaki Joe on a one-night return found the nine-course dinner good but uneven and the hotel hard to beat for a hot-spring stay in a great sightseeing location.",
+   "writeup": "A luxury hotel rebuilt from scratch as a modern boutique property, right next to Unzen Jigoku, the steaming sulphur hells, with front-row views of them from most rooms and the lounge, and after a posh 2018 renovation it has a rooftop lounge over the hellscape and the feel of an all-inclusive. The thread author's three-night stay in a Hanare room was 'almost perfect', with food he puts up with the best ryokans and hotels in Japan, while Nagasaki Joe on a one-night return found the nine-course dinner good but uneven and the hotel hard to beat for a hot-spring stay in a great sightseeing location.",
    "url": "https://ryokancatalog.com/inn/mt-resort-unzen-kyushu-hotel",
    "ikyu": "https://www.ikyu.com/en-us/00001108/",
    "map": "https://www.google.com/maps?cid=1933820797983574593"
-  },
-  {
-   "slug": "kagaya-bettei-matsunomidori",
-   "key": null,
-   "name": "Kagaya Bettei Matsunomidori",
-   "loc": "wakura",
-   "area": "Wakura Onsen",
-   "tier": "B 7.9",
-   "score": 7.9,
-   "bath": "yes",
-   "band": "ask",
-   "reach": "see Kanazawa (town) — inn's own leg not sourced",
-   "fits": [
-    "kanazawa-loop",
-    "bed-not-futon"
-   ],
-   "pinned": false,
-   "hook": "The 31-room luxury annex of the giant Kagaya, which the thread author calls the top ryokan in Wakura Onsen hands down, with museum-grade art in the public areas, gracious staff and fine Noto seafood.",
-   "writeup": "The 31-room luxury annex of the giant Kagaya, which the thread author calls the top ryokan in Wakura Onsen hands down, with museum-grade art in the public areas, gracious staff and fine Noto seafood. His December 2023 return did not live up to the fond memories of 2016, because the push-button in-room bath is a real flaw at this level, and he now places it a step below some of his other recent top luxury stays. For now the point is moot, because Matsunomidori is being demolished after the 2024 Noto quake and Kagaya is consolidating it into a new building of about 40 rooms due at the end of FY2027.",
-   "url": "https://ryokancatalog.com/inn/kagaya-bettei-matsunomidori",
-   "ikyu": null,
-   "map": "https://www.google.com/maps?cid=6670371194436869447"
   },
   {
    "slug": "sankara-hotel-spa-yakushima",
@@ -1533,7 +1453,7 @@
    "area": "Yamada Onsen",
    "tier": "B 7.7",
    "score": 7.7,
-   "bath": "yes",
+   "bath": "some",
    "band": "$480–900",
    "reach": "kanazawa 2h/0 train · tokyo 2h20/0 train · takayama 3h05/1 shinkansen",
    "fits": [
@@ -1542,7 +1462,7 @@
    ],
    "pinned": false,
    "hook": "A historic Nagano inn with 240 years of pedigree and many repeat guests, which added two fresh, spacious suites in 2022 with source-fed onsen baths, so you can stay at a famous old ryokan without giving up comfort.",
-   "writeup": "A historic Nagano inn with 240 years of pedigree and many repeat guests, which added two fresh, spacious suites in 2022 with source-fed onsen baths, so you can stay at a famous old ryokan without giving up comfort. The nakai service is stellar and the kitchen is creative with local produce. the thread author gladly drove the extra half hour for the experience and still recommends it in 2026, but says one night is enough unless you have a car, since off-season Yamada Onsen offers next to nothing.",
+   "writeup": "A historic Nagano inn with 240 years of pedigree and many repeat guests, which added two fresh, spacious suites in 2022 with source-fed onsen baths, so you can stay at a famous old ryokan without giving up comfort. The nakai service is stellar and the kitchen is creative with local produce. The thread author gladly drove the extra half hour for the experience and still recommends it in 2026, but says one night is enough unless you have a car, since off-season Yamada Onsen offers next to nothing.",
    "url": "https://ryokancatalog.com/inn/fujiiso",
    "ikyu": "https://www.ikyu.com/en-us/00001534/",
    "map": "https://www.google.com/maps?cid=12876939545693936145"
@@ -1555,16 +1475,16 @@
    "area": "Yamanaka Onsen",
    "tier": "A 8.1",
    "score": 8.1,
-   "bath": "no",
+   "bath": "some",
    "band": "$600–1000",
-   "reach": "kanazawa 55 min/0 train · kyoto 1h35/1 train · takayama 2h50/1 train",
+   "reach": "kanazawa 55 min/0 train · kyoto 2h10/1 train · takayama 2h50/1 train",
    "fits": [
     "kanazawa-loop",
     "bed-not-futon"
    ],
    "pinned": false,
    "hook": "A large, modern luxury ryokan above the Kakusenkei gorge, and the food (spectacular winter snow crab above all) is the main reason anyone comes; source-fed bathing reaches only its top suites.",
-   "writeup": "A large, modern luxury ryokan above the Kakusenkei gorge, and the food (spectacular winter snow crab above all) is the main reason anyone comes; source-fed bathing reaches only its top suites. the thread author's reservations (restaurant-only dining, a view-less private bath, baffling ordering) kept it at 'merely one of the top choices in Hokuriku' for him in 2018; the 2024 renovation and simplified set menu have since answered some of that, and a 2025 guest called it the perfect choice for a food-first stay.",
+   "writeup": "A large, modern luxury ryokan above the Kakusenkei gorge, and the food (spectacular winter snow crab above all) is the main reason anyone comes; source-fed bathing reaches only its top suites. The thread author's reservations (restaurant-only dining, a view-less private bath, baffling ordering) kept it at 'merely one of the top choices in Hokuriku' for him in 2018; the 2024 renovation and simplified set menu have since answered some of that, and a 2025 guest called it the perfect choice for a food-first stay.",
    "url": "https://ryokancatalog.com/inn/hanamurasaki",
    "ikyu": "https://www.ikyu.com/en-us/00001325/",
    "map": "https://www.google.com/maps?cid=15953040369654577143"
@@ -1579,7 +1499,7 @@
    "score": 7.6,
    "bath": "some",
    "band": "$700–1100",
-   "reach": "kanazawa 55 min/0 train · kyoto 1h35/1 train · takayama 2h50/1 train",
+   "reach": "kanazawa 55 min/0 train · kyoto 2h10/1 train · takayama 2h50/1 train",
    "fits": [
     "kanazawa-loop"
    ],
@@ -1598,7 +1518,7 @@
    "area": "Yamashiro Onsen",
    "tier": "A 8.4",
    "score": 8.4,
-   "bath": "some",
+   "bath": "yes",
    "band": "$800–1200",
    "reach": "kanazawa 35 min/0 train · kyoto 2h/1 train · takayama 2h35/1 train",
    "fits": [
@@ -1641,7 +1561,7 @@
    "area": "Yoshino",
    "tier": "B 7.7",
    "score": 7.7,
-   "bath": "unstated",
+   "bath": "no",
    "band": "$560–660",
    "reach": "nara in town · kyoto 45 min/0 train · osaka 1h/0 train",
    "fits": [
@@ -1661,17 +1581,18 @@
    "name": "Shoraiso",
    "loc": "yudanaka",
    "area": "Yudanaka Onsen, Yamanouchi",
-   "tier": "—",
-   "score": null,
+   "tier": "C 6.4",
+   "score": 6.4,
    "bath": "yes",
    "band": "$730–1100",
    "reach": "kanazawa 2h10/1 train · tokyo 2h35/1 train · takayama 3h25/2 shinkansen",
    "fits": [
-    "snow-country"
+    "snow-country",
+    "bed-not-futon"
    ],
-   "pinned": true,
-   "hook": "A five-room inn re-opened in 2024 a five-minute drive from the Jigokudani snow-monkey park, with large in-room onsen baths (bigger than Takinami's, by the thread author's research) and dinner served in-room or in private rooms.",
-   "writeup": "A five-room inn re-opened in 2024 a five-minute drive from the Jigokudani snow-monkey park, with large in-room onsen baths (bigger than Takinami's, by the thread author's research) and dinner served in-room or in private rooms. Ikyu guests put it at 4.86 over 90 reviews and mostly rave, though a minority found the kaiseki unmemorable and the main bath a walk to the older sister property. It looks promising, and the crowd largely loves it.",
+   "pinned": false,
+   "hook": "Shoraiso is a five-room inn in Yudanaka, rebuilt after a fire and re-opened in 2024, where every room has its own onsen bath and guests can use the historic Momoyama bath across the street. It is listed because no other inn here is in Yudanaka, the town near the snow monkeys, not because it stands out: its 6.4 is below the 7.5 every other scored inn on the list had to reach.",
+   "writeup": "Shoraiso is a five-room inn in Yudanaka, rebuilt after a fire and re-opened in 2024, where every room has its own onsen bath and guests can use the historic Momoyama bath across the street. A member who stayed two nights in November 2026 enjoyed the service and the baths, but found the second dinner flat, the bathroom awkwardly laid out and the town faded. Ikyu guests are more enthusiastic (4.86 over 90 reviews). It is listed because no other inn here is in Yudanaka, the town near the snow monkeys, not because it stands out: its 6.4 is below the 7.5 every other scored inn on the list had to reach.",
    "url": "https://ryokancatalog.com/inn/shoraiso",
    "ikyu": "https://www.ikyu.com/en-us/00003198/",
    "map": "https://www.google.com/maps?cid=14885104450156460237"
@@ -1727,19 +1648,20 @@
    "area": "Yufuin",
    "tier": "—",
    "score": null,
-   "bath": "unstated",
+   "bath": "yes",
    "band": "$760–1500",
    "reach": "beppu 1h/0 bus · fukuoka 2h10/0 train · kumamoto 2h25/1 train",
    "fits": [
     "kyushu-yufuin",
+    "no-children",
     "bed-not-futon"
    ],
    "pinned": true,
    "hook": "A 1921 lakeside estate on Lake Kinrin at the foot of Mt. Yufu, with seventeen rooms all built differently, garden-source kakenagashi in every tub and public rooms (a teahouse, a bar, a gramophone lounge) that guests keep writing about.",
-   "writeup": "A 1921 lakeside estate on Lake Kinrin at the foot of Mt. Yufu, with seventeen rooms all built differently, garden-source kakenagashi in every tub and public rooms (a teahouse, a bar, a gramophone lounge) that guests keep writing about. It holds Two Michelin Keys in 2025, one of only twenty properties in Japan to do so. the thread author calls it 'the original luxury Yufuin inn' and has a return booked for November 2026. Ikyu's crowd (4.87 across 122 reviews) ranks it near the top of Kyushu, and dinner is the one softer note. Nobody in the thread has written a full review yet.",
+   "writeup": "A 1921 lakeside estate on Lake Kinrin at the foot of Mt. Yufu, with seventeen rooms all built differently, garden-source kakenagashi in every tub and public rooms (a teahouse, a bar, a gramophone lounge) that guests keep writing about. It holds Two Michelin Keys in 2025, one of only twenty properties in Japan to do so. The thread author calls it 'the original luxury Yufuin inn'. Ikyu's crowd (4.87 across 122 reviews) ranks it near the top of Kyushu, and dinner is the one softer note. No FlyerTalk member has written a full review yet.",
    "url": "https://ryokancatalog.com/inn/kamenoi-besso",
    "ikyu": "https://www.ikyu.com/en-us/00002470/",
-   "map": "https://www.google.com/maps?cid=10885660896111984243"
+   "map": "https://www.google.com/maps?cid=8763619427696016238"
   },
   {
    "slug": "arcana-izu",
@@ -1749,7 +1671,7 @@
    "area": "Yugashima, Izu Peninsula",
    "tier": "B 7.8",
    "score": 7.8,
-   "bath": "some",
+   "bath": "yes",
    "band": "$520–1100",
    "reach": "tokyo 2h10/1 train · hakone 2h25/2 train · kyoto 3h05/1 train",
    "fits": [
@@ -1774,19 +1696,19 @@
    "area": "Marunouchi, on the Imperial Palace moat",
    "rate": "$600–1250",
    "points": null,
-   "why": "Tokyo's best Japanese-run luxury hotel, and the one FlyerTalk's regulars pick first: grand but not stiff, with the most polished service in the city. Rooms are large by Tokyo standards and most have a balcony over the Imperial Palace moat, a view no other hotel has. Six restaurants and bars, a real spa and pool, and the palace gardens across the water for a morning walk. Marunouchi puts Tokyo Station minutes away."
+   "why": "Tokyo's best Japanese-run luxury hotel, and the one FlyerTalk's regulars pick first: grand but not stiff, with the most polished service in the city. Rooms are large by Tokyo standards and most have a balcony over the Imperial Palace moat, a view no other hotel has. Ten restaurants and bars, a real spa and pool, and the palace gardens across the water for a morning walk. Marunouchi puts Tokyo Station minutes away."
   },
   {
    "city": "tokyo",
    "name": "The Okura Tokyo",
    "kind": "hotel",
    "map": "https://www.google.com/maps?cid=3528441622244778882",
-   "site": "https://theokuratokyo.jp/en/the-okura-heritage-wing/",
+   "site": "https://theokuratokyo.jp/en/",
    "group": "Japanese-run luxury",
    "area": "Toranomon, on the Okura hill",
    "rate": "$360–640 Prestige Tower · $650–950 Heritage Wing",
    "points": null,
-   "why": "Two buildings on the Okura hill, rebuilt in 2019 around the famous 1962 lobby and the Orchid Bar. The Prestige Tower is the main hotel. The Heritage Wing is the one to know: a low, quiet building with its own entrance and check-in, 140 rooms from 60 square metres, each with a deep Japanese soaking bath and a steam sauna, and the most attentive service in the house. The nearest stations are a 10 to 15 minute walk; taxis are plentiful and cheap in Tokyo."
+   "why": "Two buildings on the Okura hill, rebuilt in 2019 around the famous 1962 lobby and the Orchid Bar. The Prestige Tower is the main hotel. The Heritage Wing is the one to know: a low, quiet building with its own entrance and check-in, 140 rooms from 60 square metres, each with a deep bath by the window and its own steam sauna, and the most attentive service in the house. The nearest stations are a 10 to 15 minute walk; taxis are plentiful and cheap in Tokyo."
   },
   {
    "city": "tokyo",
@@ -1819,10 +1741,10 @@
    "map": "https://www.google.com/maps?cid=11886533522893997146",
    "site": "https://soilis.co/nihonbashi/",
    "group": "Funky boutique",
-   "area": "Bakurochō, Nihonbashi",
+   "area": "Ningyōchō, Nihonbashi",
    "rate": "$200–225",
    "points": null,
-   "why": "A small design-led hotel over its own cafe and sake bar in Bakurocho, the old textile-wholesale district. Raw plaster, timber and steel inside, and guests use the ground floor as a living room. Rooms are compact, which is the trade for the address. Nihonbashi and Akihabara are each a short walk, and the Asakusa line runs from the corner."
+   "why": "A small design-led hotel in Ningyocho, one of the older merchant quarters, over a sourdough pizza restaurant. Raw plaster, timber and steel inside. Rooms run from 16 to 50 square metres, so the cheapest are tight. It serves light snacks in the morning rather than breakfast. Ningyocho station, on the Hibiya and Asakusa lines, is a four-minute walk."
   },
   {
    "city": "tokyo",
@@ -1846,7 +1768,7 @@
    "area": "Toranomon (Unbound Collection by Hyatt)",
    "rate": "$375–700",
    "points": "Hyatt / Chase points",
-   "why": "An upmarket hotel on floors 11 to 14 of the Toranomon Hills Station Tower, and the one FlyerTalk regulars book over the Andaz next door. Its 204 rooms are pale wood and stone, quieter than the tower around them. Le Pristine, a Belgian dining room, is downstairs, and the Hibiya line runs from the basement. Toranomon Yokocho, an alley of 26 small restaurants, is in the next tower. Ginza is two stops when the district empties after work."
+   "why": "An upmarket hotel on floors 11 to 14 of the Toranomon Hills Station Tower, and the one FlyerTalk regulars book over the Andaz next door. Its 205 rooms are pale wood and stone, quieter than the tower around them. Le Pristine, a Belgian dining room, is downstairs, and the Hibiya line runs from the basement. Toranomon Yokocho, an alley of 26 small restaurants, is in the next tower. Ginza is two stops when the district empties after work."
   },
   {
    "city": "tokyo",
@@ -1858,7 +1780,7 @@
    "area": "Namiki-dōri, Ginza",
    "rate": "$400–750",
    "points": "Hyatt / Chase points",
-   "why": "A competent mid-range chain hotel whose case is its address and its points. It stands on Namiki-dori, the tree-lined Ginza street where the small bars and counters are, so dinner is a walk from the door rather than a taxi, and the Ginza subway lines are two minutes away. Rooms are plain and about 25 square metres; nothing else about the place is special. Take it when points cover the nights, or when the budget is mid-range and Ginza is the ask."
+   "why": "A competent mid-range chain hotel whose case is its address and its points. It stands on Namiki-dori, the tree-lined Ginza street where the small bars and counters are, so dinner is a walk from the door rather than a taxi, and the Ginza subway lines are two minutes away. Rooms are plain and about 35 square metres; nothing else about the place is special. Take it when points cover the nights, or when the budget is mid-range and Ginza is the ask."
   },
   {
    "city": "kyoto",
@@ -1882,7 +1804,7 @@
    "area": "Karasuma-Oike, downtown",
    "rate": "$350–425",
    "points": null,
-   "why": "A design hotel built into a 1920s telephone exchange at Karasuma-Oike, in the middle of the central grid. The lobby works as a public room, cafe at one end and bar at the other, with two restaurants opening onto the street. It is the liveliest hotel in this Kyoto list and the easiest to come back to at midnight. Ask for a room away from the lobby side if you sleep early."
+   "why": "A design hotel built into a 1920s telephone exchange at Karasuma-Oike, in the middle of the central grid. The lobby works as a public room, with a Stumptown coffee bar, and the house has a taco lounge, an Italian restaurant with a rooftop bar, and a steakhouse. It is the liveliest hotel in this Kyoto list and the easiest to come back to at midnight. Ask for a room away from the lobby side if you sleep early."
   },
   {
    "city": "kyoto",
@@ -1918,7 +1840,7 @@
    "area": "Higashiyama",
    "rate": "$475–1600",
    "points": null,
-   "why": "An all-suite hotel on a Higashiyama canal, where each of the eight suites has its own front door and kitchen. Two open-air baths and a terrace on the top floor face the red gate of Heian Shrine. There is no restaurant, so the concierge books tables nearby, and dinner has to be planned rather than walked into. It suits people who want privacy more than hotel service."
+   "why": "An all-suite hotel on a Higashiyama canal, where each of the eight suites has its own front door and a small kitchen counter. Two open-air baths and a terrace on the top floor face the red gate of Heian Shrine. There is no restaurant, so the concierge books tables nearby, and dinner has to be planned rather than walked into. It suits people who want privacy more than hotel service."
   },
   {
    "city": "kyoto",
@@ -1942,7 +1864,7 @@
    "area": "Sanjo, central grid",
    "rate": "$375–650",
    "points": null,
-   "why": "A century-old machiya on Sanjo that was the Kyoto shop of the Kinshi Masamune sake brewery, and the old sign is still over the door. All 48 rooms have a hinoki cypress bath, and the lounge in the old building pours the brewery's sake. It is built round a courtyard garden. Nishiki market and the Karasuma subway are each a few minutes on foot."
+   "why": "A century-old machiya on Sanjo that was the Kyoto shop of the Kinshi Masamune sake brewery, and the old sign is still over the door. Every one of the 48 rooms has a bath of hiba, a Japanese cypress, plus a kitchenette and a washer-dryer, and the lounge in the old building pours the brewery's sake. It is built round a courtyard garden. Nishiki market and the Karasuma subway are each a few minutes on foot."
   },
   {
    "city": "osaka",
@@ -2002,7 +1924,7 @@
    "area": "Dōjimahama, between Umeda and Nakanoshima",
    "rate": "$100–175",
    "points": null,
-   "why": "A boutique hotel in Dojimahama where the entry room is a 25-square-metre studio with a kitchenette counter, so a stay works like a small flat. The ground floor is an all-day cafe and bar that fills with locals rather than guests. Umeda and Nakanoshima are each about ten minutes on foot, and the Dojima blocks between them are offices, so eat towards the river."
+   "why": "A boutique hotel in Dojimahama where the entry room is a 25-square-metre studio. The second floor is Upstairz, a lounge, bar and restaurant with an open kitchen and a terrace. Umeda and Nakanoshima are each about ten minutes on foot, and the Dojima blocks between them are offices, so eat towards the river."
   },
   {
    "city": "osaka",
@@ -2014,7 +1936,7 @@
    "area": "Tenmabashi, on the Ōkawa river",
    "rate": "$75–150",
    "points": null,
-   "why": "A design hotel at Tenmabashi facing the Okawa river, with a cafe and bar downstairs that stay open late. Kema Sakuranomiya park runs along the water outside, and its cherry trees are the ones Osaka turns out for in April. Osaka Castle is about fifteen minutes on foot. Rooms are small and simply fitted, so it suits a short stop rather than a base for a week."
+   "why": "A design hotel at Tenmabashi facing the Okawa river, with a cafe and lounge downstairs, open to anyone, that serves breakfast from seven. Kema Sakuranomiya park runs along the water outside, and its cherry trees are the ones Osaka turns out for in April. Osaka Castle is about fifteen minutes on foot. Rooms are small and simply fitted, so it suits a short stop rather than a base for a week."
   },
   {
    "city": "nikko",
@@ -2062,7 +1984,7 @@
    "area": "Opposite Ōmichō Market",
    "rate": "$100–180",
    "points": null,
-   "why": "A design hotel opposite Omicho market, so the fish market is across the street and breakfast can be a rice bowl at a stall. Wabi-sabi rooms in wood and plaster, and a hot-spring public bath in the house. The castle park and Kenrokuen are a short walk. Rooms are on the small side, and the market is loud from early morning."
+   "why": "A design hotel opposite Omicho market, so the fish market is across the street and breakfast can be a rice bowl at a stall. Wabi-sabi rooms in wood and plaster, and a large public bath in the house, open afternoon to late evening and again early in the morning. The castle park and Kenrokuen are a short walk. Rooms are 18 to 28 square metres, and the market is loud from early morning."
   },
   {
    "city": "kanazawa",
@@ -2074,7 +1996,7 @@
    "area": "Castle ↔ Ōmichō",
    "rate": "$180–280",
    "points": null,
-   "why": "A small luxury hotel between the castle and Omicho market, opened recently, with large stone-and-wood bathrooms and a breakfast reviewers single out. Both the market and the old geisha quarters are within a ten-minute walk. It has no bar or restaurant beyond breakfast, so evenings happen in town."
+   "why": "A large, recently opened luxury hotel between the castle and Omicho market, with 215 rooms and a breakfast of more than sixty dishes that reviewers single out. Rooms start at 32 square metres, big for the price. You can eat in: a dinner buffet, a course restaurant serving Kaga cooking with French technique in private rooms two minutes away, and a lounge bar open until eleven. The market is four minutes' walk."
   },
   {
    "city": "takayama",
@@ -2098,7 +2020,7 @@
    "area": "Hida Takayama Onsen, walk to old town",
    "rate": "$130–250",
    "points": null,
-   "why": "A small hotel by Hida Takayama Onsen finished in thinned local timber and persimmon-tannin dye, so the town's woodwork is in the room itself. There is a cafe downstairs and little else; service is light. The old town is a walk away rather than at the door. It suits people who came for the craft."
+   "why": "An eight-room hotel that suits families and groups: rooms sleep four to six, in bunk or alcove beds. It is finished in thinned local timber and persimmon-tannin dye, so the town's woodwork is in the room itself. The morning market is across the street and there is a cafe next door. No shared bath in the house, but a public bathhouse is two minutes away; service is light."
   },
   {
    "city": "takayama",
@@ -2110,7 +2032,7 @@
    "area": "Old town",
    "rate": "$450–650",
    "points": null,
-   "why": "A restored hundred-year-old machiya let whole to one party a night, with cypress baths in some houses and no lobby, no neighbours and no front desk. The shops and the morning market are at the door. Check-in is by arrangement and there is no service once you are in, so it suits a night you want to yourselves."
+   "why": "A restored hundred-year-old machiya let whole to one party a night, with cypress baths in some houses and no lobby, no neighbours and no front desk. The shops and the morning market are at the door. Check-in is by arrangement, and a concierge and delivered breakfast are offered instead of hotel service, so it suits a night you want to yourselves."
   },
   {
    "city": "sendai",
@@ -2129,7 +2051,7 @@
    "name": "Hotel Metropolitan Sendai East",
    "kind": "hotel",
    "map": "https://www.google.com/maps?cid=11881308586790047385",
-   "site": "https://sendai-e.metropolitan.jp/",
+   "site": "https://east-sendai.metropolitan.jp/",
    "group": "—",
    "area": "On JR Sendai Station",
    "rate": "$150–240",
@@ -2146,7 +2068,7 @@
    "area": "Honchō, off Hirose-dōri",
    "rate": "rate not researched — check live",
    "points": null,
-   "why": "A business hotel off Jozenji-dori, the zelkova avenue, with an 18th-floor bath house that has an open-air pool looking over the city. It reopened in 2025 after a full renovation, and the interiors take their light from the trees on the avenue. Sendai station is about ten minutes' walk. Rooms are business-hotel sized, so the bath floor is where the stay happens."
+   "why": "A business hotel off Jozenji-dori, the zelkova avenue, with an 18th-floor public bath, part of it open-air, looking over the city; it no longer turns away guests with tattoos. It reopened in 2025 after a full renovation, and the interiors take their light from the trees on the avenue. Sendai station is a 12-minute walk. Rooms are business-hotel sized, so the bath floor is where the stay happens."
   },
   {
    "city": "hiroshima",
@@ -2218,7 +2140,7 @@
    "area": "Haruyoshi, by the Naka river",
    "rate": "rate not researched — check live",
    "points": null,
-   "why": "Japan's first designer hotel, and the red travertine facade and colonnade on the Naka river in Haruyoshi are the original ones. Sixty-two rooms, so it stays calm in a city of business towers. Nakasu's yatai stalls and Tenjin are each a short walk. The interiors were refreshed rather than rebuilt, so the rooms read of their period."
+   "why": "Japan's first designer hotel, and the red travertine facade and colonnade on the Naka river in Haruyoshi are the original ones. Sixty-two rooms, so it stays calm in a city of business towers. Nakasu's yatai stalls and Tenjin are each a short walk. The inside was recently redesigned: plain white rooms, and a 130-seat lounge below ground that serves the breakfast buffet and light dinners."
   },
   {
    "city": "beppu",
@@ -2254,7 +2176,7 @@
    "area": "Kankaiji hillside, above the bay",
    "rate": "rate not researched — check live",
    "points": null,
-   "why": "The Tanayu is the reason to come: five open-air pools terraced down the Kankaiji hillside, all of them facing Beppu Bay. An indoor water park sits alongside them. About 600 rooms across three wings, so the baths and the buffet draw a crowd; go to the Tanayu early or late. A shuttle runs down to the station and the hells."
+   "why": "The Tanayu is the reason to come: five open-air pools terraced down the Kankaiji hillside, all of them facing Beppu Bay. There is also an outdoor hot-spring pool for families and couples to use together in swimsuits; the water park beside it opens in summer only. About 600 rooms across three wings, so the baths and the buffet draw a crowd; go to the Tanayu early or late. A shuttle runs down to the station and the hells."
   },
   {
    "city": "kumamoto",
@@ -2266,7 +2188,7 @@
    "area": "Atop JR Kumamoto Station (Amu Plaza, floors 9–12)",
    "rate": "$130–220",
    "points": null,
-   "why": "A mid-range hotel on top of Kumamoto station: the lift runs from the shinkansen to a 27-square-metre modern Japanese room, which makes it the frictionless night between ryokan legs. A garden-view public bath, and the best hotel breakfast in the city. The castle and the arcades are a tram hop rather than a walk, so plan the evening as an outing."
+   "why": "A mid-range hotel next to Kumamoto station, a minute from the Shirakawa exit, with modern Japanese rooms averaging 27 square metres, which makes it the easiest night between two ryokan. A garden-view public bath, and the best hotel breakfast in the city. The castle and the arcades are a tram hop rather than a walk, so plan the evening as an outing."
   },
   {
    "city": "kumamoto",
@@ -2278,7 +2200,7 @@
    "area": "Downtown — 5-min walk to the castle, on the arcades",
    "rate": "$135–240",
    "points": null,
-   "why": "A design hotel downtown on the covered arcades, with a rooftop terrace facing the illuminated castle keep five minutes' walk away. Bars and restaurants are at the door. Rooms are compact and cleverly fitted, so book the Utsuwa or Entaku twin rather than the low-beamed loft, which is tight for two with luggage."
+   "why": "A design hotel downtown on the covered arcades, with a rooftop terrace facing the illuminated castle keep, ten minutes' walk away. Bars and restaurants are at the door. Rooms are compact and cleverly fitted, so book the Utsuwa or Entaku twin rather than the low-beamed loft, which is tight for two with luggage."
   },
   {
    "city": "kumamoto",
@@ -2321,7 +2243,7 @@
    "name": "Garden Terrace Nagasaki",
    "kind": "hotel",
    "map": "https://www.google.com/maps?cid=4667065101170157487",
-   "site": "https://www.gardenterrace-nagasaki.co.jp/",
+   "site": "https://www.gt-nagasaki.jp/",
    "group": "—",
    "area": "Akasako hillside, ~10 min from centre by taxi",
    "rate": "$220–380",
@@ -2333,12 +2255,12 @@
    "name": "Setre Glover's House",
    "kind": "hotel",
    "map": "https://www.google.com/maps?cid=4554416796099264006",
-   "site": "https://www.setre-glover.com/",
+   "site": "https://www.hotelsetre.com/nagasaki/",
    "group": "—",
    "area": "Minami-Yamate, by Glover Garden & Ōura",
    "rate": "$180–300",
    "points": null,
-   "why": "A small hotel in the Minami-Yamate harbour quarter whose kitchen cooks creatively from Nagasaki produce, and dinner in the house is the reason to stay. Glover Garden, Oura Cathedral and Dejima are all on foot. A few rooms read dated, so ask for a renovated one when you book."
+   "why": "A small hotel in the Minami-Yamate harbour quarter whose kitchen cooks creatively from Nagasaki produce, and dinner in the house, booked ahead, is the reason to stay. Glover Garden, Oura Cathedral and Dejima are all on foot. A few rooms read dated, so ask for a renovated one when you book."
   },
   {
    "city": "kagoshima",

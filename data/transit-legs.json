@@ -2,8 +2,8 @@
  "_meta": {
   "what": "Every travel leg in the Japan Trip Kit's dataset: door-to-door hours and number of changes between two places, each looked up in a real timetable.",
   "generated_by": "trip-kit/build-kit.js (from LEGS in route-builder-logic.js)",
-  "catalog_as_of": "2026-12-04",
-  "count": 790,
+  "catalog_as_of": "2026-12-21",
+  "count": 822,
   "reads": "Times are door to door and run both ways. `transfers` is how many times you change vehicle. `source` is \"researched\" for a looked-up leg and \"composed\" where two researched halves were added together.",
   "note": "Places are short keys (e.g. \"tokyo\", \"tanigawa\"). The region table below says which keys sit in which region and which big cities that region is normally entered from."
  },
@@ -305,7 +305,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Through 'Tsubasa' from Akayu to Ōmiya (one ride), Hokuriku to Nagano, JR 'Shinano' to Matsumoto + inn shuttle. Changes at Ōmiya and Nagano; ⚠ the Tsubasa's January crossing is the fragile link."
+   "route": "Through 'Tsubasa' from Akayu to Ōmiya (one ride), Hokuriku to Nagano, JR 'Shinano' to Matsumoto + inn shuttle. Changes at Ōmiya and Nagano; ⚠ the Tsubasa's winter crossing is the fragile link."
   },
   {
    "from": "akayu",
@@ -320,14 +320,14 @@
   {
    "from": "amakusa",
    "to": "fukuoka",
-   "hours": 1.9,
-   "transfers": 1,
+   "hours": 3.75,
+   "transfers": 4,
    "mode": "train",
    "source": "researched",
    "flags": {
     "car": 1
    },
-   "route": "Inn-arranged car Tayuta→JR Kumamoto ~1h (per Tayuta's own access chart) via the Five Bridges + Misumi — coastal, snow-proof — then Kyushu Shinkansen 'Sakura'/'Mizuho' Kumamoto→Hakata (~33 min, every 20-30 min). Rail alt: 20-min taxi/boat→Misumi + JR Misumi line 50 min→Kumamoto (+1 change)."
+   "route": "Weekends and holidays: inn car to Maeshima port, the Amakusa Takarajima Line boat to Misumi (20 min), the A-Train to Kumamoto (~40 min), Kyushu Shinkansen to Hakata (~40 min), then a short taxi or subway ride — ~3h45 door to door with the waits, 4 changes (seacruise.jp, ekitan). Alt: inn-booked taxi Tayuta→JR Kumamoto 90 min, ¥24,000 (amakusa-tayuta.com/access), then Shinkansen ~32–49 min (3–4 an hour) + taxi — ~2h35, 2 changes."
   },
   {
    "from": "amakusa",
@@ -401,7 +401,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Amino→Kyoto on the Ltd Exp 'Hashidate' (~2h30, via Fukuchiyama), change at Kyoto to the JR Kobe-line special rapid to Sannomiya (~50 min), then the Arima Express bus over the hills to Arima (~40 min). ⚠ the north-coast KTR/San'in approach is snow-prone in January."
+   "route": "Amino→Kyoto on the Ltd Exp 'Hashidate' (~2h30, via Fukuchiyama), change at Kyoto to the JR Kobe-line special rapid to Sannomiya (~50 min), then the Arima Express bus over the hills to Arima (~40 min). ⚠ the north-coast KTR/San'in approach is snow-prone in winter."
   },
   {
    "from": "amino",
@@ -414,7 +414,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Amino→Kyoto on the 'Hashidate' (~2h30), then Kyoto→Ise on the Kintetsu Ltd Exp (~2h, change at Yamato-Yagi) to Ujiyamada/Iseshi + short taxi. ⚠ the Tango/San'in leg out of Amino carries January snow risk."
+   "route": "Amino→Kyoto on the 'Hashidate' (~2h30), then Kyoto→Ise on the Kintetsu Ltd Exp (~2h, change at Yamato-Yagi) to Ujiyamada/Iseshi + short taxi. ⚠ the Tango/San'in leg out of Amino carries winter snow risk."
   },
   {
    "from": "amino",
@@ -439,7 +439,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "The one genuinely-close intra-Kansai hop: inn shuttle to Amino, KTR down the coast to Toyooka, one change, then the JR San'in local two stops to Kinosaki-Onsen (~10 min) + 5-min walk. ⚠ entirely on the snow-prone north-coast lines — watch January disruptions."
+   "route": "The one genuinely-close intra-Kansai hop: inn shuttle to Amino, KTR down the coast to Toyooka, one change, then the JR San'in local two stops to Kinosaki-Onsen (~10 min) + 5-min walk. ⚠ entirely on the snow-prone north-coast lines — watch winter disruptions."
   },
   {
    "from": "amino",
@@ -457,14 +457,14 @@
   {
    "from": "amino",
    "to": "tokyo",
-   "hours": 5,
-   "transfers": 1,
+   "hours": 5.5,
+   "transfers": 2,
    "mode": "train",
    "source": "researched",
    "flags": {
     "awkward": 1
    },
-   "route": "Amino→Kyoto (~2h30) + Shinkansen→Tokyo (~2h15) — a full travel day."
+   "route": "Amino→Kyoto (~2h45, change at Amanohashidate) + Shinkansen→Tokyo (~2h15) — a full travel day."
   },
   {
    "from": "arima",
@@ -512,7 +512,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Arima Express bus to Sannomiya (~40 min), across to Osaka (~20 min), then the Ltd Exp 'Kounotori' Osaka→Kinosaki-Onsen (~2h40) + 5-min walk. ⚠ the San'in approach is snow-prone in January."
+   "route": "Arima Express bus to Sannomiya (~40 min), across to Osaka (~20 min), then the Ltd Exp 'Kounotori' Osaka→Kinosaki-Onsen (~2h40) + 5-min walk. ⚠ the San'in approach is snow-prone in winter."
   },
   {
    "from": "arima",
@@ -556,7 +556,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Sekaie shuttle to Atami, one Kodama stop to Mishima, then self-change onto the Izuhakone Sunzu line down to Shuzenji + taxi. Low, coastal Izu — snow-mild in January."
+   "route": "Sekaie shuttle to Atami, one Kodama stop to Mishima, then self-change onto the Izuhakone Sunzu line down to Shuzenji + taxi. Low, coastal Izu — snow-mild in winter."
   },
   {
    "from": "atami",
@@ -638,7 +638,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Both inns are on the Ban'etsu-West Line — one local train west from Bandai-Atami through Inawashiro to Aizu-Wakamatsu (no Kōriyama backtrack) + taxi. ⚠ January snow can slow the Ban'etsu run."
+   "route": "Both inns are on the Ban'etsu-West Line — one local train west from Bandai-Atami through Inawashiro to Aizu-Wakamatsu (no Kōriyama backtrack) + taxi. ⚠ winter snow can slow the Ban'etsu run."
   },
   {
    "from": "bandaiatami",
@@ -699,7 +699,7 @@
    "flags": {
     "car": 1
    },
-   "route": "JR Ban'etsu-West Bandai-Atami→Kōriyama (~15 min), change to a Tōhoku 'Yamabiko'→Shiroishi-Zaō (~40 min; only Yamabiko stops there), then the inn shuttle. Reliable main line, low January snow risk."
+   "route": "JR Ban'etsu-West Bandai-Atami→Kōriyama (~15 min), change to a Tōhoku 'Yamabiko'→Shiroishi-Zaō (~40 min; only Yamabiko stops there), then the inn shuttle. Reliable main line, low winter snow risk."
   },
   {
    "from": "bandaiatami",
@@ -814,7 +814,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Kyushu Ōdan Bus direct, one seat over the Yamanami: Beppu Station 08:09 → Kurokawa Onsen 10:35 (~2h26; it's the same Beppu–Yufuin–Kurokawa–Aso–Kumamoto cross-island line). ⚠ Only 2 buses/day each way and the Beppu departure is the morning one — reserve (tickets are not sold at the stop machines), and the last Kurokawa→Yufuin/Beppu return is 16:55, so a transfer day must move early. By car it's the better call here: ~66 km / ~1h10 via Beppu IC → Hiji JCT → Kuju IC and the Yamanami Highway, but budget ~1h45 in January — the road crosses the Kuju highlands above 1,000 m and shaded stretches hold ice for days (low-road fallback via Kokonoe IC + R387)."
+   "route": "Kyushu Ōdan Bus direct, one seat over the Yamanami: Beppu Station 08:09 → Kurokawa Onsen 10:35 (~2h26; it's the same Beppu–Yufuin–Kurokawa–Aso–Kumamoto cross-island line). ⚠ Only 2 buses/day each way and the Beppu departure is the morning one — reserve (tickets are not sold at the stop machines), and the last Kurokawa→Yufuin/Beppu return is 16:55, so a transfer day must move early. By car it's the better call here: ~66 km / ~1h10 via Beppu IC → Hiji JCT → Kuju IC and the Yamanami Highway, but budget ~1h45 in winter — the road crosses the Kuju highlands above 1,000 m and shaded stretches hold ice for days (low-road fallback via Kokonoe IC + R387)."
   },
   {
    "from": "beppu",
@@ -826,7 +826,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "The long diagonal: Ltd Exp 'Sonic' Beppu→Hakata (~1h55–2h05), 'Relay Kamome'→Takeo-Onsen, timed cross-platform change to the Nishi-Kyushu Shinkansen 'Kamome'→Nagasaki (~2h Hakata→Nagasaki all told). ~4h, two changes, both high-frequency. By car ~245 km / ~3h15 (Ōita Expwy → Tosu JCT → Nagasaki Expwy) — the Nagasaki Expwy has no winter-regulated section, but the Hita–Hiji stretch at the Beppu end is an official winter-tire zone in January."
+   "route": "The long diagonal: Ltd Exp 'Sonic' Beppu→Hakata (~1h55–2h05), 'Relay Kamome'→Takeo-Onsen, timed cross-platform change to the Nishi-Kyushu Shinkansen 'Kamome'→Nagasaki (~2h Hakata→Nagasaki all told). ~4h, two changes, both high-frequency. By car ~245 km / ~3h15 (Ōita Expwy → Tosu JCT → Nagasaki Expwy) — the Nagasaki Expwy has no winter-regulated section, but the Hita–Hiji stretch at the Beppu end is an official winter-tire zone in winter."
   },
   {
    "from": "beppu",
@@ -850,6 +850,18 @@
   },
   {
    "from": "cts",
+   "to": "fuk",
+   "hours": 2.9,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly New Chitose (CTS)→Fukuoka (FUK), ~2h35 nonstop (ANA/JAL/Skymark/Air Do, about 9 a day)."
+  },
+  {
+   "from": "cts",
    "to": "furano",
    "hours": 2.25,
    "transfers": 0,
@@ -857,6 +869,19 @@
    "source": "researched",
    "flags": {},
    "route": "Furano Bus airport liner New Chitose Airport (stop 23)→Furano, ~2h, 4 a day year-round (10:30, 11:45, 14:30, 17:30); in winter (Dec 1–Mar 30) the reserved Hokkaidō Resort Liner runs the same corridor in 2h15–2h30 with ski-hotel drop-offs (book ≥9 days ahead). Nothing on rail beats these — the train goes back through Sapporo and Takikawa."
+  },
+  {
+   "from": "cts",
+   "to": "hij",
+   "hours": 2.4,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 2
+   },
+   "route": "then fly New Chitose (CTS)→Hiroshima (HIJ), ~2h05 nonstop (ANA/JAL, two a day)."
   },
   {
    "from": "cts",
@@ -869,6 +894,43 @@
     "flight": 1
    },
    "route": "then fly New Chitose (CTS)→Haneda, ~1h35–1h40 nonstop — the busiest domestic route in Japan (ANA/JAL/SKY/ADO, 40+ a day, first ~06:15, last ~21:30)."
+  },
+  {
+   "from": "cts",
+   "to": "kix",
+   "hours": 2.5,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly New Chitose (CTS)→Kansai (KIX), ~2h10 nonstop (Peach/JAL/Jetstar, about 11 a day)."
+  },
+  {
+   "from": "cts",
+   "to": "kmq",
+   "hours": 1.95,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 2
+   },
+   "route": "then fly New Chitose (CTS)→Komatsu (KMQ), ~1h35 nonstop (ANA, two a day)."
+  },
+  {
+   "from": "cts",
+   "to": "ngo",
+   "hours": 2.15,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly New Chitose (CTS)→Nagoya Centrair (NGO), ~1h50 nonstop (ANA/JAL/Skymark/Peach/Air Do, about 13 a day)."
   },
   {
    "from": "cts",
@@ -891,6 +953,18 @@
    "source": "researched",
    "flags": {},
    "route": "Dōnan Bus 'Noboribetsu Onsen Airport Express' New Chitose Airport→Noboribetsu Onsen direct, ~1h10, reserved, ~4 a day, ~¥2,200. Rail alt (2 changes): local one stop to Minami-Chitose, 'Hokuto' to Noboribetsu Stn, then the 15-min onsen bus."
+  },
+  {
+   "from": "cts",
+   "to": "nrt",
+   "hours": 2.15,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly New Chitose (CTS)→Narita (NRT), ~1h50 nonstop (Peach/Jetstar/ANA, about 17 a day)."
   },
   {
    "from": "cts",
@@ -936,7 +1010,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Jōetsu Echigo-Yuzawa→Ōmiya, then the through Yamagata 'Tsubasa' all the way to Akayu — one ride, so the only change is at Ōmiya. ⚠ in January the Tsubasa's Fukushima–Yamagata mountain crossing is the snow-fragile link."
+   "route": "Jōetsu Echigo-Yuzawa→Ōmiya, then the through Yamagata 'Tsubasa' all the way to Akayu — one ride, so the only change is at Ōmiya. ⚠ in winter the Tsubasa's Fukushima–Yamagata mountain crossing is the snow-fragile link."
   },
   {
    "from": "echigoyuzawa",
@@ -1019,7 +1093,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Jōetsu Echigo-Yuzawa→Ōmiya, change to the through Akita 'Komachi' to Kakunodate + taxi. Single change at Ōmiya; ⚠ January snow can slow the Komachi north of Morioka."
+   "route": "Jōetsu Echigo-Yuzawa→Ōmiya, change to the through Akita 'Komachi' to Kakunodate + taxi. Single change at Ōmiya; ⚠ winter snow can slow the Komachi north of Morioka."
   },
   {
    "from": "echigoyuzawa",
@@ -1044,7 +1118,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Echigo-Yuzawa, Jōetsu Shinkansen→Ōmiya, then the through 'Tsubasa'→Kaminoyama-Onsen + short taxi. Single change at Ōmiya. ⚠ the Itaya-pass Tsubasa is the January weak link."
+   "route": "Inn car to Echigo-Yuzawa, Jōetsu Shinkansen→Ōmiya, then the through 'Tsubasa'→Kaminoyama-Onsen + short taxi. Single change at Ōmiya. ⚠ the Itaya-pass Tsubasa is the winter weak link."
   },
   {
    "from": "echigoyuzawa",
@@ -1116,7 +1190,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Echigo-Yuzawa, Jōetsu Shinkansen through to Ōmiya, change to the Tōhoku Shinkansen for Utsunomiya, then JR Nikkō Line local to Nikkō. Two changes (Ōmiya, Utsunomiya); ⚠ the Nikkō-Line finish is the fragile bit in January."
+   "route": "Inn car to Echigo-Yuzawa, Jōetsu Shinkansen through to Ōmiya, change to the Tōhoku Shinkansen for Utsunomiya, then JR Nikkō Line local to Nikkō. Two changes (Ōmiya, Utsunomiya); ⚠ the Nikkō-Line finish is the fragile bit in winter."
   },
   {
    "from": "echigoyuzawa",
@@ -1275,6 +1349,54 @@
    "route": "then fly Fukuoka (FUK)→Haneda (~1h50, very frequent — ANA/JAL/SKY/SFJ)."
   },
   {
+   "from": "fuk",
+   "to": "itm",
+   "hours": 1.55,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Fukuoka (FUK)→Osaka-Itami (ITM), ~1h15 nonstop (ANA/JAL, about 6 a day)."
+  },
+  {
+   "from": "fuk",
+   "to": "kix",
+   "hours": 1.6,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Fukuoka (FUK)→Kansai (KIX), ~1h20 nonstop (Peach, about 5 a day)."
+  },
+  {
+   "from": "fuk",
+   "to": "ngo",
+   "hours": 1.8,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Fukuoka (FUK)→Nagoya Centrair (NGO), ~1h30 nonstop (StarFlyer/Jetstar/IBEX/ANA, about 9 a day)."
+  },
+  {
+   "from": "fuk",
+   "to": "nrt",
+   "hours": 2.4,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Fukuoka (FUK)→Narita (NRT), ~2h05 nonstop (Peach/Jetstar, about 10 a day)."
+  },
+  {
    "from": "fukuoka",
    "to": "fuk",
    "hours": 0.3,
@@ -1336,7 +1458,7 @@
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "Kyushu Shinkansen 'Mizuho'/'Sakura' Hakata→Kagoshima-Chūō (~1h20), change to the JR Nippō line back up to Hayato (~40 min), then the ~15-min inn shuttle to Myoken Ishiharaso (reserve ahead)."
+   "route": "Kyushu Shinkansen 'Mizuho'/'Sakura' Hakata→Kagoshima-Chūō (~1h20), change to the JR Nippō line back up to Hayato (~40 min), then a ~15-min taxi to Myoken Ishiharaso (the inn will call one)."
   },
   {
    "from": "fukuoka",
@@ -1523,7 +1645,7 @@
     "car": 1,
     "awkward": 1
    },
-   "route": "Ltd Exp 'Hida' Gero→Nagoya (one seat, ~1h40), 'Hikari' Nagoya→Mishima (~1h14; the Mishima-calling Hikari is ~2-hourly — pick the Hida that meets it), then a ~40-min taxi/inn car up to Subashiri — the inn's own published access route. Free alt if timed: Tōkaidō local→Numazu + Gotemba Line→Gotemba + the inn's free reserved shuttle (~20 min) — same clock ±, but 3 self-handled changes instead of 1. ⚠ The Takayama Line through Gero is a heavy-snow corridor — January Hida services run late or suspend in heavy snow; build buffer."
+   "route": "Ltd Exp 'Hida' Gero→Nagoya (one seat, ~1h40), 'Hikari' Nagoya→Mishima (~1h14; the Mishima-calling Hikari is ~2-hourly — pick the Hida that meets it), then a ~40-min taxi/inn car up to Subashiri — the inn's own published access route. Free alt if timed: Tōkaidō local→Numazu + Gotemba Line→Gotemba + the inn's free reserved shuttle (~20 min) — same clock ±, but 3 self-handled changes instead of 1. ⚠ The Takayama Line through Gero is a heavy-snow corridor — winter Hida services run late or suspend in heavy snow; build buffer."
   },
   {
    "from": "gero",
@@ -1808,13 +1930,23 @@
   },
   {
    "from": "hita",
+   "to": "fuk",
+   "hours": 2,
+   "transfers": 1,
+   "mode": "bus",
+   "source": "researched",
+   "flags": {},
+   "route": "Highway bus 'Hita-gō' (Hita Bus / Nishitetsu) from Hita to Fukuoka Airport domestic terminal ~1h33 (e.g. Hita depot 12:29 → FUK domestic 14:02; separate weekday and weekend/holiday timetables; fare up to ~¥1,980 — bushikaku listing), + ~25 min by inn car or taxi from the Amagase inns to Hita. Direct to the terminal, so it beats the Hakata change."
+  },
+  {
+   "from": "hita",
    "to": "fukuoka",
-   "hours": 1.75,
-   "transfers": 0,
+   "hours": 2.25,
+   "transfers": 2,
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "Kyudai-line Ltd Exp 'Yufu'/'Yufuin no Mori' Amagase→Hakata, 1h35 ride + the Tensui pickup to Amagase Station."
+   "route": "Door to door ~2h15, 2 changes (taxi or subway to Hakata, train, inn pick-up). Kyūdai-line Ltd Exp Hakata→Amagase 1h31–1h38 (Yufu 07:43 / 12:14, Yufuin-no-Mori 09:17 / 10:11 / 14:38; northbound Amagase 09:48 … 17:59 — Oct-2026 timetable), + the Tensui pick-up from Amagase (call ahead) and ~15 min between Tenjin and Hakata. jrkyushu.co.jp/trains/yufuinnomori + jr-group.jp timetable, read."
   },
   {
    "from": "hita",
@@ -1827,7 +1959,7 @@
     "car": 1,
     "drive": 1
    },
-   "route": "~128 km, ~2h: R210 to Hita IC (~20–25 min, valley — prefer it over the plateau Amase-Takatsuka IC in January), Oita→Nagasaki Expwy → Taku IC (53 min, ¥2,420), then R203 ~40 min (+¥210 Kyuragi bypass). Budget ~2½h."
+   "route": "~128 km, ~2h: R210 to Hita IC (~20–25 min, valley — prefer it over the plateau Amase-Takatsuka IC in winter), Oita→Nagasaki Expwy → Taku IC (53 min, ¥2,420), then R203 ~40 min (+¥210 Kyuragi bypass). Budget ~2½h."
   },
   {
    "from": "hita",
@@ -1850,7 +1982,7 @@
     "car": 1,
     "drive": 1
    },
-   "route": "~55 km, ~1h–1h25, toll-free: R210 to Hita, then R212 up the valley → Oguni → R442 east — one of Kurokawa's three official approach roads, low until the final climb and it skips Mizuwake entirely. Budget 1h30–1h45 (the R442/Kurokawa approach is the only winter bit — Shinmeikan's live cams ⑤/⑥ are the morning check). ⚠ The shorter Farm Road WAITA plateau shortcut is untreated 600–900 m municipal road with closure history — not the January move."
+   "route": "~55 km, ~1h–1h25, toll-free: R210 to Hita, then R212 up the valley → Oguni → R442 east — one of Kurokawa's three official approach roads, low until the final climb and it skips Mizuwake entirely. Budget 1h30–1h45 (the R442/Kurokawa approach is the only winter bit — Shinmeikan's live cams ⑤/⑥ are the morning check). ⚠ The shorter Farm Road WAITA plateau shortcut is untreated 600–900 m municipal road with closure history — not the winter move."
   },
   {
    "from": "hita",
@@ -1906,14 +2038,14 @@
   {
    "from": "hita",
    "to": "yufuin",
-   "hours": 1,
-   "transfers": 0,
+   "hours": 1.2,
+   "transfers": 2,
    "mode": "train",
    "source": "researched",
    "flags": {
     "train": 1
    },
-   "route": "Ltd Exp 'Yufu' / 'Yufuin no Mori' straight down the JR Kyudai Main Line, Yufuin→Amagase ~42–50 min ride + the Tensui pickup and Enowa-shuttle/taxi ends, no transfer — Amagase (天ヶ瀬) is a scheduled express stop and Sanso Tensui sits a few minutes from that station (the leg does NOT run to Hita Station proper). ~6 limited expresses/day toward Hakata (Yufu 09:08/14:15/19:27 · Yufuin-no-Mori 12:01/15:56/17:17 from Yufuin, 2026 timetable) — all reserved-seat; the scenic Yufuin-no-Mori sells out, so book ahead. Enowa's shuttle reaches Yufuin Station. Runs year-round, sidestepping the Mizuwake Pass winter-tire regulation that dogs the parallel car route."
+   "route": "Inn car to Amagase, Ltd Exp Amagase→Yufuin 42–48 min, then ~5 min taxi to the Yufuin inns (from Amagase: 09:21 Yufu 1, 10:49 Mori 1, 11:45, 13:51 Yufu 3, 16:09 Mori 5 — Oct-2026 timetable; on some weekdays JR Kyushu runs the 11:45 slot as an ordinary Ltd Exp Yufu instead of the Yufuin no Mori — check its calendar). Door to door ~1h10, 2 changes. Enowa's free station shuttle meets trains only 14:30–16:30 and must be booked 3 days ahead; otherwise a taxi. Rail sidesteps the Mizuwake Pass (R210, ~700 m) winter-tyre zone."
   },
   {
    "from": "hottoyuda",
@@ -2297,7 +2429,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Short taxi, Kintetsu Ltd Exp Ise→Osaka (~1h45), change through to Osaka Stn, then the Ltd Exp 'Kounotori' Osaka→Kinosaki-Onsen (~2h40) — ⚠ the long east-to-north-coast diagonal across Kansai, with January snow risk on the San'in leg."
+   "route": "Short taxi, Kintetsu Ltd Exp Ise→Osaka (~1h45), change through to Osaka Stn, then the Ltd Exp 'Kounotori' Osaka→Kinosaki-Onsen (~2h40) — ⚠ the long east-to-north-coast diagonal across Kansai, with winter snow risk on the San'in leg."
   },
   {
    "from": "ise",
@@ -2333,6 +2465,18 @@
   },
   {
    "from": "itm",
+   "to": "cts",
+   "hours": 2.2,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Osaka-Itami (ITM)→New Chitose (CTS), ~1h50 nonstop (ANA/JAL, about ten a day)."
+  },
+  {
+   "from": "itm",
    "to": "hnd",
    "hours": 1.5,
    "transfers": 0,
@@ -2342,6 +2486,19 @@
     "flight": 1
    },
    "route": "then fly Osaka-Itami (ITM)→Haneda (~1h10 — the single most frequent HND domestic route)."
+  },
+  {
+   "from": "itm",
+   "to": "nrt",
+   "hours": 1.8,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 2
+   },
+   "route": "then fly Osaka-Itami (ITM)→Narita (NRT), ~1h25 nonstop (ANA/JAL, two a day)."
   },
   {
    "from": "izu",
@@ -2488,14 +2645,14 @@
   {
    "from": "kagoshima",
    "to": "amakusa",
-   "hours": 2.3,
-   "transfers": 1,
+   "hours": 3.9,
+   "transfers": 4,
    "mode": "train",
    "source": "researched",
    "flags": {
     "car": 1
    },
-   "route": "Kyushu Shinkansen 'Sakura' Kagoshima-Chūō→Kumamoto (~48 min), change to the JR Misumi line (~50 min — ⚠ 14-18/day, plan the connection), then the 20-min taxi/boat Misumi→Tayuta (the inn's own access chart; inn-synced Takarajima boat where sailing — Iruka 1/2 suspended Dec–Mar, 3-5 sailings remain). Carless, coastal, snow-proof."
+   "route": "Door to door ~3h55, 4 changes: taxi, Kyushu Shinkansen to Kumamoto, about 55 min (provisional post-earthquake timetable since 18 Sep 2026, up to ~8 min slower), the A-Train to Misumi, just over an hour (weekends and holidays), the Amakusa Takarajima Line boat to Matsushima (Maeshima), 20 min, and a short car ride. A boat leaves about 15 min after the A-Train arrives. Or a taxi from Kumamoto Station, 90 min, about ¥24,000. Sources: JR Kyushu A-Train page and running-day calendar; seacruise.jp timetable valid to 28 Feb 2027. Coastal, snow-proof."
   },
   {
    "from": "kagoshima",
@@ -2566,12 +2723,12 @@
   {
    "from": "kagoshima",
    "to": "yufuin",
-   "hours": 3.2,
+   "hours": 3.4,
    "transfers": 1,
    "mode": "scenic",
    "source": "researched",
    "flags": {},
-   "route": "Kyushu Shinkansen Kagoshima-Chūō→Hakata (~1h20), ~4-min platform transfer, then the JR 'Yufu' Ltd Exp Hakata→Yufuin (~2h15). ~3h11 total, all-rail."
+   "route": "About 3h25, 1 change, all by rail: Kyushu Shinkansen 'Sakura' Kagoshima-Chūō→Kurume (1h25), then the 'Yufu' Ltd Exp Kurume→Yufuin (~1h50). One good connection a day: Sakura 402 leaves 11:14 and Yufu 3 reaches Yufuin 14:39, with 9 min to change at Kurume; the Yufuin no Mori connections take 4h20 or more. JR Kyushu timetable, read Dec 2026."
   },
   {
    "from": "kakunodate",
@@ -2608,7 +2765,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Through 'Komachi' from Kakunodate to Ōmiya (one ride), Hokuriku to Nagano, JR 'Shinano' to Matsumoto + inn shuttle. Two changes (Ōmiya, Nagano); ⚠ the Komachi north of Morioka is January-snow-exposed."
+   "route": "Through 'Komachi' from Kakunodate to Ōmiya (one ride), Hokuriku to Nagano, JR 'Shinano' to Matsumoto + inn shuttle. Two changes (Ōmiya, Nagano); ⚠ the Komachi north of Morioka is winter-snow-exposed."
   },
   {
    "from": "kakunodate",
@@ -2688,7 +2845,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Inn shuttle to Shiroishi-Zaō (~18 min), Yamabiko south to Fukushima (~11 min), then ~25-min taxi up to Tsuchiyu — ~55 min in motion; the rest is connection slack, because only roughly-hourly Yamabiko serve Shiroishi-Zaō (Hayabusa skips it) so the shuttle banks a cushion at the station. Single train, no self-handled change — reliable Tōhoku main line, minimal January snow risk."
+   "route": "Inn shuttle to Shiroishi-Zaō (~18 min), Yamabiko south to Fukushima (~11 min), then ~25-min taxi up to Tsuchiyu — ~55 min in motion; the rest is connection slack, because only roughly-hourly Yamabiko serve Shiroishi-Zaō (Hayabusa skips it) so the shuttle banks a cushion at the station. Single train, no self-handled change — reliable Tōhoku main line, minimal winter snow risk."
   },
   {
    "from": "kaminoyama",
@@ -2787,7 +2944,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Hokuriku Shinkansen Kanazawa→Ōmiya (~2h01), Tōhoku 'Yamabiko' Ōmiya→Fukushima (~1h07), change to the 'Tsubasa' over the Itaya pass→Akayu (~52 min) + short taxi. Two changes (Ōmiya, Fukushima). ⚠ heavy January delay exposure on the final Tsubasa leg."
+   "route": "Hokuriku Shinkansen Kanazawa→Ōmiya (~2h01), Tōhoku 'Yamabiko' Ōmiya→Fukushima (~1h07), change to the 'Tsubasa' over the Itaya pass→Akayu (~52 min) + short taxi. Two changes (Ōmiya, Fukushima). ⚠ heavy winter delay exposure on the final Tsubasa leg."
   },
   {
    "from": "kanazawa",
@@ -2934,7 +3091,7 @@
    "flags": {
     "flight": 1
    },
-   "route": "Airport bus Kanazawa→Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen Hakata→Kagoshima-Chūō + JR Nippō to Hayato + inn shuttle to Myoken (~2h45). ~6.5h — a full travel day."
+   "route": "Airport bus Kanazawa→Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen Hakata→Kagoshima-Chūō + JR Nippō to Hayato + taxi to Myoken (~2h45). ~6.5h — a full travel day."
   },
   {
    "from": "kanazawa",
@@ -2978,7 +3135,7 @@
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "Hokuriku Shinkansen Kanazawa→Tsuruga (~50 min), change to Thunderbird Ltd Exp→Kyoto (post-2024 routing). Snow-risk in January."
+   "route": "Hokuriku Shinkansen Kanazawa→Tsuruga (~50 min), change to Thunderbird Ltd Exp→Kyoto (post-2024 routing). Snow-risk in winter."
   },
   {
    "from": "kanazawa",
@@ -3209,7 +3366,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Taxi to Karuizawa, Hokuriku Shinkansen→Ōmiya, 'Yamabiko'→Kōriyama, then the Ban'etsu-West line→Aizu-Wakamatsu + taxi. ⚠ the Ban'etsu-West crosses January snow country."
+   "route": "Taxi to Karuizawa, Hokuriku Shinkansen→Ōmiya, 'Yamabiko'→Kōriyama, then the Ban'etsu-West line→Aizu-Wakamatsu + taxi. ⚠ the Ban'etsu-West crosses winter snow country."
   },
   {
    "from": "karuizawa",
@@ -3222,7 +3379,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Hokuriku Karuizawa→Ōmiya, then the through 'Tsubasa' to Akayu — one change, at Ōmiya. ⚠ the Tsubasa's January mountain crossing is the fragile stretch."
+   "route": "Hokuriku Karuizawa→Ōmiya, then the through 'Tsubasa' to Akayu — one change, at Ōmiya. ⚠ the Tsubasa's winter mountain crossing is the fragile stretch."
   },
   {
    "from": "karuizawa",
@@ -3285,7 +3442,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Hokuriku Karuizawa→Ōmiya, then the through 'Komachi' to Kakunodate. Single change at Ōmiya; ⚠ snow can slow the Komachi north of Morioka in January."
+   "route": "Hokuriku Karuizawa→Ōmiya, then the through 'Komachi' to Kakunodate. Single change at Ōmiya; ⚠ snow can slow the Komachi north of Morioka in winter."
   },
   {
    "from": "karuizawa",
@@ -3310,7 +3467,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Taxi to Karuizawa, Hokuriku Shinkansen→Ōmiya, then the through 'Tsubasa'→Kaminoyama-Onsen + short taxi. Single change at Ōmiya. ⚠ the Itaya-pass Tsubasa is the fragile January leg."
+   "route": "Taxi to Karuizawa, Hokuriku Shinkansen→Ōmiya, then the through 'Tsubasa'→Kaminoyama-Onsen + short taxi. Single change at Ōmiya. ⚠ the Itaya-pass Tsubasa is the fragile winter leg."
   },
   {
    "from": "karuizawa",
@@ -3384,7 +3541,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Hokuriku Karuizawa→Ōmiya, change to the Tōhoku line for Fukushima, taxi up to Tsuchiyu. One change at Ōmiya; ⚠ the mountain taxi is the January-snow bit."
+   "route": "Hokuriku Karuizawa→Ōmiya, change to the Tōhoku line for Fukushima, taxi up to Tsuchiyu. One change at Ōmiya; ⚠ the mountain taxi is the winter-snow bit."
   },
   {
    "from": "karuizawa",
@@ -3396,7 +3553,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Hokuriku Shinkansen Karuizawa→Nagano (~30 min), then the inn's arranged car ~30–45 min up to Yamada Onsen — no self-handled transfer. ⚠ the mountain road can be snowbound in January; confirm the pickup ahead."
+   "route": "Hokuriku Shinkansen Karuizawa→Nagano (~30 min), then the inn's arranged car ~30–45 min up to Yamada Onsen — no self-handled transfer. ⚠ the mountain road can be snowbound in winter; confirm the pickup ahead."
   },
   {
    "from": "karuizawa",
@@ -3431,17 +3588,17 @@
    "flags": {
     "car": 1
    },
-   "route": "Car Amanosato → Kansai airport: 54.5 km via the Keinawa expressway, 53 min (Google Maps, 2026-09-13); the inn arranges the taxi. No airport padding: check-in is stated on the flight leg."
+   "route": "Car Amanosato → Kansai airport: 54.5 km via the Keinawa expressway, 53 min (Google Maps); the inn arranges the taxi. No airport padding: check-in is stated on the flight leg."
   },
   {
    "from": "katsuragi",
    "to": "osaka",
-   "hours": 1.4,
+   "hours": 1.6,
    "transfers": 1,
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "Kintetsu Gose Line→Shakudo, transfer to the Minami-Osaka Line→Osaka-Abenobashi/Tennoji (~1h5 riding)."
+   "route": "Inn shuttle→Kaseda (~15 min), JR Wakayama Line→Hashimoto (~19 min), Nankai Kōya Line→Namba (~50 min); amanosato.com/access, read Dec 2026."
   },
   {
    "from": "katsuragi",
@@ -3459,12 +3616,12 @@
   {
    "from": "katsuragi",
    "to": "tokyo",
-   "hours": 3.25,
-   "transfers": 1,
+   "hours": 4.4,
+   "transfers": 2,
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "Shinkansen back to Tokyo (~3–3.5h from Kansai)."
+   "route": "Inn shuttle→Nankai Hashimoto, Nankai Kōya Line→Namba (~50 min), subway→Shin-Osaka (~15 min), Tōkaidō 'Nozomi'→Tokyo (~2h30); ~4h25 in all (amanosato.com/access, read Dec 2026)."
   },
   {
    "from": "kawaguchiko",
@@ -3490,7 +3647,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Fuji Excursion Kawaguchiko→Shinjuku (~4/day), cross to Tokyo, Tōkaidō to Odawara, Hakone Tozan up to Yumoto (self-change at Odawara) + inn shuttle. The seasonal Gotemba bus would cut a change but is January-unreliable."
+   "route": "Fuji Excursion Kawaguchiko→Shinjuku (~4/day), cross to Tokyo, Tōkaidō to Odawara, Hakone Tozan up to Yumoto (self-change at Odawara) + inn shuttle. The seasonal Gotemba bus would cut a change but is winter-unreliable."
   },
   {
    "from": "kawaguchiko",
@@ -3623,7 +3780,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Ltd Exp 'Kinosaki'/'Hashidate' Kinosaki-Onsen→Kyoto (~2h30, direct), change to the 'Thunderbird' Kyoto→Tsuruga (~53 min), cross-platform to the Hokuriku Shinkansen 'Tsurugi' Tsuruga→Kanazawa (~43 min). ~4h06 of riding plus two connection buffers. ⚠ Since the 2024-03-16 Hokuriku Shinkansen extension the Thunderbird terminates at Tsuruga, so the Tsuruga change is mandatory — there is no through service. ⚠ The San'in approach is snow-prone in January."
+   "route": "Ltd Exp 'Kinosaki'/'Hashidate' Kinosaki-Onsen→Kyoto (~2h30, direct), change to the 'Thunderbird' Kyoto→Tsuruga (~53 min), cross-platform to the Hokuriku Shinkansen 'Tsurugi' Tsuruga→Kanazawa (~43 min). ~4h06 of riding plus two connection buffers. ⚠ Since the 2024-03-16 Hokuriku Shinkansen extension the Thunderbird terminates at Tsuruga, so the Tsuruga change is mandatory — there is no through service. ⚠ The San'in approach is snow-prone in winter."
   },
   {
    "from": "kinosaki",
@@ -3659,7 +3816,7 @@
     "awkward": 1,
     "drive": 1
    },
-   "route": "The southern sea entry, sea-level end-to-end: R504 west to Kuranomoto Port (~2h), Sanwa car ferry→Ushibuka (30 min, ¥3,500 incl. driver, 9/day, drive-up first-come), then R266 up-island to Matsushima (~59 km, ~1h15). Budget ~4.5–5h with port buffer. ⚠ The ferry dry-docks ~Jan 25–Feb 4 every year (2026: Jan 26–Feb 4) — fine mid-January, dead after ~Jan 24; the all-land fallback runs the Ebino snow corridor via Kumamoto."
+   "route": "The southern sea entry, sea-level end-to-end: R504 west to Kuranomoto Port (~2h), Sanwa car ferry→Ushibuka (30 min, ¥3,500 incl. driver, 9/day, drive-up first-come), then R266 up-island to Matsushima (~59 km, ~1h15). Budget ~4.5–5h with port buffer. ⚠ The ferry dry-docks ~Jan 25–Feb 4 every year (2026: Jan 26–Feb 4) — fine in midwinter, dead after ~Jan 24; the all-land fallback runs the Ebino snow corridor via Kumamoto."
   },
   {
    "from": "kirishima",
@@ -3678,12 +3835,12 @@
   {
    "from": "kirishima",
    "to": "kagoshima",
-   "hours": 0.9,
-   "transfers": 0,
+   "hours": 1.25,
+   "transfers": 2,
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "~15-min shuttle to Hayato Stn + JR Nippō to Kagoshima-Chūō (~38 min). By car ~50 min via the Kyushu Expwy (Mizobe IC→Kagoshima IC, ¥1,090) — sea-level, winter-trivial."
+   "route": "Door to door ~1h15, 2 changes: inn-called taxi ~15 min to JR Hayato (no inn shuttle since Mar 2026), then JR Nippō line to Kagoshima-Chūō — Ltd Exp Kirishima 31 min, locals ~35 min (Yahoo! Transit) — then ~5–10 min taxi into town. By car ~50 min via the Kyushu Expwy (Mizobe IC→Kagoshima IC) — sea-level, winter-trivial. Times: Ekispert, read."
   },
   {
    "from": "kirishima",
@@ -3707,7 +3864,7 @@
    "mode": "bus",
    "source": "researched",
    "flags": {},
-   "route": "Kagoshima Airport is Myōken's own gateway, ~30 km up the Amori river: the ¥450 Myōken route bus KOJ→Myōken Onsen runs ~25 min (Kirishima City's Myōken bus page; Kagoshima Kōtsū airport-bus timetable, Sep 2026), a pre-called taxi ~15 min. ~45 min door to door with bags. ⚠ Only ~8 airport departures a day on that bus, the inn's own shuttle-taxi was discontinued pre-Mar-2026, and called taxis want ~40 min notice."
+   "route": "Kagoshima Airport is Myōken's own gateway, ~15 min by car. The inn books an ordinary taxi (~¥4,500 a car, ~40 min lead, may be refused — Kirishima is short of drivers); its shuttle-taxi was abolished in March 2026. Iwasaki Myōken route bus ¥560, ~27 min to 妙見石原荘前, only 3 airport departures a day (11:05 / 14:39 / 17:00). m-ishiharaso.com/access + bushikaku listing, read. ~45 min door to door with bags."
   },
   {
    "from": "kirishima",
@@ -3757,7 +3914,7 @@
     "awkward": 1,
     "drive": 1
    },
-   "route": "By car (~245 km, ~3h40): the winter-safe coastal loop — Mizobe IC → Kyushu Expwy → Ebino JCT → Miyazaki/Higashi-Kyushu Expwy → Nobeoka JCT → free E77/R218 up to Takachiho (~¥5,020). Budget 4–4.5h in January; only the first ~30 km (airport plateau→Ebino JCT) is snow-exposed, and the Nobeoka-side Takachiho approach is almost never chain-regulated. ⚠ Skip the shorter Gokase route (R218 via Matsubase, ~3h) in winter — it stacks Kyushu's two most snow-prone stretches."
+   "route": "By car (~245 km, ~3h40): the winter-safe coastal loop — Mizobe IC → Kyushu Expwy → Ebino JCT → Miyazaki/Higashi-Kyushu Expwy → Nobeoka JCT → free E77/R218 up to Takachiho (~¥5,020). Budget 4–4.5h in winter; only the first ~30 km (airport plateau→Ebino JCT) is snow-exposed, and the Nobeoka-side Takachiho approach is almost never chain-regulated. ⚠ Skip the shorter Gokase route (R218 via Matsubase, ~3h) in winter — it stacks Kyushu's two most snow-prone stretches."
   },
   {
    "from": "kirishima",
@@ -3811,7 +3968,7 @@
     "awkward": 1,
     "drive": 1
    },
-   "route": "The long south–north haul (~310 km, ~3h50): Mizobe IC → Kyushu Expwy → Tosu JCT → Oita Expwy → Yufuin IC (¥6,830). Budget 4¾–5½h in January — it crosses BOTH the Kakuto corridor and the Hita–Hiji winter-tire zone; if Kakuto closes, the Miyazaki-coast loop via Hiji JCT adds ~1¼h. (Carless, rail via Kagoshima-Chūō ≈3.2h is the saner mode — see kagoshima>yufuin.)"
+   "route": "The long south–north haul (~310 km, ~3h50): Mizobe IC → Kyushu Expwy → Tosu JCT → Oita Expwy → Yufuin IC (¥6,830). Budget 4¾–5½h in winter — it crosses BOTH the Kakuto corridor and the Hita–Hiji winter-tire zone; if Kakuto closes, the Miyazaki-coast loop via Hiji JCT adds ~1¼h. (Carless, rail via Kagoshima-Chūō ≈3.2h is the saner mode — see kagoshima>yufuin.)"
   },
   {
    "from": "kiso",
@@ -3837,7 +3994,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Nagiso, through 'Shinano'→Nagano (~2h00), Hokuriku Shinkansen→Ōmiya, cross to a through 'Tsubasa'→Akayu (~52 min past Fukushima, one ride). Changes at Nagano and Ōmiya; ⚠ the Tsubasa's Itaya-pass January crossing is the fragile link."
+   "route": "Inn car to Nagiso, through 'Shinano'→Nagano (~2h00), Hokuriku Shinkansen→Ōmiya, cross to a through 'Tsubasa'→Akayu (~52 min past Fukushima, one ride). Changes at Nagano and Ōmiya; ⚠ the Tsubasa's Itaya-pass winter crossing is the fragile link."
   },
   {
    "from": "kiso",
@@ -3902,7 +4059,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Nagiso, through 'Shinano'→Nagano (~2h00), Hokuriku Shinkansen→Ōmiya, through 'Komachi'→Kakunodate (one ride via Sendai/Morioka) + 12-min taxi. Two changes (Nagano, Ōmiya); ⚠ the Komachi north of Morioka is January-snow-exposed."
+   "route": "Inn car to Nagiso, through 'Shinano'→Nagano (~2h00), Hokuriku Shinkansen→Ōmiya, through 'Komachi'→Kakunodate (one ride via Sendai/Morioka) + 12-min taxi. Two changes (Nagano, Ōmiya); ⚠ the Komachi north of Morioka is winter-snow-exposed."
   },
   {
    "from": "kiso",
@@ -3989,7 +4146,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Nagiso, through 'Shinano'→Nagano (~2h00), 'Asama'→Takasaki, Jōetsu Shinkansen→Echigo-Yuzawa, JR local→Muikamachi, Hokuhoku line→Matsudai + inn shuttle. Four self-changes across two fragile branches — ⚠ a long, snow-exposed haul; budget generously in January."
+   "route": "Inn car to Nagiso, through 'Shinano'→Nagano (~2h00), 'Asama'→Takasaki, Jōetsu Shinkansen→Echigo-Yuzawa, JR local→Muikamachi, Hokuhoku line→Matsudai + inn shuttle. Four self-changes across two fragile branches — ⚠ a long, snow-exposed haul; budget generously in winter."
   },
   {
    "from": "kiso",
@@ -4041,7 +4198,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Nagiso, through 'Shinano'→Nagano (~2h00), 'Asama'→Takasaki (~53 min), change to the Jōetsu Shinkansen→Jōmō-Kōgen (~15 min) + taxi to the inn. Two changes (Nagano, Takasaki); allow slack at both in January."
+   "route": "Inn car to Nagiso, through 'Shinano'→Nagano (~2h00), 'Asama'→Takasaki (~53 min), change to the Jōetsu Shinkansen→Jōmō-Kōgen (~15 min) + taxi to the inn. Two changes (Nagano, Takasaki); allow slack at both in winter."
   },
   {
    "from": "kiso",
@@ -4105,6 +4262,18 @@
    "route": "then fly Kansai (KIX)→Haneda (~1h15). Only worth it for a deep-Kansai finale — from Kyoto the rail-to-HND option is simpler."
   },
   {
+   "from": "kix",
+   "to": "nrt",
+   "hours": 1.85,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Kansai (KIX)→Narita (NRT), ~1h30 nonstop (Jetstar/Peach, about 6 a day)."
+  },
+  {
    "from": "kmj",
    "to": "hnd",
    "hours": 2,
@@ -4115,6 +4284,68 @@
     "flight": 1
    },
    "route": "then fly Kumamoto (KMJ)→Haneda (~1h45, frequent — ANA/JAL/SNA)."
+  },
+  {
+   "from": "kmj",
+   "to": "itm",
+   "hours": 1.55,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Kumamoto (KMJ)→Osaka-Itami (ITM), ~1h15 nonstop (ANA/JAL, about 9 a day)."
+  },
+  {
+   "from": "kmj",
+   "to": "ngo",
+   "hours": 1.75,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 2
+   },
+   "route": "then fly Kumamoto (KMJ)→Nagoya Centrair (NGO), ~1h25 nonstop (Fuji Dream, two a day)."
+  },
+  {
+   "from": "kmj",
+   "to": "nrt",
+   "hours": 2.35,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 1
+   },
+   "route": "then fly Kumamoto (KMJ)→Narita (NRT), ~2h00 nonstop (Jetstar, one a day)."
+  },
+  {
+   "from": "kmq",
+   "to": "fuk",
+   "hours": 1.8,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Komatsu (KMQ)→Fukuoka (FUK), ~1h30 nonstop (Oriental Air Bridge/ANA, about 5 a day)."
+  },
+  {
+   "from": "kmq",
+   "to": "hnd",
+   "hours": 1.4,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Komatsu (KMQ)→Haneda, ~1h05 nonstop (ANA/JAL, about eight a day)."
   },
   {
    "from": "kobuchizawa",
@@ -4239,6 +4470,56 @@
    "route": "then fly Kagoshima (KOJ)→Haneda (~2h, ~25 daily — ANA/JAL/SKY/SNA)."
   },
   {
+   "from": "koj",
+   "to": "itm",
+   "hours": 1.6,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Kagoshima (KOJ)→Osaka-Itami (ITM), ~1h15 nonstop (ANA/JAL, about 13 a day)."
+  },
+  {
+   "from": "koj",
+   "to": "kix",
+   "hours": 1.6,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 2
+   },
+   "route": "then fly Kagoshima (KOJ)→Kansai (KIX), ~1h15 nonstop (Peach, two a day)."
+  },
+  {
+   "from": "koj",
+   "to": "ngo",
+   "hours": 1.7,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Kagoshima (KOJ)→Nagoya Centrair (NGO), ~1h25 nonstop (Skymark/Solaseed/ANA, about 5 a day)."
+  },
+  {
+   "from": "koj",
+   "to": "nrt",
+   "hours": 2.35,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 1
+   },
+   "route": "then fly Kagoshima (KOJ)→Narita (NRT), ~2h00 nonstop (Jetstar, one a day)."
+  },
+  {
    "from": "koshu",
    "to": "atami",
    "hours": 2.75,
@@ -4321,7 +4602,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "The long way round: Ltd Exp 'Shinano' route west via Kōfu to Nagoya (~2.5h), Tōkaidō Shinkansen→Kyoto (~1h) — a genuine transit day."
+   "route": "Ltd Exp 'Kaiji' Enzan→Hachiōji (~46 min), JR Yokohama Line→Shin-Yokohama (~40 min), Tōkaidō 'Nozomi'→Kyoto (~1h53); ~3h35 in all (Yahoo! Transit, Dec 2026) + ~10 min by car."
   },
   {
    "from": "koshu",
@@ -4426,7 +4707,7 @@
     "car": 1,
     "drive": 1
    },
-   "route": "Rental car ~117 km / ~2h30: R212 to Hita IC, Ōita Expwy → Tosu JCT → Kyushu Expwy → Dazaifu IC (Kurokawa Onsen Ryokan Association and Ichinoi access pages, 2026-09-13). Studless tyres Dec–Feb. Without a car: the direct highway bus Kurokawa→Hakata (~2.5–3h, reserve)."
+   "route": "Rental car ~117 km / ~2h30: R212 to Hita IC, Ōita Expwy → Tosu JCT → Kyushu Expwy → Dazaifu IC (Kurokawa Onsen Ryokan Association and Ichinoi access pages). Studless tyres Dec–Feb. Without a car: the direct highway bus Kurokawa→Hakata (~2.5–3h, reserve)."
   },
   {
    "from": "kurokawa",
@@ -4461,7 +4742,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Rental car ~77 km / ~1h50 via Senomoto + R57 (or the Milk Road rim), budget 2h15–2h30 in January — the Aso rim roads can gate-close in ice (owner: the volcanic middle assumes a car, 2026-09-13). Without a car: Kyushu Ōdan bus one-seat Kurokawa→Kumamoto Stn (~2h38; 3/day down, only 2/day back up — reserve). Also stops at Kumamoto Airport (~1h50) en route. By car ~77 km / ~1h50 via Senomoto + R57 (or the Milk Road rim), budget 2h15–2h30 in January — the Aso rim roads can gate-close in ice."
+   "route": "Rental car ~77 km / ~1h50 via Senomoto + R57 (or the Milk Road rim), budget 2h15–2h30 in winter — the Aso rim roads can gate-close in ice. Without a car: Kyushu Ōdan bus one-seat Kurokawa→Kumamoto Stn (~2h38; 3/day down, only 2/day back up — reserve). Also stops at Kumamoto Airport (~1h50) en route."
   },
   {
    "from": "kurokawa",
@@ -4473,7 +4754,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Direct highway bus Kurokawa→Hakata (~3h, only 2–3/day — reserve), then 'Relay Kamome'→Takeo-Onsen + 'Kamome'→Nagasaki (~1.4h). January snow can detour the Kurokawa road."
+   "route": "Direct highway bus Kurokawa→Hakata (~3h, only 2–3/day — reserve), then 'Relay Kamome'→Takeo-Onsen + 'Kamome'→Nagasaki (~1.4h). winter snow can detour the Kurokawa road."
   },
   {
    "from": "kurokawa",
@@ -4486,7 +4767,7 @@
     "car": 1,
     "drive": 1
    },
-   "route": "~64 km / ~1h9 by car over the Aso highlands — no practical bus link; January snow or ice can slow the mountain road. (Drive-time only — verify before booking.)"
+   "route": "~64 km / ~1h9 by car over the Aso highlands — no practical bus link; winter snow or ice can slow the mountain road. (Drive-time only — verify before booking.)"
   },
   {
    "from": "kurokawa",
@@ -4528,14 +4809,14 @@
   {
    "from": "kyoto",
    "to": "amino",
-   "hours": 2.5,
-   "transfers": 0,
+   "hours": 3.1,
+   "transfers": 1,
    "mode": "train",
    "source": "researched",
    "flags": {
     "awkward": 1
    },
-   "route": "Ltd Exp 'Hashidate' Kyoto→Amino direct (~2h30). Snow-risk in January."
+   "route": "Ltd Exp 'Hashidate' Kyoto→Amanohashidate, change to the Kyoto Tango Railway→Amino (~2h45 in all; Yahoo! Transit, Dec 2026), then the inn shuttle (~20 min). Snow-risk in winter."
   },
   {
    "from": "kyoto",
@@ -4817,7 +5098,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn shuttle, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, then the through 'Tsubasa' to Akayu. Three changes; ⚠ two January-fragile rail links (Hokuhoku, Tsubasa)."
+   "route": "Inn shuttle, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, then the through 'Tsubasa' to Akayu. Three changes; ⚠ two winter-fragile rail links (Hokuhoku, Tsubasa)."
   },
   {
    "from": "matsunoyama",
@@ -4856,7 +5137,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn shuttle, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, Tōhoku to Fukushima, then the Iizaka tram. Four self-handled changes; ⚠ the snowbound Hokuhoku Line is the fragile January segment."
+   "route": "Inn shuttle, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, Tōhoku to Fukushima, then the Iizaka tram. Four self-handled changes; ⚠ the snowbound Hokuhoku Line is the fragile winter segment."
   },
   {
    "from": "matsunoyama",
@@ -4869,7 +5150,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn shuttle, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, then the through 'Komachi' to Kakunodate. ⚠ Long and change-heavy; Hokuhoku and the Komachi north of Morioka both snow-exposed in January."
+   "route": "Inn shuttle, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, then the through 'Komachi' to Kakunodate. ⚠ Long and change-heavy; Hokuhoku and the Komachi north of Morioka both snow-exposed in winter."
   },
   {
    "from": "matsunoyama",
@@ -4921,7 +5202,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn shuttle to Matsudai, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu Shinkansen to Takasaki, 'Asama' to Nagano, then 'Shinano' to Matsumoto. Four self-changes across two fragile branches — ⚠ a long, snow-exposed haul; budget generously in January."
+   "route": "Inn shuttle to Matsudai, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu Shinkansen to Takasaki, 'Asama' to Nagano, then 'Shinano' to Matsumoto. Four self-changes across two fragile branches — ⚠ a long, snow-exposed haul; budget generously in winter."
   },
   {
    "from": "matsunoyama",
@@ -4947,7 +5228,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn shuttle, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, Tōhoku to Morioka + hotel shuttle. Three self-handled changes; ⚠ the Hokuhoku local is the January weak link."
+   "route": "Inn shuttle, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, Tōhoku to Morioka + hotel shuttle. Three self-handled changes; ⚠ the Hokuhoku local is the winter weak link."
   },
   {
    "from": "matsunoyama",
@@ -4960,7 +5241,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn shuttle to Matsudai, Hokuhoku→Muikamachi, JR local→Echigo-Yuzawa, Jōetsu Shinkansen→Ōmiya, 'Yamabiko'→Kōriyama, then a Tōhoku local→Sukagawa + shuttle. ⚠ the Hokuhoku local up front is the January choke point."
+   "route": "Inn shuttle to Matsudai, Hokuhoku→Muikamachi, JR local→Echigo-Yuzawa, Jōetsu Shinkansen→Ōmiya, 'Yamabiko'→Kōriyama, then a Tōhoku local→Sukagawa + shuttle. ⚠ the Hokuhoku local up front is the winter choke point."
   },
   {
    "from": "matsunoyama",
@@ -4986,7 +5267,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn shuttle from Matsudai, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, Tōhoku to Fukushima, taxi to Tsuchiyu. Three self-handled changes (Muikamachi, Echigo-Yuzawa, Ōmiya); ⚠ the Hokuhoku local and the mountain taxi are both January-snow weak links."
+   "route": "Inn shuttle from Matsudai, Hokuhoku to Muikamachi, JR local to Echigo-Yuzawa, Jōetsu to Ōmiya, Tōhoku to Fukushima, taxi to Tsuchiyu. Three self-handled changes (Muikamachi, Echigo-Yuzawa, Ōmiya); ⚠ the Hokuhoku local and the mountain taxi are both winter-snow weak links."
   },
   {
    "from": "matsunoyama",
@@ -5059,7 +5340,7 @@
    "flags": {
     "flight": 1
    },
-   "route": "~30-min taxi/bus to Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen→Kagoshima-Chūō + JR Nippō→Hayato + shuttle to Myoken (~2h45). ~6.5h."
+   "route": "~30-min taxi/bus to Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen→Kagoshima-Chūō + JR Nippō→Hayato + taxi to Myoken (~2h45). ~6.5h."
   },
   {
    "from": "mikuni",
@@ -5179,6 +5460,16 @@
     "flight": 1
    },
    "route": "~30-min taxi/bus to Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Ltd Exp 'Yufu'→Yufuin (~2h10). ~6h door-to-door."
+  },
+  {
+   "from": "miyajima",
+   "to": "hij",
+   "hours": 1.85,
+   "transfers": 2,
+   "mode": "train",
+   "source": "researched",
+   "flags": {},
+   "route": "Ferry + JR to Hiroshima Station (~50 min), then the airport limousine bus (~50 min)."
   },
   {
    "from": "miyajima",
@@ -5324,6 +5615,18 @@
    "route": "Kintetsu Nara Line Rapid Express Kintetsu-Nara→Osaka-Namba (~36 min, direct, ~every 15 min)."
   },
   {
+   "from": "ngo",
+   "to": "nrt",
+   "hours": 1.55,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Nagoya Centrair (NGO)→Narita (NRT), ~1h15 nonstop (JAL/ANA, about 3 a day)."
+  },
+  {
    "from": "ngs",
    "to": "hnd",
    "hours": 2.25,
@@ -5334,6 +5637,57 @@
     "flight": 1
    },
    "route": "then fly Nagasaki (NGS)→Haneda (~1h55, frequent — ANA/JAL/SKY)."
+  },
+  {
+   "from": "ngs",
+   "to": "itm",
+   "hours": 1.6,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Nagasaki (NGS)→Osaka-Itami (ITM), ~1h15 nonstop (ANA/JAL, about 8 a day)."
+  },
+  {
+   "from": "ngs",
+   "to": "kix",
+   "hours": 1.6,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 1
+   },
+   "route": "then fly Nagasaki (NGS)→Kansai (KIX), ~1h20 nonstop (Peach, one a day)."
+  },
+  {
+   "from": "ngs",
+   "to": "ngo",
+   "hours": 1.7,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 2
+   },
+   "route": "then fly Nagasaki (NGS)→Nagoya Centrair (NGO), ~1h20 nonstop (ANA, two a day)."
+  },
+  {
+   "from": "ngs",
+   "to": "nrt",
+   "hours": 2.35,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 1
+   },
+   "route": "then fly Nagasaki (NGS)→Narita (NRT), ~2h00 nonstop (Jetstar, one a day)."
   },
   {
    "from": "nikko",
@@ -5418,7 +5772,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Inn shuttle to JR Nikkō, JR Nikkō Line→Utsunomiya (~45 min), 'Yamabiko'→Fukushima (~44 min), then the Iizaka tram (~23 min) + short shuttle. Two self-handled changes (Utsunomiya, then the Fukushima tram) — wait-prone in January."
+   "route": "Inn shuttle to JR Nikkō, JR Nikkō Line→Utsunomiya (~45 min), 'Yamabiko'→Fukushima (~44 min), then the Iizaka tram (~23 min) + short shuttle. Two self-handled changes (Utsunomiya, then the Fukushima tram) — wait-prone in winter."
   },
   {
    "from": "nikko",
@@ -5529,7 +5883,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Inn shuttle to JR Nikkō, JR Nikkō Line local→Utsunomiya, 'Yamabiko'→Kōriyama, then a Tōhoku local→Sukagawa + shuttle. Straight up the Tōhoku line. ⚠ the Nikkō local is the January weak link."
+   "route": "Inn shuttle to JR Nikkō, JR Nikkō Line local→Utsunomiya, 'Yamabiko'→Kōriyama, then a Tōhoku local→Sukagawa + shuttle. Straight up the Tōhoku line. ⚠ the Nikkō local is the winter weak link."
   },
   {
    "from": "nikko",
@@ -5627,6 +5981,44 @@
     "flight": 1
    },
    "route": "then fly Oita (OIT)→Haneda (~1h40, frequent — ANA/JAL/SNA). Oita is Yufuin's own airport, so this is the shortest Kyushu exit for a Yufuin finale."
+  },
+  {
+   "from": "oit",
+   "to": "itm",
+   "hours": 1.35,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1
+   },
+   "route": "then fly Ōita (OIT)→Osaka-Itami (ITM), ~1h00 nonstop (JAL/ANA/IBEX, about 6 a day)."
+  },
+  {
+   "from": "oit",
+   "to": "ngo",
+   "hours": 1.5,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 2
+   },
+   "route": "then fly Ōita (OIT)→Nagoya Centrair (NGO), ~1h10 nonstop (IBEX, two a day)."
+  },
+  {
+   "from": "oit",
+   "to": "nrt",
+   "hours": 2.1,
+   "transfers": 0,
+   "mode": "flight",
+   "source": "researched",
+   "flags": {
+    "flight": 1,
+    "few": 1
+   },
+   "route": "then fly Ōita (OIT)→Narita (NRT), ~1h50 nonstop (Jetstar, one a day)."
   },
   {
    "from": "okayama",
@@ -5740,7 +6132,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Ltd Exp 'Thunderbird' Osaka Stn→Tsuruga (~1h20), ~10-min change at Tsuruga, Hokuriku Shinkansen Tsuruga→Kanazawa (~40 min) — ~2h10–2h30 station to station. Departs central Osaka, so there is no Shin-Osaka hop; the Tsuruga change is the one the Mar 2024 extension imposed (the one-seat Thunderbird to Kanazawa is gone). ⚠ January snow on the Hokuriku coast delays this corridor."
+   "route": "Ltd Exp 'Thunderbird' Osaka Stn→Tsuruga (~1h20), ~10-min change at Tsuruga, Hokuriku Shinkansen Tsuruga→Kanazawa (~40 min) — ~2h10–2h30 station to station. Departs central Osaka, so there is no Shin-Osaka hop; the Tsuruga change is the one the Mar 2024 extension imposed (the one-seat Thunderbird to Kanazawa is gone). ⚠ winter snow on the Hokuriku coast delays this corridor."
   },
   {
    "from": "osaka",
@@ -5847,7 +6239,7 @@
    "mode": "bus",
    "source": "researched",
    "flags": {},
-   "route": "Hokkaidō Chūō Bus 'Kōsoku Furano-gō' Sapporo Stn bus terminal→Furano Stn, ~2h30, roughly every 1–2 hours, ~¥2,300–2,700, reserved. Rail alt, 1 change: Ltd Exp 'Lilac'/'Kamui' Sapporo→Takikawa (~50 min) then the Nemuro-Line local Takikawa→Furano (~66 min, sparse) — 2.5–3.5h depending on the Takikawa wait; the summer-only 'Furano Lavender Express' is the direct train and does not run in January."
+   "route": "Hokkaidō Chūō Bus 'Kōsoku Furano-gō' Sapporo Stn bus terminal→Furano Stn, ~2h30, roughly every 1–2 hours, ~¥2,300–2,700, reserved. Rail alt, 1 change: Ltd Exp 'Lilac'/'Kamui' Sapporo→Takikawa (~50 min) then the Nemuro-Line local Takikawa→Furano (~66 min, sparse) — 2.5–3.5h depending on the Takikawa wait; the summer-only 'Furano Lavender Express' is the direct train and does not run in winter."
   },
   {
    "from": "sapporo",
@@ -5902,7 +6294,7 @@
    "mode": "shinkansen",
    "source": "researched",
    "flags": {},
-   "route": "The 'Komachi' is a through train at Sendai, so Sendai→Tazawako is 1h19 with no change, then the same 45-50 min hourly Nyūtō-line bus. ⚠ Same January exposure on the Morioka-Tazawako section and the mountain bus road."
+   "route": "The 'Komachi' is a through train at Sendai, so Sendai→Tazawako is 1h19 with no change, then the same 45-50 min hourly Nyūtō-line bus. ⚠ Same winter exposure on the Morioka-Tazawako section and the mountain bus road."
   },
   {
    "from": "sendai",
@@ -6260,7 +6652,7 @@
     "car": 1,
     "awkward": 1
    },
-   "route": "Via Matsumoto and Ōmiya, then the through Akita 'Komachi'→Kakunodate + a ~12-min taxi. ⚠ January snow north of Morioka. Getting to Matsumoto from Suwa (inn car + the 24–25-min 'Azusa', then a self-handled change onto the onward train) costs one MORE transfer and ~20 min vs the Matsumoto counterpart — priced in here; the onward rail is identical and already researched."
+   "route": "Via Matsumoto and Ōmiya, then the through Akita 'Komachi'→Kakunodate + a ~12-min taxi. ⚠ winter snow north of Morioka. Getting to Matsumoto from Suwa (inn car + the 24–25-min 'Azusa', then a self-handled change onto the onward train) costs one MORE transfer and ~20 min vs the Matsumoto counterpart — priced in here; the onward rail is identical and already researched."
   },
   {
    "from": "suwa",
@@ -6463,7 +6855,7 @@
     "awkward": 1,
     "drive": 1
    },
-   "route": "By car (~140 km): R218 west off the highlands (~2h), then R266/R57 via Uto–Misumi and the Five Bridges to Matsushima (~1h10), skirting central Kumamoto. Transit alt: 'Takachiho-gō' + 'Amakusa-gō' buses via Sakuramachi (~4.5–5h, timed around the 2/day constraint). Front-load the mountain half before dusk in January."
+   "route": "By car (~140 km): R218 west off the highlands (~2h), then R266/R57 via Uto–Misumi and the Five Bridges to Matsushima (~1h10), skirting central Kumamoto. Transit alt: 'Takachiho-gō' + 'Amakusa-gō' buses via Sakuramachi (~4.5–5h, timed around the 2/day constraint). Front-load the mountain half before dusk in winter."
   },
   {
    "from": "takachiho",
@@ -6475,7 +6867,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Ltd Exp 'Takachiho-gō' bus→Kumamoto (~2h45, only 2/day — plan the day around it), then 'Sakura'→Kagoshima-Chūō (~50 min). January ice can suspend the Aso-rim road."
+   "route": "Ltd Exp 'Takachiho-gō' bus→Kumamoto (~2h45, only 2/day — plan the day around it), then 'Sakura'→Kagoshima-Chūō (~50 min). winter ice can suspend the Aso-rim road."
   },
   {
    "from": "takachiho",
@@ -6514,7 +6906,7 @@
     "car": 1,
     "drive": 1
    },
-   "route": "By car ~85 km via R218 + the free E77 Kyushu-Chūō sections (open since Feb 2024): ~1h45 normal, budget 2h in January. R218 stays off the Aso rim (occasional chain regulation on the Kyushu-sanchi crossing; avoid the higher R325/Takamori route in ice). (Transit: 'Takachiho-gō' express bus→Sakuramachi BT ~2h45, only 2/day — reserve.)"
+   "route": "By car ~85 km via R218 + the free E77 Kyushu-Chūō sections (open since Feb 2024): ~1h45 normal, budget 2h in winter. R218 stays off the Aso rim (occasional chain regulation on the Kyushu-sanchi crossing; avoid the higher R325/Takamori route in ice). (Transit: 'Takachiho-gō' express bus→Sakuramachi BT ~2h45, only 2/day — reserve.)"
   },
   {
    "from": "takachiho",
@@ -6565,7 +6957,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "'Hida'→Toyama (~1h30), Hokuriku Shinkansen→Ōmiya (~1h55), 'Yamabiko'→Fukushima (~1h07), change to a 'Tsubasa' over the Itaya pass→Akayu (~52 min) + short taxi. ⚠ heavy January delay exposure on the Tsubasa."
+   "route": "'Hida'→Toyama (~1h30), Hokuriku Shinkansen→Ōmiya (~1h55), 'Yamabiko'→Fukushima (~1h07), change to a 'Tsubasa' over the Itaya pass→Akayu (~52 min) + short taxi. ⚠ heavy winter delay exposure on the Tsubasa."
   },
   {
    "from": "takayama",
@@ -6601,7 +6993,7 @@
     "car": 1,
     "awkward": 1
    },
-   "route": "Timetabled end-to-end, NOT a sum of ride times: Takayama 11:03 → Toyama 12:32 ('Hida' 3), wait 49 min → 'Hakutaka' 13:21 → Takasaki 15:02, wait 26 min → Toki 15:28 → Echigo-Yuzawa 15:57, then the ~30-min inn car — 16:27, so ~5h25. The ride time is only 3h45; the other 1h40 is the two connections, because only ~5 Hida run through to Toyama and the Kagayaki skips Takasaki. ⚠ A hired car is ~4h30 (Google) and beats transit outright on this crossing — worth pricing in January against the mountain-road risk."
+   "route": "Timetabled end-to-end, NOT a sum of ride times: Takayama 11:03 → Toyama 12:32 ('Hida' 3), wait 49 min → 'Hakutaka' 13:21 → Takasaki 15:02, wait 26 min → Toki 15:28 → Echigo-Yuzawa 15:57, then the ~30-min inn car — 16:27, so ~5h25. The ride time is only 3h45; the other 1h40 is the two connections, because only ~5 Hida run through to Toyama and the Kagayaki skips Takasaki. ⚠ A hired car is ~4h30 (Google) and beats transit outright on this crossing — worth pricing in winter against the mountain-road risk."
   },
   {
    "from": "takayama",
@@ -6613,7 +7005,7 @@
    "flags": {
     "car": 1
    },
-   "route": "JR Ltd Exp 'Hida' Takayama 11:03→Toyama 12:32 (1h29), cross to a through Hokuriku Shinkansen→Fukui (~50 min, frequent) — ~2h27 station-to-station — then a ~25-min cab straight to Eshikoto (Maps 22 min / 13.7 km). One change, at Toyama — no Echizen Railway. ⚠ hangs on the 11:03 Hida: only ~4 through-trains/day reach Toyama, and every other departure is the Takayama Line local (2h16–2h25 to Toyama alone). Miss it and the fallback is the Nohi bus Takayama→Kanazawa (~2h15) + Shinkansen Kanazawa→Fukui (~25 min), ~3.75h — the old authored value."
+   "route": "JR Ltd Exp 'Hida' Takayama 11:03→Toyama 12:32 (1h29), cross to a through Hokuriku Shinkansen→Fukui (~50 min, frequent) — ~2h27 station-to-station — then a ~25-min cab straight to Eshikoto (Maps 22 min / 13.7 km). One change, at Toyama — no Echizen Railway. ⚠ hangs on the 11:03 Hida: only ~4 through-trains/day reach Toyama, and every other departure is the Takayama Line local (2h16–2h25 to Toyama alone). Miss it and the fallback is the Nohi bus Takayama→Kanazawa (~2h15) + Shinkansen Kanazawa→Fukui (~25 min), ~3.75h."
   },
   {
    "from": "takayama",
@@ -6713,7 +7105,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "'Hida'→Toyama (~1h30), Hokuriku Shinkansen→Ōmiya (~1h55), then a through 'Tsubasa' Ōmiya→Kaminoyama-Onsen (one ride) + short taxi. ⚠ the Itaya-pass Tsubasa is the fragile leg in January."
+   "route": "'Hida'→Toyama (~1h30), Hokuriku Shinkansen→Ōmiya (~1h55), then a through 'Tsubasa' Ōmiya→Kaminoyama-Onsen (one ride) + short taxi. ⚠ the Itaya-pass Tsubasa is the fragile leg in winter."
   },
   {
    "from": "takayama",
@@ -6794,7 +7186,7 @@
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "JR Ltd Exp 'Hida' Takayama→Nagoya (~2h30; 10/day — hourly only ~11:30–16:30, with 2h gaps outside), ~15-min transfer to a Tōkaidō Shinkansen 'Nozomi'→Kyoto (34 min). Alt with NO change: Hida 36 departs Takayama 15:33 direct to Kyoto, arr 19:17. ⚠ The Takayama line is snow-exposed — JR Central posts 大雪 advisories most Januaries; keep same-day slack. (All-reserved Dec 25–Jan 5; mixed seating otherwise.) Equal-time alternative that dodges that exposure: the Nohi highway bus Takayama→Nagoya + the same Nozomi — Maps returns this chain, not the Hida, as its three fastest (3h25–3h33 station-to-station), so take whichever the weather favours."
+   "route": "JR Ltd Exp 'Hida' Takayama→Nagoya (~2h30; 10/day — hourly only ~11:30–16:30, with 2h gaps outside), ~15-min transfer to a Tōkaidō Shinkansen 'Nozomi'→Kyoto (34 min). Alt with NO change: Hida 36 departs Takayama 15:33 direct to Kyoto, arr 19:17. ⚠ The Takayama line is snow-exposed — JR Central posts 大雪 advisories most winters; keep same-day slack. (All-reserved Dec 25–Jan 5; mixed seating otherwise.) Equal-time alternative that dodges that exposure: the Nohi highway bus Takayama→Nagoya + the same Nozomi — Maps returns this chain, not the Hida, as its three fastest (3h25–3h33 station-to-station), so take whichever the weather favours."
   },
   {
    "from": "takayama",
@@ -6831,7 +7223,7 @@
    "flags": {
     "car": 1
    },
-   "route": "JR Ltd Exp 'Hida' Takayama 11:03→Toyama 12:32 (1h29), cross to a through Hokuriku Shinkansen→Awara-Onsen (51 min, hourly) — ~2h28 station-to-station — then the ~10-min Kofuyuden Beniya shuttle (or a ~20-min car out to Bouyourou on the Mikuni coast). One change at Toyama. ⚠ hangs on the 11:03 Hida: only ~4 through-trains/day reach Toyama, and every other departure is the Takayama Line local (2h16–2h25 to Toyama alone). Miss it and the fallback is the Nohi bus Takayama→Kanazawa (~2h15) + Shinkansen 'Tsurugi' Kanazawa→Awara-Onsen (~27 min), ~3.25h — the old authored value."
+   "route": "JR Ltd Exp 'Hida' Takayama 11:03→Toyama 12:32 (1h29), cross to a through Hokuriku Shinkansen→Awara-Onsen (51 min, hourly) — ~2h28 station-to-station — then the ~10-min Kofuyuden Beniya shuttle (or a ~20-min car out to Bouyourou on the Mikuni coast). One change at Toyama. ⚠ hangs on the 11:03 Hida: only ~4 through-trains/day reach Toyama, and every other departure is the Takayama Line local (2h16–2h25 to Toyama alone). Miss it and the fallback is the Nohi bus Takayama→Kanazawa (~2h15) + Shinkansen 'Tsurugi' Kanazawa→Awara-Onsen (~27 min), ~3.25h."
   },
   {
    "from": "takayama",
@@ -6841,7 +7233,7 @@
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "JR Ltd Exp 'Hida' Takayama→Nagoya, ~2h25 direct, 10 a day (hourly only ~11:30–16:30, 2h gaps outside), ¥5,610 unreserved / ¥6,140 reserved, + the 7-min walk from the inn/old town. ⚠ Snow-exposed — JR Central posts 大雪 advisories most Januaries, all-reserved Dec 25–Jan 5. Equal-time alternative when the line is under an advisory: the Nohi highway bus Takayama Nōhi BC→Meitetsu BC Nagoya, ~2h45, reserved."
+   "route": "JR Ltd Exp 'Hida' Takayama→Nagoya, ~2h25 direct, 10 a day (hourly only ~11:30–16:30, 2h gaps outside), ¥5,610 unreserved / ¥6,140 reserved, + the 7-min walk from the inn/old town. ⚠ Snow-exposed — JR Central posts 大雪 advisories most winters, all-reserved Dec 25–Jan 5. Equal-time alternative when the line is under an advisory: the Nohi highway bus Takayama Nōhi BC→Meitetsu BC Nagoya, ~2h45, reserved."
   },
   {
    "from": "takayama",
@@ -6877,7 +7269,7 @@
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "JR Ltd Exp 'Hida' Takayama→Nagoya (~2h25; 10/day, hourly only ~11:30–16:30, 2h gaps outside), ~20-min cross-platform transfer to a Tōkaidō Shinkansen 'Nozomi' Nagoya→Shin-Osaka (~50 min, frequent), then the Midōsuji subway Shin-Osaka→Umeda/Namba (~5–10 min) + the walk to the hotel. Two changes, at Nagoya and Shin-Osaka. ⚠ the Takayama Line is snow-exposed — JR Central posts 大雪 advisories most Januaries, and Dec 25–Jan 5 is all-reserved; keep same-day slack. Equal-time alternative that dodges the exposure: the Nohi highway bus Takayama→Nagoya + the same Nozomi. Sources: japan-guide Takayama access; JR Central Tōkaidō/Takayama Line timetables."
+   "route": "JR Ltd Exp 'Hida' Takayama→Nagoya (~2h25; 10/day, hourly only ~11:30–16:30, 2h gaps outside), ~20-min cross-platform transfer to a Tōkaidō Shinkansen 'Nozomi' Nagoya→Shin-Osaka (~50 min, frequent), then the Midōsuji subway Shin-Osaka→Umeda/Namba (~5–10 min) + the walk to the hotel. Two changes, at Nagoya and Shin-Osaka. ⚠ the Takayama Line is snow-exposed — JR Central posts 大雪 advisories most winters, and Dec 25–Jan 5 is all-reserved; keep same-day slack. Equal-time alternative that dodges the exposure: the Nohi highway bus Takayama→Nagoya + the same Nozomi. Sources: japan-guide Takayama access; JR Central Tōkaidō/Takayama Line timetables."
   },
   {
    "from": "takayama",
@@ -7013,7 +7405,7 @@
    "flags": {
     "car": 1
    },
-   "route": "JR Ltd Exp 'Hida' Takayama 11:03→Toyama 12:32 (1h29), cross to a through Hokuriku Shinkansen→Kaga-Onsen (43 min, hourly) — Maps times the pair at 2h21 station-to-station — then a ~25-min taxi up to Yamanaka Onsen (the inn can arrange). One change at Toyama. ⚠ hangs on the 11:03 Hida: only ~4 through-trains/day reach Toyama, and every other departure is the Takayama Line local (2h16–2h25 to Toyama alone). Miss it and the fallback is the Nohi bus Takayama→Kanazawa (~2h15) + the southbound leg, ~3.3h — which is what"
+   "route": "JR Ltd Exp 'Hida' Takayama 11:03→Toyama 12:32 (1h29), cross to a through Hokuriku Shinkansen→Kaga-Onsen (43 min, hourly) — Maps times the pair at 2h21 station-to-station — then a ~25-min taxi up to Yamanaka Onsen (the inn can arrange). One change at Toyama. ⚠ hangs on the 11:03 Hida: only ~4 through-trains/day reach Toyama, and every other departure is the Takayama Line local (2h16–2h25 to Toyama alone). Miss it and the fallback is the Nohi bus Takayama→Kanazawa (~2h15) + the southbound leg, ~3.3h"
   },
   {
    "from": "takayama",
@@ -7328,7 +7720,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Taxi to Jōmō-Kōgen, Jōetsu Shinkansen to Takasaki, 'Asama' to Nagano, change again for the 'Shinano' to Matsumoto + inn shuttle. Two self-changes (Takasaki, Nagano); allow slack at both in January."
+   "route": "Taxi to Jōmō-Kōgen, Jōetsu Shinkansen to Takasaki, 'Asama' to Nagano, change again for the 'Shinano' to Matsumoto + inn shuttle. Two self-changes (Takasaki, Nagano); allow slack at both in winter."
   },
   {
    "from": "tanigawa",
@@ -7484,7 +7876,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Tōhoku Shinkansen Tokyo→Kōriyama (~80 min; 'Yamabiko' stops, most 'Hayabusa' skip Kōriyama), change to the JR Ban'etsu-West line ~15 min to Bandai-Atami + short taxi (reserve the inn car). Inland Fukushima — periodic January snow, but the main line is reliable."
+   "route": "Tōhoku Shinkansen Tokyo→Kōriyama (~80 min; 'Yamabiko' stops, most 'Hayabusa' skip Kōriyama), change to the JR Ban'etsu-West line ~15 min to Bandai-Atami + short taxi (reserve the inn car). Inland Fukushima — periodic winter snow, but the main line is reliable."
   },
   {
    "from": "tokyo",
@@ -7538,7 +7930,7 @@
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "From Tokyo Stn/trunk: JR→Hamamatsuchō + Monorail, or Shinagawa + Keikyū (~25–30 min ride). ⚠ From a central HOTEL door add ~20–30 min (walk to the trunk) → 55–70 min real; taxi ~40–60 min/0 changes and the hotel-doorstep Airport Limousine (~70 min) are the luggage-friendly versions. Station-anchored here because via-Tokyo airport compositions reuse this tail."
+   "route": "From Tokyo Stn/trunk: JR→Hamamatsuchō + Monorail, or Shinagawa + Keikyū (~25–30 min ride). ⚠ From a central HOTEL door add ~20–30 min (walk to the trunk) → 55–70 min real; taxi ~40–60 min/0 changes and the hotel-doorstep Airport Limousine (~70 min) are the luggage-friendly versions.."
   },
   {
    "from": "tokyo",
@@ -7653,7 +8045,7 @@
   {
    "from": "tokyo",
    "to": "kirishima",
-   "hours": 4,
+   "hours": 5,
    "transfers": 2,
    "mode": "flight",
    "source": "researched",
@@ -7661,7 +8053,7 @@
     "flight": 1,
     "car": 1
    },
-   "route": "Fly to Myoken: ~90 min up front (hotel→HND + domestic check-in), HND→Kagoshima ~1h45 (~20+ daily), ~45 min on the back end (bags + the ¥450 Myōken route bus ~23 min or a pre-called taxi ~15 min — ⚠ the inn's shuttle-taxi was DISCONTINUED pre-Mar-2026 and called taxis need ~40-min lead, may be refused). 90+105+45 = ~4h door-to-door."
+   "route": "Fly to Myoken, door to door ~5h: ~90 min+ up front (hotel→HND + domestic check-in), HND→Kagoshima ~1h45–2h (~20+ daily), ~45 min on the back end with bags. Last mile from Kagoshima Airport: the inn-booked ordinary taxi ~15 min, ~¥4,500 a car (the inn's shuttle-taxi was abolished in March 2026; call 0995-77-2111 with the flight number, ~40 min lead, may be refused for lack of drivers), or the Iwasaki Myōken route bus ¥560, 27 min, only 3 airport departures a day (11:05 / 14:39 / 17:00) — m-ishiharaso.com/access, read. ~4h is the floor with a perfectly timed flight."
   },
   {
    "from": "tokyo",
@@ -7695,7 +8087,7 @@
    "flags": {
     "flight": 1
    },
-   "route": "Fly via Kumamoto: Tokyo→Haneda (~30 min), HND→Aso-Kumamoto (KMJ) ~2h, then the Sankō bus KMJ→Kurokawa Onsen (~1h50, ~5/day) + inn pickup from the bus stop. Closer than backtracking through Hakata's ~3h highway bus."
+   "route": "Fly via Kumamoto: Tokyo→Haneda (~30 min), HND→Aso-Kumamoto (KMJ) ~2h, then the Kyushu Ōdan bus KMJ→Kurokawa Onsen (~1h55, 3/day; sankobus.jp timetable, read Dec 2026) + inn pickup from the bus stop. Closer than backtracking through Hakata's ~3h highway bus."
   },
   {
    "from": "tokyo",
@@ -7763,7 +8155,7 @@
    "mode": "shinkansen",
    "source": "researched",
    "flags": {},
-   "route": "Tōkaidō 'Nozomi' Tokyo→Nagoya, ~1h35–1h40, every ~10 min ('Hikari' ~1h50; 'Kodama' ~2h50). Station-anchored like tokyo>kyoto — from a central hotel door add the walk to the trunk."
+   "route": "Tōkaidō 'Nozomi' Tokyo→Nagoya, ~1h35–1h40, every ~10 min ('Hikari' ~1h50; 'Kodama' ~2h50). from a central hotel door add the walk to the trunk."
   },
   {
    "from": "tokyo",
@@ -7805,7 +8197,7 @@
    "mode": "shinkansen",
    "source": "researched",
    "flags": {},
-   "route": "Akita Shinkansen 'Komachi' Tokyo→Tazawako ~2h50 (slower runs to 3h12), then the Ugo Kōtsū Nyūtō-line bus from Tazawako Station bay 1, 45-50 min to the Nyūtō Onsen-kyō stops, ~9-10 departures a day (¥800). The hourly headway means a 15-30 min wait, which is what makes it four hours door to door; a taxi is ~30 min / ~¥7,000. ⚠ January: the Komachi runs snow-prone single track past Morioka and the bus climbs a snow-walled mountain road. Tsuru-no-yu meets guests at the Alpa Komakusa stop by arrangement; Taenoyu runs no station shuttle."
+   "route": "Akita Shinkansen 'Komachi' Tokyo→Tazawako ~2h50 (slower runs to 3h12), then the Ugo Kōtsū Nyūtō-line bus from Tazawako Station bay 1, 45-50 min to the Nyūtō Onsen-kyō stops, ~9-10 departures a day (¥800). The hourly headway means a 15-30 min wait, which is what makes it four hours door to door; a taxi is ~30 min / ~¥7,000. ⚠ winter: the Komachi runs snow-prone single track past Morioka and the bus climbs a snow-walled mountain road. Tsuru-no-yu meets guests at the Alpa Komakusa stop by arrangement; Taenoyu runs no station shuttle."
   },
   {
    "from": "tokyo",
@@ -7903,7 +8295,7 @@
    "mode": "shinkansen",
    "source": "researched",
    "flags": {},
-   "route": "Tōhoku Shinkansen Tokyo→Fukushima (~90 min direct), then the ~25-min taxi to Tsuchiyu Onsen — the same taxi connector used on every other Fukushima-hub leg (tsuchiyu>akayu, tanigawa>tsuchiyu, etc). Skip the Fukushima Kōtsū public bus: it's sparse (a 2h15 midday gap) and was mistakenly used for this leg only, inflating it to 3.75h."
+   "route": "Tōhoku Shinkansen Tokyo→Fukushima (~90 min direct), then the ~25-min taxi to Tsuchiyu Onsen — the same taxi connector used on every other Fukushima-hub leg (tsuchiyu>akayu, tanigawa>tsuchiyu, etc). Skip the Fukushima Kōtsū public bus: it's sparse (a 2h15 midday gap)."
   },
   {
    "from": "tokyo",
@@ -7939,7 +8331,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Hokuriku Shinkansen direct Tokyo→Kaga-Onsen (~2h50, 'Kagayaki'/'Hakutaka' since 2024), then taxi up to Yamanaka Onsen (~25 min). No self-change."
+   "route": "Hokuriku Shinkansen direct Tokyo→Kaga-Onsen (~2h50 on the two 'Kagayaki' a day that stop there; otherwise 3h06–3h47 with a change at Kanazawa or Tsuruga), then taxi up to Yamanaka Onsen (~25 min). No self-change."
   },
   {
    "from": "tokyo",
@@ -7951,7 +8343,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Hokuriku Shinkansen direct Tokyo→Kaga-Onsen — 2h48 on the best pairing (Maps, single line, no self-change), then the Beniya shuttle ~15 min (call ahead; inbound window 14:20–18:00). ⚠ Kagayaki skips Kaga-Onsen since the 2024 Tsuruga extension, so it is the through-Hakutaka you want; earlier departures that miss it run 3h06–3h47 with a change at Kanazawa or Tsuruga."
+   "route": "Hokuriku Shinkansen direct Tokyo→Kaga-Onsen — 2h48 on the best pairing (Maps, single line, no self-change), then the Beniya shuttle ~15 min (call ahead; inbound window 14:20–18:00). ⚠ Only two Kagayaki a day each way stop at Kaga-Onsen (JR West timetable, Aug 2026); other departures run 3h06–3h47 with a change at Kanazawa or Tsuruga."
   },
   {
    "from": "tokyo",
@@ -7966,14 +8358,14 @@
   {
    "from": "tokyo",
    "to": "yufuin",
-   "hours": 4,
-   "transfers": 1,
+   "hours": 4.5,
+   "transfers": 2,
    "mode": "flight",
    "source": "researched",
    "flags": {
     "flight": 1
    },
-   "route": "Fly to Yufuin: Tokyo→Haneda (~30 min), HND→Oita (OIT) ~1h30 nonstop, then a pre-booked FIXED-FARE taxi straight to the inn (~55 min, ¥18,320 incl. tolls — Oita Taxi Assoc., say '定額で') — no bus-schedule or shuttle sync. (Budget alt: airport bus→Yufuin Stn ~55 min, 6/day, ¥1,550pp + the inn shuttle — Enowa's needs reserving ≥3 days ahead.) Far saner than the ~5h45 all-rail haul."
+   "route": "Door to door ~4½h, 2 changes: Tokyo→Haneda (~30 min), HND→Oita (OIT) ~1h30 nonstop, then a pre-booked FIXED-FARE taxi straight to the inn (52 min, ¥18,500 + ¥1,020 toll + ¥300 booking fee; the fixed fare is airport → Yufuin only; the other way is metered, ~56 min, ~¥21,200 with toll, estimate) — no bus-schedule or shuttle sync. (Budget alt: airport bus→Yufuin Stn ~55 min, 6/day, ¥1,550pp + the inn shuttle — Enowa's needs reserving ≥3 days ahead.) Far saner than the ~5h45 all-rail haul."
   },
   {
    "from": "tokyo",
@@ -8075,7 +8467,7 @@
    "flags": {
     "flight": 1
    },
-   "route": "Airport bus Toyama→TOY + TOY→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen→Kagoshima-Chūō + JR Nippō→Hayato + shuttle to Myoken (~2h45). ~6.5h."
+   "route": "Airport bus Toyama→TOY + TOY→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen→Kagoshima-Chūō + JR Nippō→Hayato + taxi to Myoken (~2h45). ~6.5h."
   },
   {
    "from": "toyama",
@@ -8184,7 +8576,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Taxi to Fukushima, Tōhoku Shinkansen one stop to Kōriyama, change to the Ban'etsu-West local west across the Aizu basin to Aizu-Wakamatsu + taxi. One change at Kōriyama. ⚠ the Ban'etsu-West run is snow-delay-prone in January."
+   "route": "Taxi to Fukushima, Tōhoku Shinkansen one stop to Kōriyama, change to the Ban'etsu-West local west across the Aizu basin to Aizu-Wakamatsu + taxi. One change at Kōriyama. ⚠ the Ban'etsu-West run is snow-delay-prone in winter."
   },
   {
    "from": "tsuchiyu",
@@ -8216,7 +8608,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Taxi to Fukushima, Tōhoku Shinkansen north to Kitakami, change to the Kitakami-line local up the Waga valley to Hottoyuda + inn shuttle. One change at Kitakami. ⚠ deep-snow country; the Kitakami-line thins out in January."
+   "route": "Taxi to Fukushima, Tōhoku Shinkansen north to Kitakami, change to the Kitakami-line local up the Waga valley to Hottoyuda + inn shuttle. One change at Kitakami. ⚠ deep-snow country; the Kitakami-line thins out in winter."
   },
   {
    "from": "tsuchiyu",
@@ -8323,7 +8715,7 @@
    "flags": {
     "car": 1
    },
-   "route": "~25-min taxi down to Fukushima, Tōhoku Shinkansen Fukushima→Ōmiya (~1h07), change to the Hokuriku Shinkansen Ōmiya→Nagano (~1h), then the inn's arranged car ~30–45 min up to Yamada Onsen. One change at Ōmiya (the clean Tōhoku↔Hokuriku interchange). ⚠ the mountain road to Yamada Onsen can be snowbound in January."
+   "route": "~25-min taxi down to Fukushima, Tōhoku Shinkansen Fukushima→Ōmiya (~1h07), change to the Hokuriku Shinkansen Ōmiya→Nagano (~1h), then the inn's arranged car ~30–45 min up to Yamada Onsen. One change at Ōmiya (the clean Tōhoku↔Hokuriku interchange). ⚠ the mountain road to Yamada Onsen can be snowbound in winter."
   },
   {
    "from": "unzen",
@@ -8373,7 +8765,7 @@
     "car": 1,
     "drive": 1
    },
-   "route": "Rental car ~47 km / ~1h15 (R57 down the mountain → Chijiwa → Isahaya → Nagasaki) — only the top ~10 km of the descent carries ice risk (owner: Unzen assumes a car, 2026-09-13). Without a car: Ken-ei bus Unzen→Nagasaki (~1h40), or back to Isahaya and Ltd Exp on."
+   "route": "Rental car ~47 km / ~1h15 (R57 down the mountain → Chijiwa → Isahaya → Nagasaki) — only the top ~10 km of the descent carries ice risk. Without a car: Ken-ei bus Unzen→Nagasaki (~1h40), or back to Isahaya and Ltd Exp on."
   },
   {
    "from": "unzen",
@@ -8465,7 +8857,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Nagano, Hokuriku to Ōmiya, then the through 'Tsubasa' to Akayu — one change, at Ōmiya. ⚠ the Tsubasa's January mountain crossing is the fragile stretch."
+   "route": "Inn car to Nagano, Hokuriku to Ōmiya, then the through 'Tsubasa' to Akayu — one change, at Ōmiya. ⚠ the Tsubasa's winter mountain crossing is the fragile stretch."
   },
   {
    "from": "yamadaonsen",
@@ -8491,7 +8883,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Nagano, Hokuriku Shinkansen→Ōmiya, 'Hayabusa'→Kitakami, then the Kitakami-line local→Hottoyuda + shuttle. ⚠ the deep-snow Kitakami branch is the January weak link."
+   "route": "Inn car to Nagano, Hokuriku Shinkansen→Ōmiya, 'Hayabusa'→Kitakami, then the Kitakami-line local→Hottoyuda + shuttle. ⚠ the deep-snow Kitakami branch is the winter weak link."
   },
   {
    "from": "yamadaonsen",
@@ -8517,7 +8909,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Nagano, Hokuriku to Ōmiya, then the through 'Komachi' to Kakunodate. Single change at Ōmiya; ⚠ the Komachi runs snow-country north of Morioka in January."
+   "route": "Inn car to Nagano, Hokuriku to Ōmiya, then the through 'Komachi' to Kakunodate. Single change at Ōmiya; ⚠ the Komachi runs snow-country north of Morioka in winter."
   },
   {
    "from": "yamadaonsen",
@@ -8567,7 +8959,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Inn car to Nagano, 'Asama' to Takasaki, Jōetsu Shinkansen to Echigo-Yuzawa, JR Jōetsu local to Muikamachi, then Hokuhoku to Matsudai + inn shuttle. Three self-changes ending on the single-track Hokuhoku — ⚠ fragile and slow in deep January snow."
+   "route": "Inn car to Nagano, 'Asama' to Takasaki, Jōetsu Shinkansen to Echigo-Yuzawa, JR Jōetsu local to Muikamachi, then Hokuhoku to Matsudai + inn shuttle. Three self-changes ending on the single-track Hokuhoku — ⚠ fragile and slow in deep winter snow."
   },
   {
    "from": "yamadaonsen",
@@ -8666,7 +9058,7 @@
    "flags": {
     "flight": 1
    },
-   "route": "~25-min taxi to Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen→Kagoshima-Chūō + JR Nippō→Hayato + shuttle to Myoken (~2h45). ~6.5h."
+   "route": "~25-min taxi to Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen→Kagoshima-Chūō + JR Nippō→Hayato + taxi to Myoken (~2h45). ~6.5h."
   },
   {
    "from": "yamanaka",
@@ -8695,12 +9087,12 @@
   {
    "from": "yamanaka",
    "to": "kyoto",
-   "hours": 1.6,
+   "hours": 2.2,
    "transfers": 1,
    "mode": "train",
    "source": "researched",
    "flags": {},
-   "route": "Kaga-Onsen→Tsuruga (~30 min), 'Thunderbird' Ltd Exp→Kyoto (~1h25)."
+   "route": "~25-min taxi down to Kaga-Onsen Stn (the inn can arrange), 'Tsurugi'→Tsuruga (~37 min), change (~10 min), 'Thunderbird' Ltd Exp→Kyoto (~55 min); 1h45–1h48 from Kaga-Onsen to Kyoto on most departures (Yahoo!路線情報, Dec 2026)."
   },
   {
    "from": "yamanaka",
@@ -8821,7 +9213,7 @@
    "flags": {
     "flight": 1
    },
-   "route": "~15-min taxi to Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen→Kagoshima-Chūō + JR Nippō→Hayato + shuttle to Myoken (~2h45). ~6.25h."
+   "route": "~15-min taxi to Komatsu + KMQ→Fukuoka (~1h40) into Hakata, then Kyushu Shinkansen→Kagoshima-Chūō + JR Nippō→Hayato + taxi to Myoken (~2h45). ~6.25h."
   },
   {
    "from": "yamashiro",
@@ -8917,7 +9309,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Nagaden to Nagano, Hokuriku Shinkansen→Ōmiya, 'Yamabiko'→Kōriyama, then the Ban'etsu-West line→Aizu-Wakamatsu + taxi. ⚠ the Nagaden mountain run and the Ban'etsu-West are both January snow legs."
+   "route": "Nagaden to Nagano, Hokuriku Shinkansen→Ōmiya, 'Yamabiko'→Kōriyama, then the Ban'etsu-West line→Aizu-Wakamatsu + taxi. ⚠ the Nagaden mountain run and the Ban'etsu-West are both winter snow legs."
   },
   {
    "from": "yudanaka",
@@ -8930,7 +9322,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Nagaden to Nagano, Hokuriku to Ōmiya, then the through 'Tsubasa' to Akayu. Changes at Nagano and Ōmiya; ⚠ January snow bites on the Nagaden mountain run and the Tsubasa crossing."
+   "route": "Nagaden to Nagano, Hokuriku to Ōmiya, then the through 'Tsubasa' to Akayu. Changes at Nagano and Ōmiya; ⚠ winter snow bites on the Nagaden mountain run and the Tsubasa crossing."
   },
   {
    "from": "yudanaka",
@@ -9018,7 +9410,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Nagaden to Nagano, Hokuriku to Ōmiya, then the through 'Komachi' to Kakunodate. Two changes (Nagano, Ōmiya); ⚠ long, and the Komachi north of Morioka is snow-exposed in January."
+   "route": "Nagaden to Nagano, Hokuriku to Ōmiya, then the through 'Komachi' to Kakunodate. Two changes (Nagano, Ōmiya); ⚠ long, and the Komachi north of Morioka is snow-exposed in winter."
   },
   {
    "from": "yudanaka",
@@ -9121,7 +9513,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Nagaden Ltd Exp down to Nagano, Hokuriku to Ōmiya, change to the Tōhoku line for Fukushima, taxi to Tsuchiyu. Two changes (Nagano, Ōmiya); ⚠ the mountain taxi is a January snow leg."
+   "route": "Nagaden Ltd Exp down to Nagano, Hokuriku to Ōmiya, change to the Tōhoku line for Fukushima, taxi to Tsuchiyu. Two changes (Nagano, Ōmiya); ⚠ the mountain taxi is a winter snow leg."
   },
   {
    "from": "yudanaka",
@@ -9133,7 +9525,7 @@
    "flags": {
     "car": 1
    },
-   "route": "Nagaden Yudanaka→Nagano (~45 min), then the inn's arranged car ~30–45 min out to Yamada Onsen — both sit in Nagano's hinterland, routed via the Nagano hub; no self-handled transfer. Snowy mountain roads in January."
+   "route": "Nagaden Yudanaka→Nagano (~45 min), then the inn's arranged car ~30–45 min out to Yamada Onsen — both sit in Nagano's hinterland, routed via the Nagano hub; no self-handled transfer. Snowy mountain roads in winter."
   },
   {
    "from": "yufuin",
@@ -9192,7 +9584,7 @@
     "car": 1,
     "drive": 1
    },
-   "route": "By car (~210 km, raw ~2h25 per NAVITIME; budget ~3h): Yufuin IC → Oita Expwy → Tosu JCT → Nagasaki Expwy → Nagasaki IC (~¥5,060). Budget 3h+ in January — the Yufuin IC–Hita IC stretch (~45 km) is an official winter-tire-regulation zone (last winter: 7 days of regulation, 2 of closure); past Hita it's plains, and the Nagasaki Expwy has no regulated section at all."
+   "route": "By car (~210 km, raw ~2h25 per NAVITIME; budget ~3h): Yufuin IC → Oita Expwy → Tosu JCT → Nagasaki Expwy → Nagasaki IC (~¥5,060). Budget 3h+ in winter — the Yufuin IC–Hita IC stretch (~45 km) is an official winter-tire-regulation zone (last winter: 7 days of regulation, 2 of closure); past Hita it's plains, and the Nagasaki Expwy has no regulated section at all."
   },
   {
    "from": "yufuin",
@@ -9202,7 +9594,7 @@
    "mode": "bus",
    "source": "researched",
    "flags": {},
-   "route": "Airport bus Yufuin Station→Oita Airport (~55 min; the inn shuttle reaches the station)."
+   "route": "Airport bus Yufuin Station Bus Centre→Ōita Airport, nonstop by expressway, 55 min, ¥2,000, no reservation; 5 a day (09:45, 11:30, 13:40, 15:50, 17:30 — Ōita Kōtsū open data valid from 1 Dec 2026). Fixed-fare taxi Ōita Airport→Yufuin only ~52 min, ¥18,500 + ¥1,020 toll (+¥300 if booked by phone/app); Yufuin→airport is metered, ~56 min (58.2 km), ~¥21,200 with toll (Ōita tariff estimate)."
   },
   {
    "from": "yufuin",
@@ -9217,7 +9609,7 @@
     "drive": 1,
     "ice": 1
    },
-   "route": "By car (~105 km): Yamanami Highway over the Makinoto Pass (1,330 m) past Kurokawa and the Aso rim, then R325/R218 — budget 3h in January. ⚠ The pass gets real snow/ice closures: studless tires, check regulations morning-of; low-road fallback via Taketa/R57 (+~30 min). (Transit is a full day, ~6.5h via Kumamoto — this leg is why the car exists.)"
+   "route": "By car (~105 km): Yamanami Highway over the Makinoto Pass (1,330 m) past Kurokawa and the Aso rim, then R325/R218 — budget 3h in winter. ⚠ The pass gets real snow/ice closures: studless tires, check regulations morning-of; low-road fallback via Taketa/R57 (+~30 min). (Transit is a full day, ~6.5h via Kumamoto.)"
   },
   {
    "from": "yufuin",
@@ -9326,7 +9718,7 @@
     "car": 1,
     "awkward": 1
    },
-   "route": "'Odoriko'→Tokyo (~70 min), Chūō line→Ōtsuki (~75 min), Fujikyū→Kawaguchiko (~50 min) + taxi. Two changes. (The 'Fuji Excursion' departs Shinjuku only — using it from here means a third change crossing town; the seasonal Gotemba shortcut is January-dormant.)"
+   "route": "'Odoriko'→Tokyo (~70 min), Chūō line→Ōtsuki (~75 min), Fujikyū→Kawaguchiko (~50 min) + taxi. Two changes. (The 'Fuji Excursion' departs Shinjuku only — using it from here means a third change crossing town; the seasonal Gotemba shortcut is winter-dormant.)"
   },
   {
    "from": "yugawara",
@@ -9425,7 +9817,7 @@
     "awkward": 1,
     "car": 1
    },
-   "route": "Yunoyama Line→Kintetsu-Yokkaichi (~25–30 min), Ltd Exp→Nagoya (~30 min), Shinkansen→Kyoto (~35 min), then the Ltd Exp 'Hashidate' Kyoto→Amino (~2h30) + inn shuttle. ⚠ the Tango north-coast leg carries January snow risk."
+   "route": "Yunoyama Line→Kintetsu-Yokkaichi (~25–30 min), Ltd Exp→Nagoya (~30 min), Shinkansen→Kyoto (~35 min), then the Ltd Exp 'Hashidate' Kyoto→Amino (~2h30) + inn shuttle. ⚠ the Tango north-coast leg carries winter snow risk."
   },
   {
    "from": "yunoyama",
@@ -9474,7 +9866,7 @@
    "flags": {
     "awkward": 1
    },
-   "route": "Yunoyama Line→Kintetsu-Yokkaichi (~25–30 min), Ltd Exp→Nagoya (~30 min), Shinkansen→Shin-Osaka (~50 min), then the Ltd Exp 'Kounotori' Osaka→Kinosaki-Onsen (~2h40) + 5-min walk. ⚠ the San'in leg is snow-prone in January."
+   "route": "Yunoyama Line→Kintetsu-Yokkaichi (~25–30 min), Ltd Exp→Nagoya (~30 min), Shinkansen→Shin-Osaka (~50 min), then the Ltd Exp 'Kounotori' Osaka→Kinosaki-Onsen (~2h40) + 5-min walk. ⚠ the San'in leg is snow-prone in winter."
   },
   {
    "from": "yunoyama",

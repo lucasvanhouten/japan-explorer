@@ -1,18 +1,18 @@
 # Where to stay — Hiroshima
 
-*Japan Trip Kit · open this file only when **Hiroshima** is on the plan. It is an INDEX, not a table: the inns you can reach from here and this place's hotels. The full row for any inn is in the master table in `stages/4-where-to-stay.md`, which you should have read first.*
+*Japan Trip Kit · open this file only when **Hiroshima** is on the plan. It is an INDEX, not a table: the inns you can reach from here and this place's hotels. The full row for any inn is in `data/inns.md`; with Node.js, `stays <place>` prints the rows with their write-ups. Read `stages/4-where-to-stay.md` first.*
 
 **Every band here needs confirming for your dates.** Inn rates were researched for January; hotel rates are three-night stays for two, taxes included, checked across February, May and October. Japanese holidays run well above them: **11 February** (National Foundation Day), **Golden Week**, **Obon** and the **autumn-colour weekends**. One room can differ by a third between a Tuesday and a Saturday. **Off those months, read an inn band as a floor:** blossom and autumn colour run a third higher, high summer and the rainy season lower, and the property's own page for the actual dates is the only quote.
 
 ## The inns — 10 within reach
 
 - `kinsuikan` · Kinsuikan · A 8.1 · bath no · $470–830 · [book on Ikyu](https://www.ikyu.com/en-us/00001261/) · 1h/1 from Hiroshima
-- `ryokan-nishiyama` · Ryokan Nishiyama · B 7.6 · bath unstated · $540–650 · [book on Ikyu](https://www.ikyu.com/en-us/00003049/) · 1h/1 from Hiroshima
+- `ryokan-nishiyama` · Ryokan Nishiyama · B 7.6 · bath no · $540–650 · [book on Ikyu](https://www.ikyu.com/en-us/00003049/) · 1h/1 from Hiroshima
 - `migiwatei-ochi-kochi` · Migiwatei Ochi Kochi · A 8.5 · bath yes · $470–800 · [book on Ikyu](https://www.ikyu.com/en-us/00001673/) · 1h10/1 from Hiroshima
 - `hiiragiya` · Hiiragiya editor's pick · A 8.7 · bath no · ask · 1h55/0 from Hiroshima
 - `hotel-ridge` · Hotel Ridge · A 8.3 · bath no · ask · [book on Ikyu](https://www.ikyu.com/en-us/00001682/) · no researched leg from this file's cities — look it up live
 - `kohanyu` · Kohanyu · A 8.3 · bath yes · $800–1700 · [book on Ikyu](https://www.ikyu.com/en-us/00002663/) · no researched leg from this file's cities — look it up live
-- `minamikan` · Minamikan · A 8.3 · bath yes · ask · no researched leg from this file's cities — look it up live
+- `minamikan` · Minamikan · A 8.3 · bath some · ask · no researched leg from this file's cities — look it up live
 - `yado-shiontei` · Yado Shiontei · A 8.0 · bath yes · ask · no researched leg from this file's cities — look it up live
 - `hotel-iyaonsen` · Hotel Iyaonsen · B 7.9 · bath some · ask · no researched leg from this file's cities — look it up live
 - `bettei-oborozukiyo` · Bettei Oborozukiyo · B 7.8 · bath yes · ask · no researched leg from this file's cities — look it up live
@@ -31,7 +31,7 @@
 
 ---
 
-**How to read the index.** Each line is `slug · name · tier score · in-room bath · price band · the Ikyu booking link where the kit has one · the researched time and number of changes from this file's gateway city`, written `2h15/1 from Tokyo` — two and a quarter hours, one change. **The full record — the link, the hook, the fits tags, every city that reaches it — is one row of the master inn table in `stages/4-where-to-stay.md`. Look the slug up there; do not re-research it.** A page for any slug is also at `https://ryokancatalog.com/inn/<slug>`.
+**How to read the index.** Each line is `slug · name · tier score · in-room bath · price band · the Ikyu booking link where the kit has one · the researched time and number of changes from this file's gateway city`, written `2h15/1 from Tokyo` — two and a quarter hours, one change. **The full record — the link, the hook, the fits tags, every city that reaches it — is one row of the master inn table in `data/inns.md`. Look the slug up there; do not re-research it.** A page for any slug is also at `https://ryokancatalog.com/inn/<slug>`.
 
 Tier: **S** ≥ 9 · **A** ≥ 8 · **B** ≥ 7; `—` means nobody has written the inn up in English. Nothing below 7.5 is on this list. Bath: **yes** every room · **some** certain rooms · **no** · **unstated** ask the inn. Price bands are US dollars for two with both meals (`ask` = quotes on request) for an inn, room only for a hotel — not comparable as printed. A row marked **editor's pick** is kept whatever the sort would do with it. **Every time here was looked up in a real timetable**; a journey that is not here is a gap to look up live and label an estimate. Where a line says `changes to confirm`, the hours were researched and the number of changes was not.
 

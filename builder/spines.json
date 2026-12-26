@@ -55,7 +55,7 @@
    "id": "s1",
    "name": "The Classic",
    "blurb": "Tokyo, Kyoto or Osaka, a ryokan or two.",
-   "for": "A first trip.",
+   "for": "A first trip: temples, a hot-spring inn and the big cities.",
    "rank": {
     "first": 1,
     "repeat": 9
@@ -197,7 +197,7 @@
      "default": 1,
      "on_at": 13,
      "question": "A night at Nara?",
-     "desc": "A night among the temples and the deer park, after Kyoto.",
+     "desc": "A night among the temples and the deer park.",
      "no": "Nara as a day trip instead.",
      "stops": [
       "nara"
@@ -225,13 +225,13 @@
        "kind": "inn",
        "default": 0,
        "question": "A ryokan near Mount Fuji on the way west?",
-       "desc": "Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way west.",
+       "desc": "Hakone or Izu: two hours from Tokyo, on the way west.",
        "no": "Straight through to Kansai.",
        "stops": [
         "hakone"
        ],
        "question_rev": "A ryokan near Mount Fuji on the way east?",
-       "desc_rev": "Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way east.",
+       "desc_rev": "Hakone or Izu: two hours from Tokyo, on the way east.",
        "no_rev": "Straight through to Tokyo."
       }
      ]
@@ -252,13 +252,13 @@
      },
      {
       "label": "Sansō Amanosato, below Kōyasan",
-      "desc": "An eight-room auberge in the Wakayama hills below Kōyasan, booked for its French-Japanese dinner — the FlyerTalk author left calling it one of the best culinary destinations anywhere, and stays through 2025 say the kitchen is still there. A last night built around one dinner, then home.",
+      "desc": "An eight-room inn in the hills below Kōyasan, booked for its French-Japanese dinner. A last night built around one meal, then home.",
       "stops": [
        "katsuragi"
       ],
       "out": "KIX",
       "label_rev": "Sansō Amanosato, below Kōyasan",
-      "desc_rev": "The first night: an eight-room auberge below Kōyasan whose French-Japanese dinner is one of the best culinary destinations anywhere, then Kansai."
+      "desc_rev": "The first night: an eight-room inn below Kōyasan, booked for its French-Japanese dinner, then Kansai."
      },
      {
       "label": "Kinosaki",
@@ -266,7 +266,7 @@
       "stops": [
        "kinosaki"
       ],
-      "out": "ITM",
+      "out": "KIX",
       "label_rev": "Kinosaki",
       "desc_rev": "The Japan Sea hot-spring town of old inns and public baths."
      },
@@ -389,7 +389,7 @@
      "at": "after",
      "default": 1,
      "question": "A night at Nara?",
-     "desc": "A night among the temples and the deer park, after Kyoto.",
+     "desc": "A night among the temples and the deer park.",
      "no": "Nara as a day trip instead.",
      "stops": [
       "nara"
@@ -464,7 +464,7 @@
        "kind": "inn",
        "default": 1,
        "question": "A ryokan in the Kaga towns after Kanazawa?",
-       "desc": "The hot-spring towns an hour down the coast from Kanazawa.",
+       "desc": "The hot-spring towns just down the coast from Kanazawa.",
        "no": "Straight on from Kanazawa.",
        "stops": [
         "yamashiro"
@@ -503,14 +503,14 @@
      },
      {
       "label": "Sansō Amanosato, below Kōyasan",
-      "desc": "An eight-room auberge in the Wakayama hills below Kōyasan, booked for its French-Japanese dinner — the FlyerTalk author left calling it one of the best culinary destinations anywhere, and stays through 2025 say the kitchen is still there. A last night built around one dinner, then home.",
+      "desc": "An eight-room inn in the hills below Kōyasan, booked for its French-Japanese dinner. A last night built around one meal, then home.",
       "place": "after kyoto|osaka",
       "stops": [
        "katsuragi"
       ],
       "out": "KIX",
       "label_rev": "Sansō Amanosato, below Kōyasan",
-      "desc_rev": "The first night: an eight-room auberge below Kōyasan whose French-Japanese dinner is one of the best culinary destinations anywhere, then Kansai."
+      "desc_rev": "The first night: an eight-room inn below Kōyasan, booked for its French-Japanese dinner, then Kansai."
      },
      {
       "label": "Kinosaki",
@@ -519,13 +519,13 @@
        "kinosaki"
       ],
       "place": "after kyoto|osaka",
-      "out": "ITM",
+      "out": "KIX",
       "label_rev": "Kinosaki",
       "desc_rev": "The Japan Sea hot-spring town of old inns and public baths."
      },
      {
       "label": "Back to Tokyo, a Fuji ryokan on the way",
-      "desc": "Hakone, the Fuji lakes or Izu on the road back, then the last nights in Tokyo.",
+      "desc": "Hakone or Izu on the road back, then the last nights in Tokyo.",
       "place": "after kyoto|osaka",
       "stops": [
        "hakone",
@@ -533,7 +533,7 @@
       ],
       "out": "HND",
       "label_rev": "Tokyo and a Fuji inn at the start",
-      "desc_rev": "The first nights in Tokyo, then Hakone, the Fuji lakes or Izu.",
+      "desc_rev": "The first nights in Tokyo, then Hakone or Izu.",
       "not_with": [
        "hakone",
        "osaka@last"
@@ -543,7 +543,7 @@
      },
      {
       "label": "A Fuji ryokan, then fly home from Haneda",
-      "desc": "Hakone, the Fuji lakes or Izu as the last night, then the airport; no more Tokyo.",
+      "desc": "Hakone or Izu as the last night, then the airport; no more Tokyo.",
       "place": "after kyoto|osaka",
       "stops": [
        "hakone"
@@ -582,7 +582,7 @@
    "id": "s3",
    "name": "Stretched West",
    "blurb": "Tokyo, Kyoto or Osaka, Hiroshima, one to three ryokan.",
-   "for": "A first trip with two weeks or more.",
+   "for": "A longer first trip, out to the Inland Sea.",
    "rank": {
     "first": 3,
     "repeat": 8
@@ -741,13 +741,13 @@
        "kind": "inn",
        "default": 0,
        "question": "A ryokan near Mount Fuji on the way west?",
-       "desc": "Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way west.",
+       "desc": "Hakone or Izu: two hours from Tokyo, on the way west.",
        "no": "Straight through to Kansai.",
        "stops": [
         "hakone"
        ],
        "question_rev": "A ryokan near Mount Fuji on the way east?",
-       "desc_rev": "Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way east.",
+       "desc_rev": "Hakone or Izu: two hours from Tokyo, on the way east.",
        "no_rev": "Straight through to Tokyo."
       }
      ]
@@ -773,7 +773,8 @@
         "tomonoura"
        ],
        "not_with": [
-        "osaka"
+        "osaka",
+        "naoshima"
        ],
        "why_not": "from Osaka the tables reach Tomonoura only back through Kyoto; from Kyoto it is on the way"
       },
@@ -782,10 +783,13 @@
        "kind": "inn",
        "default": 1,
        "question": "A night on Naoshima, the art island?",
-       "desc": "The art island, reached by ferry from Okayama (no kit write-up — book Benesse House direct).",
+       "desc": "An island of art museums, reached by ferry. Book Benesse House direct.",
        "no": "Straight through to Hiroshima.",
        "stops": [
         "naoshima"
+       ],
+       "not_with": [
+        "tomonoura"
        ]
       }
      ]
@@ -821,7 +825,7 @@
    "id": "s4",
    "name": "Snow Country",
    "blurb": "Tokyo and the north, then Kanazawa and onward.",
-   "for": "Winter: snow country and the northern hot-spring towns.",
+   "for": "Winter: two snow-country inns, then Kanazawa and Kyoto.",
    "rank": {
     "first": 4,
     "repeat": 2
@@ -940,7 +944,7 @@
      "at": "after",
      "default": 1,
      "question": "A night at Nara?",
-     "desc": "A night among the temples and the deer park, after Kyoto.",
+     "desc": "A night among the temples and the deer park.",
      "no": "Nara as a day trip instead.",
      "stops": [
       "nara"
@@ -966,6 +970,7 @@
        "key": "snow",
        "kind": "inn",
        "default": 0,
+       "keep": true,
        "question": "Two nights in snow country on the way?",
        "desc": "Two valley ryokan on the bullet train north of Tokyo.",
        "no": "No snow-country nights.",
@@ -1030,14 +1035,14 @@
      },
      {
       "label": "Sansō Amanosato, below Kōyasan",
-      "desc": "An eight-room auberge in the Wakayama hills below Kōyasan, booked for its French-Japanese dinner — the FlyerTalk author left calling it one of the best culinary destinations anywhere, and stays through 2025 say the kitchen is still there. A last night built around one dinner, then home.",
+      "desc": "An eight-room inn in the hills below Kōyasan, booked for its French-Japanese dinner. A last night built around one meal, then home.",
       "place": "after kyoto|osaka",
       "stops": [
        "katsuragi"
       ],
       "out": "KIX",
       "label_rev": "Sansō Amanosato, below Kōyasan",
-      "desc_rev": "The first night: an eight-room auberge below Kōyasan whose French-Japanese dinner is one of the best culinary destinations anywhere, then Kansai."
+      "desc_rev": "The first night: an eight-room inn below Kōyasan, booked for its French-Japanese dinner, then Kansai."
      },
      {
       "label": "Kinosaki",
@@ -1046,7 +1051,7 @@
        "kinosaki"
       ],
       "place": "after kyoto|osaka",
-      "out": "ITM",
+      "out": "KIX",
       "label_rev": "Kinosaki",
       "desc_rev": "The Japan Sea hot-spring town of old inns and public baths."
      }
@@ -1188,13 +1193,13 @@
      "at": "after",
      "default": 1,
      "question": "A ryokan at Unzen after Nagasaki?",
-     "desc": "The volcano town east of Nagasaki: a hire car at the airport, an hour out.",
+     "desc": "The volcano town east of Nagasaki, reached by hire car from the airport.",
      "no": "Nagasaki, then home.",
      "stops": [
       "unzen"
      ],
      "question_rev": "A ryokan at Unzen before Nagasaki?",
-     "desc_rev": "The volcano town east of Nagasaki: fly in, hire a car, an hour out.",
+     "desc_rev": "The volcano town east of Nagasaki: fly in and hire a car.",
      "no_rev": "Straight to Nagasaki."
     }
    ],
@@ -1368,13 +1373,13 @@
       },
       {
        "label": "Yufuin and Beppu",
-       "desc": "The valley town, then the steaming coast an hour down the hill.",
+       "desc": "Yufuin under its mountain, then Beppu, a steaming hot-spring coast an hour down the hill.",
        "cities": [
         "yufuin",
         "beppu"
        ],
        "label_rev": "Beppu and Yufuin",
-       "desc_rev": "The steaming coast, then the valley town an hour up the hill."
+       "desc_rev": "Beppu, a steaming hot-spring coast, then Yufuin under its mountain, an hour up the hill."
       }
      ]
     }
@@ -1488,13 +1493,13 @@
        "kind": "inn",
        "default": 1,
        "question": "A gorge ryokan at Amagase on the way to the east?",
-       "desc": "A night in the river gorge on the way, so the east is two nights.",
+       "desc": "An inn night in a river gorge on the way.",
        "no": "Straight on to the east.",
        "stops": [
         "hita"
        ],
        "question_rev": "A gorge ryokan at Amagase on the way south?",
-       "desc_rev": "A night in the river gorge on the way back, so the east is two nights rather than one.",
+       "desc_rev": "An inn night in a river gorge on the way back.",
        "no_rev": "Straight on south.",
        "not_with": [
         "beppu"
@@ -1534,7 +1539,7 @@
    "id": "s7",
    "name": "Kyushu North & East",
    "blurb": "Tokyo and Kyushu, the west coast and the volcanic middle.",
-   "for": "Kyushu on a shorter trip, either way round.",
+   "for": "Kyushu's west coast and its volcanic middle, either way round.",
    "rank": {
     "first": 9,
     "repeat": 6
@@ -1642,13 +1647,13 @@
       },
       {
        "label": "Yufuin and Beppu",
-       "desc": "The valley town, then the steaming coast an hour down the hill.",
+       "desc": "Yufuin under its mountain, then Beppu, a steaming hot-spring coast an hour down the hill.",
        "cities": [
         "yufuin",
         "beppu"
        ],
        "label_rev": "Beppu and Yufuin",
-       "desc_rev": "The steaming coast, then the valley town an hour up the hill."
+       "desc_rev": "Beppu, a steaming hot-spring coast, then Yufuin under its mountain, an hour up the hill."
       }
      ]
     }
@@ -1701,13 +1706,13 @@
      "at": "before",
      "default": 1,
      "question": "A ryokan at Unzen before Nagasaki?",
-     "desc": "The volcano town east of Nagasaki: fly in, hire a car, an hour out.",
+     "desc": "The volcano town east of Nagasaki: fly in and hire a car.",
      "no": "Straight to Nagasaki.",
      "stops": [
       "unzen"
      ],
      "question_rev": "A ryokan at Unzen after Nagasaki?",
-     "desc_rev": "The volcano town east of Nagasaki: a hire car, an hour out, the airport on the way back.",
+     "desc_rev": "The volcano town east of Nagasaki: a hire car, with the airport on the way back.",
      "no_rev": "Nagasaki, then home."
     },
     {
@@ -1766,13 +1771,13 @@
        "kind": "inn",
        "default": 0,
        "question": "A gorge ryokan at Amagase before the east?",
-       "desc": "A night in the river gorge on the way, so the east is two nights.",
+       "desc": "An inn night in a river gorge on the way.",
        "no": "One night in the east.",
        "stops": [
         "hita"
        ],
        "question_rev": "A gorge ryokan at Amagase after the east?",
-       "desc_rev": "A night in the river gorge on the way back, so the east is two nights rather than one."
+       "desc_rev": "An inn night in a river gorge on the way back."
       }
      ]
     },
@@ -2021,13 +2026,13 @@
        "kind": "inn",
        "default": 0,
        "question": "A ryokan near Mount Fuji on the way west?",
-       "desc": "Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way west.",
+       "desc": "Hakone or Izu: two hours from Tokyo, on the way west.",
        "no": "Straight through to Kansai.",
        "stops": [
         "hakone"
        ],
        "question_rev": "A ryokan near Mount Fuji on the way east?",
-       "desc_rev": "Hakone, the Fuji lakes or Izu: two hours from Tokyo, on the way east.",
+       "desc_rev": "Hakone or Izu: two hours from Tokyo, on the way east.",
        "no_rev": "Straight through to Tokyo."
       }
      ]
@@ -2053,7 +2058,8 @@
         "tomonoura"
        ],
        "not_with": [
-        "osaka"
+        "osaka",
+        "naoshima"
        ],
        "why_not": "from Osaka the tables reach Tomonoura only back through Kyoto; from Kyoto it is on the way"
       },
@@ -2062,10 +2068,13 @@
        "kind": "inn",
        "default": 1,
        "question": "A night on Naoshima, the art island?",
-       "desc": "The art island, reached by ferry from Okayama (no kit write-up — book Benesse House direct).",
+       "desc": "An island of art museums, reached by ferry. Book Benesse House direct.",
        "no": "Straight through to Hiroshima.",
        "stops": [
         "naoshima"
+       ],
+       "not_with": [
+        "tomonoura"
        ]
       }
      ]
@@ -2086,14 +2095,14 @@
      },
      {
       "label": "The hot-spring east",
-      "desc": "Two ryokan nights, Amagase then Yufuin, out through Ōita.",
+      "desc": "Two ryokan nights: Amagase in its river gorge, then Yufuin under its mountain.",
       "stops": [
        "hita",
        "yufuin"
       ],
       "out": "OIT",
       "label_rev": "The hot-spring east",
-      "desc_rev": "Two ryokan nights first, Yufuin then Amagase, in through Ōita."
+      "desc_rev": "Two ryokan nights first: Yufuin under its mountain, then Amagase in its river gorge."
      },
      {
       "label": "Takeo and Nagasaki",
@@ -2123,7 +2132,7 @@
    "id": "s9",
    "name": "Hokkaido",
    "blurb": "The northern island in snow, a flight each way.",
-   "for": "The northern island in snow. The kit is thin here.",
+   "for": "The northern island after a stay in Tokyo: open country, seafood and winter snow.",
    "rank": {
     "first": 6,
     "repeat": 7
@@ -2239,13 +2248,13 @@
      "at": "before",
      "default": 1,
      "question": "A hot-spring night at Noboribetsu straight off the plane?",
-     "desc": "The island's big sulphur hot-spring town, an hour and a quarter from the airport.",
+     "desc": "The island's big sulphur hot-spring town, a bus ride from the airport.",
      "no": "Straight into Sapporo.",
      "stops": [
       "noboribetsu"
      ],
      "question_rev": "A hot-spring night at Noboribetsu before the flight home?",
-     "desc_rev": "The island's big sulphur hot-spring town, an hour and a quarter from the airport."
+     "desc_rev": "The island's big sulphur hot-spring town, a bus ride from the airport."
     }
    ],
    "legs": [],

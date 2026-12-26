@@ -4,5 +4,5 @@
 
 | Inn | Where | Region | Tier | Score | Food | Bath | Svc | Room | Place | Rooms | In-room onsen | Ikyu /5 | slug |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Satoumitei Kinparo Hontei | Oarai, Ibaraki |  | C | 6.5 | 3.5 | 3 | 3 | 3.5 | 4 | 8 | No |  | satoumitei-kinparo-hontei |
-| C'est La Vie | northern Saitama, Saitama |  | — | unscored |  |  |  |  |  |  |  | 5 | c-est-la-vie |
+| Satoumitei Kinparo Hontei | Oarai, Ibaraki | Kanto | C | 6.5 | 3.5 | 3 | 3 | 3.5 | 4 | 8 | No |  | satoumitei-kinparo-hontei |
+| C'est La Vie | northern Saitama, Saitama | Kanto | — | unscored |  |  |  |  |  |  |  | 5 | c-est-la-vie |

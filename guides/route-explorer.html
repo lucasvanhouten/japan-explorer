@@ -3,158 +3,159 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Route Explorer</title>
 <style>
-:root{--land:#dfddd4;--landline:#c4c1b5;--paper:#ecebe6;--panel:#f4f3ef;--inset:#e7e5de;--ink:#19191a;--prose:#3f3d37;--ink2:#4f4d46;--dim:#66645c;--hair:#d6d3c9;--hair2:#c4c1b5;--verm:#c33a1f;--vermsoft:#f7e3dd;--dc:#1a4a80;--dcsoft:#dfe7f0;--warn:#8a5a10;--warnsoft:#f1e6cf;
+:root{--band:#5b1a2b;--sea:#4a1220;--land:#b06a79;--landline:#d3a0ab;--rt:#fff;--ry:#8f2a45;--ct:#14181f;--tw:#8a909b;--paper:#fff;--panel:#fff;--inset:#f3f4f6;--ink:#14181f;--prose:#2c323b;--ink2:#4d535e;--dim:#59616d;--hair:#e1e4e8;--hair2:#c4c9d0;--warn:#b3261e;
  --sans:"Helvetica Neue",Helvetica,Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
  --jp:"Hiragino Mincho ProN","Yu Mincho",serif}
-:root[data-theme="dark"]{--land:#2a2a2e;--landline:#4d4d55;--paper:#171718;--panel:#202023;--inset:#1c1c1f;--ink:#ecebe4;--prose:#d3d0c6;--ink2:#adaaa1;--dim:#8e8c84;--hair:#313136;--hair2:#4a4a52;--verm:#ef6a48;--vermsoft:#3b241f;--dc:#7fabe0;--dcsoft:#1d2733;--warn:#e0af57;--warnsoft:#33291a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--band:#3d101c;--sea:#34101a;--land:#955464;--landline:#b9808f;--rt:#fff;--ry:#e08aa0;--ct:#f0f0f2;--tw:#8a909b;--paper:#15161a;--panel:#1b1d21;--inset:#24262c;--ink:#f0f0f2;--prose:#d6d8dd;--ink2:#b3b7c0;--dim:#9a9fa9;--hair:#2f323a;--hair2:#4b505a;--warn:#ff9d8f;color-scheme:dark}}
+:root[data-theme="dark"]{--band:#3d101c;--sea:#34101a;--land:#955464;--landline:#b9808f;--rt:#fff;--ry:#e08aa0;--ct:#f0f0f2;--tw:#8a909b;--paper:#15161a;--panel:#1b1d21;--inset:#24262c;--ink:#f0f0f2;--prose:#d6d8dd;--ink2:#b3b7c0;--dim:#9a9fa9;--hair:#2f323a;--hair2:#4b505a;--warn:#ff9d8f;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--prose);font-family:var(--sans);font-size:.9rem;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
 .wrap{max-width:66rem;margin:0 auto;padding:1.5rem 1.4rem 4rem}
-h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 .7rem}
-h1 .jp{font-family:var(--jp);font-weight:400;color:var(--verm);margin-right:.5rem}
-.lede{max-width:68ch;margin:0 0 1.4rem;color:var(--ink2)}
-.prompt{font-size:.86rem;color:var(--ink2);margin:.2rem 0 1rem}.prompt b{color:var(--ink)}
-/* tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
-.tab{font:inherit;font-family:var(--sans);font-size:.78rem;font-weight:700;color:var(--ink2);background:transparent;border:1px solid var(--hair2);border-radius:3px;padding:.32rem .68rem;cursor:pointer;transition:color .12s,border-color .12s,background .12s}
-.tab:hover{border-color:var(--ink);color:var(--ink)}
-.tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.tab.more{font-weight:600;color:var(--dim);border-style:dashed}
-.tab:focus-visible,.act:focus-visible,.seg button:focus-visible,.nn button:focus-visible,.sub:focus-visible,.row.ghost:focus-visible,g.opt:focus-visible,.copy:focus-visible{outline:2px solid var(--dc);outline-offset:2px}
+.top{background:var(--band);padding:1.1rem 0}
+h1{font-size:1.5rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#fff;max-width:66rem;margin:0 auto;padding:0 1.4rem}
+
+.prompt{font-size:.875rem;color:var(--ink2);margin:.2rem 0 1rem}.prompt b{color:var(--ink)}
+/* the route on screen, and the list it is chosen from */
+.pick{margin:0 0 .9rem}
+.pickb{font:inherit;color:var(--ink2);text-align:left;width:100%;display:flex;align-items:baseline;gap:.2rem .8rem;background:var(--panel);border:1px solid var(--hair2);border-radius:4px;padding:.6rem .8rem;cursor:pointer}
+.pickb b{color:var(--ink);font-size:1.05rem;letter-spacing:-.01em;white-space:nowrap}.pickb .pl{flex:1;min-width:0;font-size:.875rem}
+.pickb .chg{font-size:.875rem;font-weight:700;color:var(--ink);white-space:nowrap}.pickb .chg::after{content:"";display:inline-block;width:.36rem;height:.36rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.2rem) rotate(45deg);margin-left:.45rem}
+.pickb.up .chg::after{transform:translateY(0) rotate(225deg)}.pickb:hover{border-color:var(--ink)}
+.pickb.alone{width:auto;background:none;border-color:transparent;padding:.35rem 0}.tab{font:inherit;font-size:.875rem;line-height:1.4;color:var(--ink2);text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.tab b{color:var(--ink);font-size:.92rem}.tab .pl{color:var(--prose)}
+.tab:focus-visible,.pickb:focus-visible,.act:focus-visible,.nn button:focus-visible,.row.ghost:focus-visible,.copy:focus-visible{outline:2px solid var(--ry);outline-offset:2px}
+.cmp .tab:focus-visible{outline-offset:-3px}
 /* the small-caps label voice, used by the bar and the tags */
-.pfl,.kindtag,.rk,.act,.fixed,.nn .u,.stat .flag{font-family:var(--mono);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.act,.nn .u{font-weight:700}
 .warnb{color:var(--warn)}
-/* segmented + checkbox controls */
-.seg{display:inline-flex;border:1px solid var(--hair2);border-radius:3px;overflow:hidden;vertical-align:middle}
-.seg button{font:inherit;font-family:var(--sans);font-size:.74rem;font-weight:700;padding:.26rem .6rem;border:0;background:transparent;color:var(--ink2);cursor:pointer}
-.seg button+button{border-left:1px solid var(--hair2)}
-.seg button.on{background:var(--ink);color:var(--paper)}
-.seg button:disabled{opacity:.45;cursor:default}
-.sub{font:inherit;font-size:.78rem;font-weight:700;color:var(--ink);background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
-.sub i{width:.85rem;height:.85rem;border:2px solid var(--hair2);border-radius:3px;background:transparent;position:relative;flex:none}
-.sub:hover i{border-color:var(--ink)}
-.sub.on i{background:var(--dc);border-color:var(--dc)}
-.sub.on i::after{content:"";position:absolute;left:.18rem;top:-.02rem;width:.24rem;height:.44rem;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.sub:disabled{cursor:default;opacity:.5}
-.ni{display:none}
 /* map */
-svg.jm{width:100%;height:auto;display:block;background:transparent}
+svg.jm{width:100%;height:auto;display:block;background:var(--sea);border-radius:4px}
 svg.jm .land{fill:var(--land);stroke:var(--landline);stroke-width:1;vector-effect:non-scaling-stroke}
-svg.jm .rt{fill:none;stroke:var(--verm);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-svg.jm .rt.f{stroke-dasharray:4 3}
-svg.jm .dot{stroke:var(--paper);stroke-width:1.5;vector-effect:non-scaling-stroke}
-svg.jm circle.off{fill:var(--paper);stroke:var(--ink2);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:2 1.5}
-svg.jm text{font-family:var(--mono);font-weight:700;font-size:calc(var(--fs,4) * 1px);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:calc(var(--fs,4) * .22px);stroke-linejoin:round;text-transform:none}
+svg.jm .rt{fill:none;stroke:var(--rt);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+svg.jm .rt.f{stroke-dasharray:4 4;stroke-width:2;opacity:.75}
+svg.jm .dot{stroke:var(--sea);stroke-width:1.5;vector-effect:non-scaling-stroke}
+svg.jm circle.dot:not([fill]){fill:var(--rt)}
+/* the names sit in white boxes in both themes: the map is dark red either way */
+svg.jm{--paper:#fff;--ink:#14181f;--ink2:#4d535e;--hair2:#c4c9d0}
+svg.jm circle.off{fill:var(--land);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+svg.jm text{font-family:var(--sans);font-weight:700;font-size:calc(var(--fs,4) * 1px);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:calc(var(--fs,4) * .22px);stroke-linejoin:round;text-transform:none}
 svg.jm text.off{fill:var(--ink2)}
-svg.jm line.ld{stroke:var(--hair2);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.jm line.ld{stroke:#fff;stroke-width:1.25;vector-effect:non-scaling-stroke}
 svg.jm rect.pill{fill:var(--paper);stroke:var(--hair2);vector-effect:non-scaling-stroke;stroke-width:1}
 svg.jm circle.hit{fill:transparent;stroke:none;pointer-events:all}
-svg.jm g.opt{cursor:pointer}
+svg.jm g.opt{cursor:pointer;outline:none}
+svg.jm g.opt:focus-visible rect.pill{stroke:var(--ink);stroke-width:3}
 svg.jm g.opt:hover rect.pill{stroke:var(--ink)}
 svg.jm g.opt:hover text{fill:var(--ink)}
-svg.jm g.opt:hover circle{stroke:var(--ink)}
-svg.jm g.dis{opacity:.6}
 svg.jm tspan.x{font-weight:800}
 /* give this to your assistant */
-.give{margin:1.2rem 0 0;border-top:1px solid var(--hair);padding-top:.9rem}
-.give>b{color:var(--ink);font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.cbox{display:flex;gap:.5rem;align-items:stretch;margin:.5rem 0 0}
-.cbox code{flex:1;min-width:0;font-family:var(--mono);font-size:.74rem;color:var(--ink);background:var(--inset);border:1px solid var(--hair2);border-radius:3px;padding:.45rem .55rem;word-break:break-word;user-select:all}
-.give p{margin:.5rem 0 0;font-size:.78rem;color:var(--ink2);max-width:70ch}
-.plan{font-size:.8rem;color:var(--ink2);margin:.4rem 0 0;font-variant-numeric:tabular-nums}
-.plan b{color:var(--ink);font-weight:700}.plan .s{color:var(--dim);padding:0 .4rem}
-.copy{font:inherit;font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--hair2);border-radius:3px;background:transparent;color:var(--ink);padding:.25rem .6rem;cursor:pointer;white-space:nowrap}
-.copy:hover{border-color:var(--ink)}
+.give{margin:1.4rem 0 0;border-top:1px solid var(--hair);padding-top:1rem}
+.give h2{color:var(--ink);font-size:1.05rem;letter-spacing:-.01em;margin:0}
+.plan{font-size:.88rem;color:var(--ink2);margin:.3rem 0 .8rem;font-variant-numeric:tabular-nums}
+.plan b{color:var(--ink);font-weight:700}.np{white-space:nowrap}.plan .s{color:var(--dim);padding:0 .4rem}
+.copy{font:inherit;font-size:.92rem;font-weight:700;border:0;border-radius:4px;background:var(--ink);color:var(--paper);padding:.6rem 1.1rem;cursor:pointer}
+.copy:hover{opacity:.85}
+.give p{margin:.6rem 0 0;font-size:.875rem;color:var(--ink2);max-width:70ch}
+.give textarea{width:100%;margin:.6rem 0 0;font:inherit;font-size:.875rem;color:var(--ink);background:var(--inset);border:1px solid var(--hair2);border-radius:3px;padding:.6rem;outline-color:var(--ry)}
+/* what the trip comes to: always in view, with the way back beside it */
+.sum{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--hair2);display:flex;align-items:center;flex-wrap:wrap;gap:.1rem 1.4rem;padding:.55rem 0;margin:0 0 .9rem;color:var(--ink)}
+.sum .fig{font-size:.95rem;white-space:nowrap;display:inline-flex;align-items:center;gap:.45rem}.sum .fig b{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.sum .note{flex:1;min-width:0;margin:0;font-size:.875rem;line-height:1.35;color:var(--ink2)}.sum .note .off{color:var(--warn);font-weight:700}
+.sum .fig small{font-size:.875rem;color:var(--ink2)}
+.sum .again{display:flex;gap:.5rem;margin:0}
+.nn.tgt{background:none;border:0;padding:0;gap:.45rem}.nn.tgt .n{font:inherit;font-family:var(--sans);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;width:auto;min-width:1.75rem;text-align:center}
+.nn.tgt button{border:1px solid var(--hair2);background:var(--panel)}
 /* preferences strip — labelled fields, no separators */
-.pfl{font-size:.6rem;color:var(--dim);display:block;margin:0 0 .3rem}
-.pfv{display:flex;align-items:center;min-height:1.7rem;font-size:.82rem;font-weight:700;color:var(--ink)}
-/* a figure is never set in sans: the two counted values take the face the stepper's own figure is set in */
-.pfv.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.pfv b{font-weight:700}
-.pfc{display:block;font-size:.72rem;color:var(--dim);margin:.25rem 0 0}
-.pfv.over,.pfc.over{color:var(--verm)}
-.pfv.under,.pfc.under{color:var(--warn)}
-/* summary */
-.sum{display:grid;grid-template-columns:10rem auto;gap:0 1.6rem;font-variant-numeric:tabular-nums}
-.stat{display:grid;grid-template-columns:auto auto;grid-template-rows:auto 1.15em;column-gap:.4rem;align-items:baseline;justify-content:start}
-.stat b{color:var(--ink);font-size:1.3rem;font-weight:800;line-height:1.1;font-family:var(--mono)}
-.stat .u{color:var(--ink2);font-size:.8rem}
-.stat .flag{grid-column:1/-1;font-size:.64rem}
-.stat.over b,.stat.over .flag{color:var(--verm)}
-.stat.under b,.stat.under .flag{color:var(--warn)}
+.pf{display:flex;align-items:center;gap:.5rem}.pfl{font-size:.875rem;color:var(--ink2)}
+.pfv{display:flex;align-items:center;font-size:.875rem;font-weight:700;color:var(--ink)}
 .pairF{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .itin{display:flex;flex-direction:column;min-width:0}
 .row .gl{color:var(--dim);font-size:.72rem}
-.kindtag{font-size:.6rem;color:var(--dim);flex:none}
-.rk{font-size:.62rem}
+.kindtag{font-size:.875rem;font-weight:700;color:var(--dim);flex:none}
+.rk{font-size:.875rem;font-weight:600}
 
 /* ── C · compact but clear ─────────────────────────────────────────────
    Tighter than A, a colour rail per kind, the stepper as one pill. */
 .core{background:transparent;border:0;padding:0;margin:0 0 1rem}
-.chat{background:var(--inset);border:1px solid var(--hair);border-radius:6px;padding:.75rem .9rem .85rem;margin:0 0 1rem}
-.pft{font-family:var(--mono);font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 .6rem}
-.pfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.85rem 1.8rem}
+.chat{margin:0 0 1rem}
+.fold{display:none}
 .tl{background:transparent;border:0;padding:0}
-.itin{gap:.18rem}
+.itin{gap:1px}
 /* the rail: one line down the left that joins the solid rows and the leg lines between them, so the eye can run
    the route from arrival to departure. The rows paint over it in their own kind colour; the dashed options are
-   indented clear of it, so it passes beside them without picking them up (owner, 2026-09-12) */
+   indented clear of it, so it passes beside them without picking them up */
 .itin{position:relative}
 .itin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hair2);border-radius:2px}
-.row{position:relative;display:grid;grid-template-columns:2rem minmax(0,1fr) auto 8rem 5.8rem;gap:0 .6rem;align-items:center;
- padding:.68rem .75rem;background:var(--panel);border:0;border-left:4px solid var(--dc);border-radius:0 4px 4px 0}
-.row.i{border-left-color:var(--verm)}
-.row.s{border-left-color:var(--warn)}
-.row .no{font-family:var(--mono);font-size:.72rem;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
+.row{position:relative;display:grid;box-shadow:0 1px 0 var(--hair);grid-template-columns:2rem minmax(0,1fr) auto 9.4rem 6.4rem;gap:0 .7rem;align-items:center;
+ padding:.68rem .75rem;background:var(--panel);border:0;border-left:4px solid var(--ct);border-radius:0}
+.row.i{border-left-color:var(--ry)}
+.row.s{border-left-color:var(--tw)}
+.row .no{font-size:.875rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
 .row .nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:.05rem .5rem;min-width:0}
-.row .nmt{font-size:.94rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);flex:none}
-.row.c .kindtag{color:var(--dc)}.row.i .kindtag{color:var(--verm)}.row.s .kindtag{color:var(--warn)}
+.row .nmt{font-size:1.02rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);flex:none}
+.row.c .kindtag{color:var(--ct)}.row.i .kindtag{color:var(--ry)}.row.s .kindtag{color:var(--ink2)}
 /* on the route: the line gets a second line of its own, the full width up to the controls. Not yet on it: one line,
    cut with an ellipsis — the two states should never weigh the same */
-.row .d{flex:1 0 100%;font-size:.76rem;line-height:1.45;color:var(--ink2);margin:.14rem 0 0}
-.row .rk{color:var(--verm);white-space:nowrap;text-align:right}
+.row .d{flex:1 0 100%;font-size:.875rem;line-height:1.45;color:var(--ink2);margin:.14rem 0 0}
+.row .rk{color:var(--ink2);white-space:nowrap;text-align:right}
 .row .rk::before{content:"\2605  ";font-size:.7rem}
 .row .rk.grp::before,.row .rk.range::before,.row .rk:empty::before{content:none}
 .row .rk.range{color:var(--warn)}.row .rk.grp{color:var(--dim)}
 .row .nn{justify-self:end}
 .row .ax{display:flex;justify-content:flex-end;align-items:center}
 /* the stepper is one pill: two keys and the count inside a single rounded field */
-.nn{display:inline-flex;align-items:center;gap:.3rem;font-family:var(--mono);font-variant-numeric:tabular-nums;
+.nn{display:inline-flex;align-items:center;gap:.25rem;font-variant-numeric:tabular-nums;
  border:1px solid var(--hair2);border-radius:2px;padding:.12rem .3rem;background:var(--inset)}
-.nn button{font:inherit;font-family:var(--mono);font-size:.82rem;font-weight:800;width:1.3rem;height:1.3rem;padding:0;line-height:1;border:0;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}
+.nn button{font:inherit;font-size:1.05rem;font-weight:700;width:1.8rem;height:1.8rem;padding:0;line-height:1;border:0;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}
 .nn button:hover:enabled{background:var(--ink);color:var(--paper)}
 .nn button:disabled{opacity:.3;cursor:default}
-.nn .n{font-size:.84rem;font-weight:800;color:var(--ink);width:1.1rem;text-align:right}
-.nn .u{font-size:.58rem;color:var(--dim);width:2.9rem}
-.nn.ghostn{background:transparent;border-style:dashed}
-.nn.ghostn button{visibility:hidden}
-.nn.ghostn .n{color:var(--ink2)}
-.nn.ghostn:empty{border:0}
-.act{font-family:var(--mono);font-size:.61rem;border:1px solid var(--hair2);border-radius:2px;background:transparent;color:var(--ink);padding:.28rem 0;width:5.8rem;text-align:center;line-height:1.2;white-space:nowrap;cursor:pointer;display:inline-block}
+.nn .n{font-size:.95rem;font-weight:800;color:var(--ink);width:1.25rem;text-align:right}
+.nn .u{font-size:.875rem;font-weight:400;color:var(--ink2);width:2.7rem}
+/* the nights an option would bring: said, not a control */
+.gn{justify-self:end;font-size:.875rem;color:var(--ink2);white-space:nowrap;padding-right:2.35rem}
+.act{font-size:.875rem;font-family:inherit;border:1px solid var(--hair2);border-radius:3px;background:transparent;color:var(--ink);padding:.32rem 0;width:6.4rem;text-align:center;line-height:1.2;white-space:nowrap;cursor:pointer;display:inline-block}
 .act:hover{border-color:var(--ink)}
-.act.add{border-style:dashed;color:var(--ink2)}
+.act.add{border-color:var(--ink);color:var(--ink)}
 .row.ghost:hover .act.add,.act.add:hover{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.fixed{font-size:.61rem;color:var(--dim);width:5.8rem;text-align:center;line-height:1.3;display:inline-block}
+.fixed{font-size:.875rem;color:var(--ink2);width:6.4rem;text-align:right;line-height:1.3;display:inline-block}
 /* the flight home, the one line the list still keeps between rows */
-.legrow{display:flex;align-items:center;flex-wrap:wrap;gap:0 .4rem;padding:.3rem 0 .3rem 2.6rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.03em;color:var(--ink2)}
+.legrow .t{display:inline-block}.legrow{padding:.5rem 0 .3rem 3.7rem;font-size:.875rem;color:var(--ink2)}
+.again .act{width:auto;padding-left:.7rem;padding-right:.7rem}
+.act:disabled{opacity:.4;cursor:default}.act:disabled:hover{border-color:var(--hair2)}
+.row .stay{flex:none;font-size:.875rem;line-height:1.45;color:var(--ink2)}
+.row a.stay{text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:2px}
+.row a.stay:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.times{margin:0;padding:.1rem 0 0 3.7rem;font-size:.875rem;color:var(--ink2);max-width:75ch}
+/* two or three routes side by side */
+.cmp{border-collapse:collapse;width:100%;margin:0 0 .5rem;font-variant-numeric:tabular-nums;font-size:.92rem;color:var(--ink2)}
+.cmp th,.cmp td{padding:.55rem .8rem;text-align:right;vertical-align:top;border-bottom:1px solid var(--hair);font-weight:400}
+.cmp td{color:var(--ink);font-weight:700;white-space:nowrap}.cmp td.bf{font-weight:400;text-align:left;white-space:normal;font-size:.875rem;color:var(--prose);width:26%}
+.cmp td small{display:block;font-size:.875rem;font-weight:400;color:var(--ink2)}.cmp thead th{font-size:.875rem;color:var(--ink2);padding-bottom:.3rem}.cmp th:first-child,.cmp th.bf{text-align:left}
+.cmp tbody tr{position:relative}.cmp .tab::after{content:"";position:absolute;inset:0}.cmp .tab b,.cmp .tab .pl{display:block}.cmp .fr{display:none;color:var(--ink2)}.cmp tbody tr:not(.on):hover{background:var(--inset)}
+.cmp .tab b i{font-style:normal;font-weight:400;font-size:.875rem;color:var(--ink2);margin-left:.5rem;white-space:nowrap}
+/* every route at the same length: the line above says it once */
+.cmp.same thead th:nth-child(3),.cmp.same tbody td:nth-child(3){display:none}
+.cmp .go{width:1.6rem;padding-left:0;vertical-align:middle}.cmp .go i{display:inline-block;width:.5rem;height:.5rem;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.pick h2{font-size:1.05rem;margin:0}.pick h2+p{margin:.15rem 0 .5rem;font-size:.92rem;color:var(--ink2)}
+.cmp tr.on{background:var(--panel);box-shadow:inset 4px 0 0 var(--ink)}
 .legrow b{color:var(--ink);font-weight:800}
 .legrow .ap{color:var(--dim)}
 /* the transit rides on the line of the stop it delivers you to, in the mono the leg row used: a hairline sets it off
-   from the name and kind, then the hours in ink so the figure is what the eye lands on (owner, 2026-09-12) */
-.row .legin{font-family:var(--mono);font-size:.66rem;letter-spacing:.03em;color:var(--ink2);white-space:nowrap;flex:none}
+   from the name and kind, then the hours in ink so the figure is what the eye lands on */
+.row .legin{font-size:.875rem;color:var(--ink2);flex:0 1 auto;min-width:0}
 .row .legin::before{content:"";display:inline-block;width:1px;height:14px;background:var(--hair2);vertical-align:-2px;margin:0 1rem 0 .5rem}
 .row .legin b{color:var(--ink);font-weight:800}
 .row .legin.q b{color:var(--warn)}
 /* dashed rows: the rail goes hollow and the fill goes, but the type holds its contrast */
 /* hanging off the rail, not standing on it: indented clear of the line, and carrying about seven-tenths of a solid
    row's vertical padding so a run of options never outweighs the stops between them */
-.row.ghost{cursor:pointer;margin-left:1.4rem;padding-top:.48rem;padding-bottom:.48rem;background:transparent;border-left:4px dashed var(--hair2);box-shadow:inset 0 0 0 1px var(--hair);border-radius:0 4px 4px 0}
+.row.ghost{cursor:pointer;margin-left:1.4rem;padding-top:.48rem;padding-bottom:.48rem;background:transparent;border-left:4px dashed var(--hair2);border-radius:0}
 .row.ghost .no{color:var(--dim)}
-.row.ghost .nmt{font-size:.88rem;font-weight:600;color:var(--ink2)}
+.row.ghost .nmt{font-size:.95rem;font-weight:600;color:var(--ink2)}
 .row.ghost .kindtag{color:var(--dim)}
 /* not yet on the route: name, kind and the line are one flowing block — the line starts on the name's own line and
-   wraps under it when it runs out of width. It is never cut (owner, 2026-09-12) */
+   wraps under it when it runs out of width. It is never cut */
 .row.ghost .nm{display:block}
 .row.ghost .nmt,.row.ghost .kindtag,.row.ghost .d{display:inline}
 .row.ghost .nmt{margin-right:.34rem}
@@ -162,66 +163,78 @@ svg.jm tspan.x{font-weight:800}
 .row.ghost .gl{margin-right:.34rem}
 .row.ghost .d{margin:0;color:var(--ink2)}
 .row.ghost:hover .nmt{color:var(--ink)}
-.row.ghost.c:hover{border-left-color:var(--dc)}
-.row.ghost.i:hover{border-left-color:var(--verm)}
-.row.ghost.s:hover{border-left-color:var(--warn)}
-.row.ghost.dis{cursor:default}
-.row.ghost.dis .nmt{color:var(--dim)}
+.row.ghost.c:hover{border-left-color:var(--ct)}
+.row.ghost.i:hover{border-left-color:var(--ry)}
+.row.ghost.s:hover{border-left-color:var(--tw)}
 
 @media (max-width:700px){
- .wrap{padding:1.4rem .8rem 3rem}
- .pfs{grid-template-columns:minmax(0,1fr)!important}
- .sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 .7rem}
- .stat b{font-size:1.05rem}
- .nn button{width:2.4rem;height:2.4rem;font-size:1rem}
- .nn{gap:.35rem}
- .act,.fixed{min-height:2.2rem;display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:4.8rem;padding-left:.55rem;padding-right:.55rem}
- .row{grid-template-columns:1.6rem minmax(0,1fr) auto!important;grid-template-rows:auto auto auto;row-gap:.35rem;column-gap:.55rem;align-items:start;min-height:0}
- .row .nm{grid-column:2/-1;grid-row:1}
- .row .rk{grid-column:2/-1;grid-row:2;align-self:center;text-align:left!important;width:auto!important}
- .row .nn{grid-column:2;grid-row:3;justify-self:start;align-self:center;width:auto!important}
- .row .ax{grid-column:3;grid-row:3;justify-self:end;align-self:center;width:auto!important}
- .nn .u{width:auto;order:2;margin-right:.25rem}
- .nn .n{order:1}
- .nn button{order:3}
- .nn.ghostn button{display:none}
- .legrow{padding-left:1.6rem}
+ .wrap{padding:1rem .8rem 3rem}h1{padding:0 .8rem}
+ .row{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto;row-gap:.45rem;column-gap:.55rem;align-items:start;min-height:0}
+ .row .no{display:none}.row .nm{grid-column:1/-1;grid-row:1}
+ .row .rk{grid-column:1/-1;grid-row:2;align-self:center;text-align:left!important}.row .rk:empty{display:none}
+ .row .nn,.row .gn{grid-column:1;grid-row:3;justify-self:start;align-self:center;padding-right:0}
+ .row .ax{grid-column:2;grid-row:3;justify-self:end;align-self:center}
+ .itin+.times{padding-left:1rem}
+ .act{display:inline-flex;align-items:center;justify-content:center}
+ .legrow{padding-left:1rem}
  /* too narrow for both: the transit drops to its own line under the name and the hairline goes with it */
  .row .legin{flex:1 0 100%;white-space:normal;margin-top:.1rem}
  .row .legin::before{display:none}
- .row.ghost{margin-left:.9rem}
+ .row.ghost{margin-left:.9rem}.row.ghost .d{display:block;margin-top:.14rem}
+ .pickb{flex-wrap:wrap}.pickb b{flex:1}.pickb .pl{order:3;flex:1 0 100%}
+ .sum{gap:0 .9rem;padding:.35rem 0 0}.sum .fig+.fig{margin-left:auto}.sum .fig+.fig{flex-wrap:wrap;justify-content:flex-end;max-width:9.5rem;gap:0 .35rem}.sum .fig small{flex:1 0 100%;text-align:right;margin-top:-.2rem}.sum .note{flex:1 0 60%;padding:.4rem 0 .5rem;box-sizing:border-box;align-content:center;min-height:calc(2.7*.875rem + .9rem)}.sum [data-again]{display:none}.sum .act{border:0;width:auto;padding:0 0 0 .8rem;text-decoration:underline;text-underline-offset:3px;font-size:.92rem}
+ .cmp th,.cmp td{padding:.55rem .25rem}.cmp .go{width:.9rem;padding-right:.1rem}.cmp .tab{overflow-wrap:anywhere}.cmp th:first-child{padding-left:.7rem}.cmp .bf{display:none}.cmp .fr{display:block}
+ .phoneagain{display:inline-flex!important}
 }
+.act.phoneagain{display:none;width:auto;padding:.32rem .8rem;margin:.6rem 0 0}
 
 /* ---- the preferences row: one line of identically formatted fields ---- */
-.pfs{display:flex!important;flex-wrap:wrap;align-items:flex-start;grid-template-columns:none!important}
-.pf{min-width:0}
+.pfs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.6rem}
+.pf{min-width:0}.air{display:flex;gap:.5rem 1.6rem}
 .pfv{white-space:nowrap}
-.nn.tgt{padding-top:0}
 /* a field whose value is a choice: set in the same type as every other value, square, no browser chrome —
    the caret is the affordance, and it is the only thing that marks it as one */
 .pfsel{position:relative;display:inline-flex;align-items:center}
-.pfsel select{font:inherit;font-family:var(--sans);font-size:.82rem;font-weight:700;line-height:1.4;color:var(--ink);
- background:var(--panel);border:1px solid var(--hair2);border-radius:2px;padding:.16rem 1.4rem .16rem .42rem;
+.pfsel select{font:inherit;font-family:var(--sans);font-size:.875rem;font-weight:700;line-height:1.4;color:var(--ink);
+ background:var(--panel);border:1px solid var(--hair2);border-radius:3px;padding:.3rem 1.6rem .3rem .55rem;
  -webkit-appearance:none;appearance:none;cursor:pointer;max-width:100%}
+.pfsel select[data-ap]{width:14.4rem;text-overflow:ellipsis}
 .pfsel select:hover{border-color:var(--ink)}
-.pfsel select:focus-visible{outline:2px solid var(--dc);outline-offset:2px}
+.pfsel select:focus-visible{outline:2px solid var(--ry);outline-offset:2px}
 .pfsel::after{content:"";position:absolute;right:.5rem;top:50%;width:.32rem;height:.32rem;
  border:solid var(--ink2);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-@media (max-width:600px){.pfs{flex-direction:column;align-items:stretch}}
+/* phone: the flights and the start are one line of words until they are wanted */
+@media (max-width:700px){.fold{display:flex;width:100%;font:inherit;font-size:.875rem;line-height:1.35;color:var(--ink2);text-align:left;align-items:center;background:none;border:0;padding:0;cursor:pointer}.fold span{flex:1}.fold b{color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-left:.8rem}
+ .pfs{display:none}.open .pfs{display:grid;gap:.55rem;margin-top:.5rem}.air{display:grid;gap:.55rem}.pf{display:grid;grid-template-columns:4.6rem minmax(0,1fr)}.pfsel,.pfsel select{width:100%!important}}
+/* the line between a name and its time goes when the two no longer share a line */
+@media (min-width:701px) and (max-width:900px){.sum .note:not(.cnt){order:9;flex:1 0 100%;padding:.2rem 0 0}.sum .again{margin-left:auto}}
+@media (max-width:900px){.row .legin{flex:1 0 100%}.row .legin::before{display:none}}
+/* a tablet is pressed with a finger too */
+@media (pointer:coarse){.row a.stay{display:inline-block;padding:.8rem 0}.tab,.pickb,.copy,.act,.pfsel select{min-height:44px}.nn button{width:44px;height:44px}.act{display:inline-flex;align-items:center;justify-content:center}.row{grid-template-columns:2rem minmax(0,1fr) auto 10.8rem 6.4rem}}
+/* a finger needs 44px: every control on a phone is at least that tall */
+@media (max-width:360px){.sum{column-gap:.4rem}.sum .fig{gap:.25rem}.sum .nn.tgt{gap:0}.sum .fig b,.nn.tgt .n{font-size:1.3rem}.nn button{width:44px}.nn .u{width:2.4rem}.act{width:5.4rem}.sum .fig+.fig:has(small){flex:1 0 100%;max-width:none;margin:.3rem 0 0;justify-content:flex-start}.sum .fig:has(small) small{flex:none;margin:0}}
+@media (max-width:700px){
+ .tab,.pickb,.copy,.act,.fold,.pfsel select{min-height:44px}
+ .nn button{width:44px;height:44px}.nn:not(.tgt){padding:0}.sum .nn.tgt{gap:.2rem}
+ .copy{width:100%}
+ .pfsel select{font-size:1rem}
+ .row .stay{flex:1 0 100%;padding:.7rem 0;margin:-.3rem 0 -.45rem}
+}
 </style>
+<header class="top"><h1>Route Explorer</h1></header>
 <div class="wrap">
-<h1><span class="jp">幹線</span>Route Explorer</h1>
 <div id="app"></div>
 </div>
 <script src="route-explorer-data.js"></script>
 <script>
-const C={tokyo:"Tokyo",kyoto:"Kyoto",osaka:"Osaka",nara:"Nara",hakone:"Near Fuji",kawaguchiko:"Lake Kawaguchi",nikko:"Nikkō",kanazawa:"Kanazawa",yamashiro:"Kaga",takayama:"Takayama",hiroshima:"Hiroshima",miyajima:"Miyajima",naoshima:"Naoshima",tomonoura:"Tomonoura",arima:"Arima",kinosaki:"Kinosaki",katsuragi:"Kōyasan",tanigawa:"Snow country",echigoyuzawa:"Yuzawa",yudanaka:"Yudanaka",sendai:"Sendai",nyuto:"Nyūtō",kakunodate:"Kakunodate",tsuchiyu:"Tsuchiyu",sukagawa:"Sukagawa",kirishima:"Kirishima",kagoshima:"Kagoshima",fukuoka:"Fukuoka",takeo:"Takeo",nagasaki:"Nagasaki",unzen:"Unzen",hita:"Amagase",yufuin:"Yufuin",beppu:"Beppu",kurokawa:"Kurokawa",takachiho:"Takachiho",kumamoto:"Kumamoto",amakusa:"Amakusa",sapporo:"Sapporo",niseko:"Niseko",noboribetsu:"Noboribetsu"};
-const CITY=new Set(["tokyo","kyoto","osaka","kanazawa","takayama","hiroshima","sendai","kagoshima","fukuoka","nagasaki","kumamoto","sapporo"]);
-const KIND={city:"CITY",inn:"RYOKAN",stop:"STOP",end:"END"};
+const C={tokyo:"Tokyo",kyoto:"Kyoto",osaka:"Osaka",nara:"Nara",hakone:"Hakone area",kawaguchiko:"Lake Kawaguchi",nikko:"Nikkō",kanazawa:"Kanazawa",yamashiro:"Kaga",takayama:"Takayama",hiroshima:"Hiroshima",miyajima:"Miyajima",naoshima:"Naoshima",tomonoura:"Tomonoura",arima:"Arima",kinosaki:"Kinosaki",katsuragi:"Kōyasan",tanigawa:"Snow country",echigoyuzawa:"Yuzawa",yudanaka:"Yudanaka",sendai:"Sendai",nyuto:"Nyūtō",kakunodate:"Kakunodate",tsuchiyu:"Tsuchiyu",sukagawa:"Sukagawa",kirishima:"Kirishima",kagoshima:"Kagoshima",fukuoka:"Fukuoka",takeo:"Takeo",nagasaki:"Nagasaki",unzen:"Unzen",hita:"Amagase",yufuin:"Yufuin",beppu:"Beppu",kurokawa:"Kurokawa",takachiho:"Takachiho",kumamoto:"Kumamoto",amakusa:"Amakusa",sapporo:"Sapporo",niseko:"Niseko",noboribetsu:"Noboribetsu"};
+const CITY=new Set(["tokyo","kyoto","osaka","kanazawa","hiroshima","sendai","kagoshima","fukuoka","nagasaki","kumamoto","sapporo"]);
 /* the spine data is spines.json verbatim, loaded from route-explorer-data.js — never a second copy here */
 const spines=SPINES;
 // ---------- state
-const sel={},nightsOv={};
+/* for each tab: the answer taken on every decision, the nights at every stop, the stops that are room only — and which
+ * of the answers and nights somebody chose, so a new length moves only the rest */
+const sel={},nightsOv={},roomOnly={},picked={},byHand={};
 const esc=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 /* the assembler mirrors builder/route.js exactly (spines v2, 2026-09-13): the spine's cities in trip order, each city's
  * attachment beside it, each leg's yes/no slots between its two cities, the END night last; a reverse option turns the
@@ -230,7 +243,7 @@ const esc=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
  * repeated city splits 3/2 (Tokyo) or ideal-low/1 — the later visit at one night only when it is the airport-side night */
 const asList=v=>v==null?[]:Array.isArray(v)?v:[v];
 const legKeyOf=lg=>lg.key||asList(lg.from)[0]+"-"+asList(lg.to)[0];
-const yesNo=(y,owner)=>({kind:y.kind||"stop",key:y.key,question:y.question,default:y.default==null?1:y.default,on_at:y.on_at,fill:y.fill,owner,
+const yesNo=(y,owner)=>({kind:y.kind||"stop",key:y.key,question:y.question,default:y.default==null?1:y.default,on_at:y.on_at,fill:y.fill,keep:y.keep,owner,
  options:[{label:"Yes",desc:y.desc,stops:y.stops||[],requires:y.requires,not_with:y.not_with,or_in:y.or_in,why_not:y.why_not,in:y.in,out:y.out,
    needCity:owner.type==="city"?owner.city:null,needLeg:owner.type==="leg"?{from:owner.from,to:owner.to}:null},
   {label:"No",desc:y.no||"Straight through.",stops:[]}]});
@@ -248,7 +261,8 @@ const choicesOf=sp=>{const ch={};for(const d of decs(sp))ch[d.key]=sel[SID(sp)+"
 function orderedCities(sp,ch){let list=[],order=null;const byKey={};let rev=false;
  for(const e of sp.cities||[]){if(typeof e==="string"){list.push(e);continue;}const d=decs(sp).find(x=>x.key===e.key),o=d.options[ch[e.key]];if(!o)continue;if(o.reverse)rev=!rev;if(o.order)order=o.order;byKey[e.key]=o.cities||[];(o.cities||[]).forEach(c=>list.push(c));}
  if(order)list=order.flatMap(k=>byKey[k]?byKey[k]:[k]);
- let cl=list;if(rev){const head=[];while(cl.length&&cl[0]==="tokyo")head.push(cl.shift());const tail=[];while(cl.length&&cl[cl.length-1]==="tokyo")tail.unshift(cl.pop());cl=head.concat(cl.slice().reverse(),tail);}
+ let cl=list;if(REV){rev=!rev;if(rev)cl=cl.slice().reverse();}
+ if(rev&&!REV){const head=[];while(cl.length&&cl[0]==="tokyo")head.push(cl.shift());const tail=[];while(cl.length&&cl[cl.length-1]==="tokyo")tail.unshift(cl.pop());cl=head.concat(cl.slice().reverse(),tail);}
  return {cities:cl,reversed:rev};}
 const legJoins=(ow,a,b,rev)=>rev?ow.from.includes(b)&&ow.to.includes(a):ow.from.includes(a)&&ow.to.includes(b);
 function assembleOnce(sp,ch){const {cities:cl,reversed}=orderedCities(sp,ch),ds=decs(sp);const pick=d=>d.options[ch[d.key]];
@@ -259,10 +273,11 @@ function assembleOnce(sp,ch){const {cities:cl,reversed}=orderedCities(sp,ch),ds=
  cl.forEach((c,i)=>{const a=atFor[i]||[];a.filter(x=>side(x)==="before").forEach(x=>x.o.stops.forEach(l=>seq.push(l)));seq.push(c);
   a.filter(x=>side(x)!=="before").forEach(x=>{x.o.stops.forEach(l=>seq.push(l));if(x.at==="split")seq.push(c);});
   if(i===cl.length-1)return;
-  for(const d of ds){if(d.owner.type!=="leg"||used.has(d.owner.key)||!legJoins(d.owner,c,cl[i+1],reversed))continue;const o=pick(d);if(o&&(o.stops||[]).length)o.stops.forEach(l=>seq.push(l));}
+  const here=ds.filter(d=>d.owner.type==="leg"&&!used.has(d.owner.key)&&legJoins(d.owner,c,cl[i+1],reversed));
+  (reversed?here.reverse():here).forEach(d=>{const o=pick(d);if(o&&(o.stops||[]).length)o.stops.forEach(l=>seq.push(l));});
   for(const d of ds)if(d.owner.type==="leg"&&legJoins(d.owner,c,cl[i+1],reversed))used.add(d.owner.key);});
   missing.slice().forEach(m=>{const d=ds.find(x=>x.key===m.key),o=pick(d);const i=seq.findIndex(l=>d.owner.city.includes(l));if(i<0)return;if(side({at:d.owner.at})==="before")seq.splice(i,0,...o.stops);else seq.splice(i+1,0,...o.stops);missing.splice(missing.indexOf(m),1);});
-const endD=ds.find(d=>d.owner.type==="end");if(endD){const o=pick(endD);if(o&&(o.stops||[]).length)o.stops.forEach(l=>seq.push(l));}
+const endD=ds.find(d=>d.owner.type==="end");if(endD){const o=pick(endD);if(o&&(o.stops||[]).length){if(reversed&&o.stops[0]!=="tokyo")seq.unshift(...o.stops);else o.stops.forEach(l=>seq.push(l));}}
  const out=[];seq.forEach(l=>{if(out[out.length-1]!==l)out.push(l);});return {locs:out,cities:cl,reversed};}
 function whyNot(sp,d,o,ch){const t=Object.assign({},ch);const empty=d.options.findIndex(x=>!(x.stops||[]).length&&!x.reverse);if(empty>=0)t[d.key]=empty;
  else if(o.cities&&d.options.length>1){const ov=x=>(x.cities||[]).filter(c=>o.cities.includes(c)).length;let j=-1;d.options.forEach((x,k)=>{if(x===o)return;if(j<0||ov(x)<ov(d.options[j]))j=k;});if(j>=0)t[d.key]=j;}
@@ -278,27 +293,8 @@ function whyNot(sp,d,o,ch){const t=Object.assign({},ch);const empty=d.options.fi
  return o.why_not||struct||(need.length?"needs "+need.map(nm).join(" and ")+" on the route":clash.length?"not with "+clash.map(nm).join(" or ")+" on the route":"needs "+nm(anchors[0])+" on the route");}
 function resolve(sp,ov){const ch=Object.assign(choicesOf(sp),ov||{});for(let pass=0;pass<6;pass++){let changed=false;for(const d of decs(sp)){if(!whyNot(sp,d,d.options[ch[d.key]],ch))continue;const fb=d.options.findIndex((x,j)=>j!==ch[d.key]&&!(x.stops||[]).length&&!x.reverse&&!whyNot(sp,d,x,ch));const nx=fb>=0?fb:d.options.findIndex((x,j)=>j!==ch[d.key]&&!whyNot(sp,d,x,ch));if(nx<0)break;ch[d.key]=nx;changed=true;}if(!changed)break;}
  const na={};for(const d of decs(sp))d.options.forEach((o,j)=>{if(j===ch[d.key])return;const w=whyNot(sp,d,o,ch);if(w)na[d.key+"/"+j]=w;});const A=assembleOnce(sp,ch);return {ch,locs:A.locs,cities:A.cities,reversed:A.reversed,na};}
-/* the decisions grouped in trip order, exactly as the engine prints them: a city, its attachment, the slots on the leg
- * to the next city, the next city, and END last */
-function groupsOf(sp,R){const ds=decs(sp),cl=R.cities,groups=[],done=new Set(),homed={};
- for(const d of ds){if(d.owner.type!=="city"||d.owner.city)continue;const o=d.options[R.ch[d.key]],made=((o&&o.cities)||[]).find(c=>cl.includes(c));
-  if(made!=null){const i=cl.indexOf(made);homed[i]=(homed[i]||[]).concat([d]);}}
- const loose=ds.filter(d=>d.owner.type==="city"&&!d.owner.city&&!Object.values(homed).some(a=>a.includes(d)));
- cl.forEach((c,i)=>{const items=(i===0?loose:[]).concat(homed[i]||[]).sort((x,y)=>ds.indexOf(x)-ds.indexOf(y));
-  for(const d of ds){if(d.owner.type!=="city"||!d.owner.city||done.has(d.key))continue;if(d.owner.city.find(x=>cl.includes(x))===c){done.add(d.key);items.push(d);}}
-  groups.push({where:C[c]||c,kind:"city",items});
-  if(i===cl.length-1)return;
-  for(const d of ds){if(d.owner.type!=="leg"||done.has(d.owner.key)||!legJoins(d.owner,c,cl[i+1],R.reversed))continue;
-   done.add(d.owner.key);groups.push({where:(C[c]||c)+" → "+(C[cl[i+1]]||cl[i+1]),kind:"leg",items:ds.filter(x=>x.owner.type==="leg"&&x.owner.key===d.owner.key)});}});
- const endD=ds.find(d=>d.owner.type==="end");if(endD)groups.push({where:"The end",kind:"end",items:[endD]});
- /* an attachment whose owner city is not a city of the spine but IS a stop this assembly put on the route (Amakusa
-  * hangs off Kumamoto, itself a leg slot) belongs under that stop, beside the decision that put it there */
- ds.filter(d=>!groups.some(g=>g.items.includes(d))).forEach(d=>{
-  const home=d.owner.type==="city"&&d.owner.city&&(R.locs||[]).find(l=>d.owner.city.includes(l));if(!home)return;
-  const by=ds.find(x=>x!==d&&(((x.options[R.ch[x.key]]||{}).stops)||[]).includes(home));
-  const at=by?groups.findIndex(g=>g.items.includes(by)):-1;const g={where:C[home]||home,kind:"city",items:[d]};
-  if(at>=0)groups.splice(at+1,0,g);else groups.splice(groups.length&&groups[groups.length-1].kind==="end"?groups.length-1:groups.length,0,g);});
- return groups;}
+/* the whole route run from its far end (`reverse=1`), Tokyo included, for a ticket that lands there */
+let REV=false;
 /* a repeat visitor (#repeat=1): where places.json holds a repeat band for a place, it replaces the usual one —
  * the same swap `--repeat` makes in the engine, so the page's "usually a–b" and its opening nights agree with it */
 let REPEAT=false;
@@ -326,32 +322,43 @@ function stopsFor(sp,R){const locs=R.locs,count={};locs.forEach(l=>{count[l]=(co
 function stopsOf(sp){return stopsFor(sp,resolve(sp));}
 /* the airports the engine prints: the option taken, else the ticket the address carries, else a leading or trailing
  * Tokyo reads Haneda, else the spine's own, else the place's nearest. A booked airport no choice on this route declares
- * is still the booked airport: the trip flies to it and the last leg is priced to it (owner, 2026-09-13) */
+ * is still the booked airport: the trip flies to it and the last leg is priced to it */
 let FIN="",FOUT="";
 function airportsOf(sp,st,raw){const {ch}=resolve(sp);const chosen=decs(sp).map(d=>d.options[ch[d.key]]);const oIn=chosen.map(o=>o.in).filter(Boolean)[0],oOut=chosen.map(o=>o.out).filter(Boolean).pop();
  const f=st[0]&&st[0].loc,l=st.length&&st[st.length-1].loc;
+ /* run from the far end, the two airports a route names change places with it; its own way out holds only while that
+  * airport is still one of the two nearest to the last stop */
+ const own=REV?{in:[oOut,sp.out],out:[oIn,sp.in]}:{in:[oIn,sp.in],out:[oOut,sp.out]};
+ if(l&&own.out[1]&&((AP[l]||{}).near||[]).indexOf(own.out[1])<0)own.out[1]=null;
  /* raw: the airports the route itself implies, with no ticket over them — what a changed choice rewrites the ticket to */
- const pick=(loc,o,side,tk)=>!loc?"—":((tk&&APLEG[loc+">"+tk]?tk:null)||o||(loc==="tokyo"?"HND":null)||sp[side]||(AP[loc]||{})[side]||"—");
- return [pick(f,oIn,"in",raw?"":FIN),pick(l,oOut,"out",raw?"":FOUT)];}
+ const pick=(loc,side,tk)=>!loc?"—":((tk&&AIRPORTS.includes(tk)?tk:null)||(loc==="tokyo"?"HND":null)||own[side][0]||own[side][1]||(AP[loc]||{})[side]||"—");
+ return [pick(f,"in",raw?"":FIN),pick(l,"out",raw?"":FOUT)];}
 const JP="M160 390 L158 391 L156 391 L154 389 L155 386 L158 384 L160 388 L160 390 Z M316 325 L314 325 L313 325 L315 324 L315 322 L316 319 L316 318 L314 318 L314 315 L316 312 L320 306 L322 305 L322 308 L320 313 L320 315 L324 315 L322 322 L316 325 Z M209 466 L206 470 L203 470 L201 468 L201 466 L204 463 L206 459 L208 457 L210 456 L211 456 L208 462 L209 466 Z M73 628 L70 628 L68 628 L66 622 L69 619 L74 622 L75 623 L73 628 Z M84 622 L81 622 L81 620 L83 615 L84 611 L85 606 L86 605 L87 605 L88 606 L87 612 L85 617 L84 622 Z M56 549 L54 550 L53 549 L52 548 L54 546 L54 546 L53 544 L54 539 L54 537 L59 536 L60 538 L60 544 L56 549 Z M34 464 L34 466 L32 464 L31 463 L32 457 L32 455 L32 454 L36 450 L37 451 L37 452 L37 453 L37 456 L34 461 L34 464 Z M12 527 L13 528 L14 527 L16 527 L17 528 L18 530 L19 532 L16 532 L15 532 L14 534 L12 534 L11 533 L11 532 L12 527 Z M66 541 L63 541 L62 541 L61 540 L65 537 L68 537 L67 540 L66 541 Z M352 155 L352 155 L351 155 L350 152 L351 150 L353 149 L355 148 L353 154 L352 155 Z M191 459 L190 460 L190 459 L188 461 L187 459 L186 458 L185 457 L190 457 L191 457 L191 459 Z M25 524 L24 525 L23 521 L22 520 L23 519 L26 513 L26 515 L27 518 L28 518 L27 520 L26 521 L25 524 Z M38 509 L35 511 L34 511 L35 509 L35 508 L37 505 L39 504 L40 504 L38 507 L38 509 Z M135 473 L134 475 L131 474 L132 473 L133 472 L134 471 L134 473 L135 473 Z M125 480 L126 482 L130 481 L130 482 L130 483 L128 484 L125 483 L123 483 L123 481 L123 480 L125 480 Z M489 73 L493 74 L495 73 L498 74 L510 80 L514 81 L518 81 L520 80 L522 79 L530 71 L537 65 L538 65 L538 67 L537 69 L534 75 L530 83 L530 88 L531 92 L533 95 L535 100 L537 106 L540 107 L542 107 L545 105 L548 102 L550 102 L553 102 L549 104 L546 106 L543 110 L542 111 L539 111 L537 111 L534 112 L530 114 L527 117 L524 118 L520 118 L515 120 L511 120 L504 119 L501 119 L494 123 L487 128 L482 134 L477 141 L475 145 L474 149 L474 152 L473 155 L472 156 L471 158 L467 157 L461 153 L448 148 L435 139 L427 135 L413 136 L400 144 L399 144 L394 138 L391 136 L388 135 L386 135 L384 136 L381 138 L380 140 L379 143 L379 145 L379 146 L382 150 L385 153 L387 153 L390 153 L392 153 L397 159 L404 164 L405 166 L403 168 L400 168 L397 168 L395 168 L390 165 L387 167 L384 171 L382 175 L381 177 L377 180 L374 181 L372 181 L370 179 L369 177 L369 175 L369 170 L371 166 L372 162 L371 155 L369 154 L366 150 L364 147 L363 142 L363 140 L364 135 L365 132 L367 131 L369 131 L372 129 L376 126 L379 123 L382 120 L384 116 L381 111 L381 108 L381 106 L384 104 L387 106 L393 110 L395 110 L399 110 L405 111 L408 110 L410 110 L412 107 L413 103 L413 98 L413 92 L414 88 L419 81 L420 77 L421 68 L423 63 L424 59 L425 49 L423 40 L421 36 L419 32 L419 28 L421 24 L421 23 L421 22 L425 21 L426 20 L428 19 L430 18 L431 19 L432 20 L437 25 L445 33 L454 45 L460 51 L466 57 L472 62 L479 67 L484 69 L487 73 L489 73 Z M90 494 L95 495 L97 495 L98 495 L101 493 L103 492 L105 492 L107 494 L108 496 L107 498 L105 502 L102 507 L108 508 L113 508 L112 511 L112 513 L113 514 L115 516 L115 518 L114 519 L117 521 L117 523 L116 524 L108 534 L106 539 L104 545 L103 549 L102 553 L101 558 L100 563 L100 567 L100 571 L96 582 L93 582 L90 580 L87 580 L86 583 L88 588 L82 594 L75 597 L75 596 L76 594 L77 593 L78 592 L78 587 L78 583 L76 577 L76 575 L77 574 L78 574 L79 573 L79 571 L78 570 L76 569 L74 569 L73 571 L71 576 L70 580 L71 582 L72 584 L74 587 L73 589 L72 591 L63 587 L61 587 L60 586 L58 582 L62 580 L63 580 L63 578 L64 574 L62 570 L61 569 L60 567 L60 564 L60 560 L60 554 L60 553 L64 552 L66 549 L68 546 L71 540 L74 533 L71 533 L69 532 L72 529 L71 525 L67 520 L66 514 L63 512 L61 511 L59 512 L58 514 L59 518 L59 521 L59 524 L61 524 L62 523 L64 524 L65 526 L65 528 L64 530 L63 531 L61 531 L60 530 L58 528 L55 527 L52 529 L49 533 L46 535 L48 532 L48 529 L47 527 L44 523 L43 521 L43 518 L43 516 L47 518 L48 522 L50 524 L53 524 L51 518 L50 517 L47 515 L43 510 L40 508 L41 504 L43 504 L44 504 L49 505 L49 503 L49 502 L48 500 L51 499 L56 497 L57 496 L58 495 L59 494 L62 494 L65 493 L67 489 L68 486 L69 485 L75 481 L76 481 L80 481 L84 483 L85 487 L87 491 L90 494 Z M191 468 L195 470 L200 469 L200 476 L200 479 L202 481 L201 484 L203 485 L197 489 L192 494 L189 497 L187 500 L186 504 L185 508 L183 506 L178 500 L175 498 L170 497 L168 498 L157 504 L156 508 L153 515 L151 517 L150 518 L149 519 L148 524 L144 528 L142 528 L138 527 L137 528 L139 522 L136 521 L132 521 L132 518 L130 516 L132 513 L132 511 L133 510 L133 508 L133 506 L131 506 L130 505 L130 501 L128 501 L125 501 L119 504 L118 504 L120 502 L126 499 L128 498 L134 493 L137 490 L139 486 L139 484 L140 482 L141 478 L143 477 L146 474 L148 474 L150 478 L152 481 L154 481 L158 479 L159 479 L163 479 L166 477 L168 475 L168 473 L167 468 L169 469 L171 468 L174 466 L178 464 L182 464 L187 465 L191 468 Z M408 183 L409 184 L415 182 L414 188 L413 194 L413 204 L414 209 L415 214 L417 217 L421 219 L426 226 L428 235 L430 240 L431 244 L432 246 L432 248 L431 251 L432 254 L431 261 L429 269 L429 274 L427 274 L426 276 L425 277 L424 278 L422 278 L421 279 L420 281 L420 283 L419 285 L418 288 L417 293 L416 298 L415 302 L412 303 L408 303 L404 304 L403 306 L399 312 L398 316 L398 320 L399 325 L400 330 L402 339 L400 354 L399 358 L397 361 L395 362 L394 364 L392 369 L389 378 L388 380 L388 382 L387 386 L387 389 L387 392 L388 396 L393 404 L394 407 L396 409 L389 412 L388 413 L383 418 L382 422 L382 427 L381 429 L380 431 L379 432 L374 434 L371 436 L368 440 L366 442 L364 442 L362 440 L364 438 L363 435 L364 429 L363 426 L366 424 L367 421 L370 418 L372 416 L372 414 L370 413 L368 411 L366 411 L363 412 L362 414 L362 416 L362 417 L362 418 L358 422 L358 425 L359 427 L361 428 L360 429 L359 432 L357 432 L355 428 L352 426 L349 426 L345 427 L342 430 L341 432 L341 434 L341 440 L340 444 L338 448 L337 450 L334 453 L332 453 L331 452 L330 450 L331 443 L331 439 L334 437 L332 434 L328 433 L324 434 L323 436 L322 438 L319 441 L317 444 L314 449 L312 454 L305 452 L301 452 L298 452 L291 452 L284 452 L276 455 L277 453 L283 450 L284 449 L283 447 L281 447 L277 448 L275 447 L275 446 L273 445 L272 445 L272 449 L271 450 L270 449 L270 446 L270 442 L269 439 L271 436 L269 436 L268 436 L266 437 L264 439 L261 446 L259 451 L262 454 L269 460 L270 461 L270 463 L269 465 L268 466 L260 468 L253 471 L251 474 L245 487 L240 496 L233 498 L225 496 L223 493 L222 489 L219 486 L217 482 L215 478 L216 471 L214 466 L215 465 L220 463 L221 461 L223 458 L224 456 L224 453 L223 452 L217 452 L212 453 L209 452 L204 448 L203 447 L198 447 L194 448 L191 449 L188 450 L186 450 L182 454 L179 457 L176 458 L170 458 L166 460 L163 461 L162 461 L159 462 L155 464 L153 466 L149 465 L141 468 L137 468 L133 466 L130 464 L126 465 L124 469 L123 477 L122 480 L121 484 L119 484 L109 476 L108 476 L100 477 L98 478 L95 479 L92 480 L90 479 L87 477 L85 478 L83 479 L82 468 L82 466 L84 464 L85 462 L89 462 L93 462 L96 462 L99 459 L101 456 L104 453 L108 451 L112 449 L115 446 L119 442 L122 439 L125 437 L130 432 L136 426 L139 421 L140 420 L146 418 L153 416 L157 416 L160 420 L162 419 L164 418 L168 418 L171 418 L175 418 L179 418 L186 416 L190 415 L194 413 L207 412 L217 408 L218 408 L220 409 L220 412 L218 414 L220 416 L222 417 L230 417 L233 418 L236 416 L240 414 L243 411 L246 407 L243 403 L243 398 L245 393 L248 389 L251 386 L254 384 L260 375 L265 368 L266 360 L265 350 L269 343 L273 342 L281 338 L284 337 L285 338 L285 340 L279 347 L276 349 L274 350 L272 351 L271 353 L274 357 L275 360 L275 362 L275 364 L278 367 L282 368 L284 368 L285 367 L289 361 L290 360 L303 356 L309 352 L313 351 L316 349 L323 342 L326 339 L328 336 L330 332 L332 327 L334 324 L345 318 L349 314 L350 312 L351 307 L352 302 L354 298 L356 294 L358 290 L361 286 L362 283 L365 274 L366 269 L367 267 L368 266 L369 264 L370 262 L370 260 L371 253 L370 248 L368 244 L367 242 L365 242 L363 243 L361 241 L361 240 L363 239 L365 238 L366 237 L368 232 L369 228 L369 226 L368 222 L366 217 L366 214 L368 211 L370 209 L372 208 L374 208 L375 207 L377 206 L378 204 L379 200 L380 198 L379 192 L380 190 L381 189 L383 190 L385 190 L386 190 L389 190 L389 192 L390 202 L391 204 L392 205 L394 205 L396 203 L397 201 L398 200 L404 203 L406 201 L408 198 L409 194 L408 190 L407 188 L405 188 L404 190 L403 190 L394 192 L394 188 L396 181 L397 179 L398 178 L402 179 L404 180 L408 183 Z M364 516 L363 516 L362 515 L362 514 L362 513 L363 513 L365 514 L364 516 Z";
 const hmS=m=>{m=Math.round(m/5)*5;return m>=60?`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,"0"):""}`:`${m} min`};
-const modeWord=m=>/flight/.test(m)?"flight":/car\/train/.test(m)?"car or train":/drive/.test(m)?"drive":/car|taxi/.test(m)?"car (rental or taxi)":/ferry/.test(m)?"ferry":/bus/.test(m)?"bus":"train";
+const modeWord=(m,ch)=>/flight/.test(m)?"flight":/car\/train/.test(m)?"car or train":/drive/.test(m)?"drive":/car|taxi/.test(m)?"car (rental or taxi)":/\+ferry/.test(m)?"train and ferry":/ferry/.test(m)?(ch>1?"ferry and train":"ferry"):/bus/.test(m)?"bus":"train";
 
 /* ══════════════ the presentation: one route, the list and the map both the control ══════════════ */
 /* one short line per base city, from the place's role; every optional place speaks with its own spines.json desc */
 /* the row has to name a place a first-timer can find on a map: where the engine's short key is a nickname, the row says
  * the valley or the station instead (the command still sends the key) */
-const NAME={tanigawa:"Minakami / Tanigawa",echigoyuzawa:"Echigo-Yuzawa"};
+const NAME={katsuragi:"Kōyasan hills",tanigawa:"Minakami / Tanigawa",echigoyuzawa:"Echigo-Yuzawa"};
 /* two places whose kind the decision's own wording gets wrong: a samurai town is not a ryokan */
-const KX={kakunodate:"stop"};
-const DESC={tokyo:"where most trips start: neighbourhoods a train apart, food at every price",kyoto:"temples, gardens and the old capital, at its quietest in winter",osaka:"the eating-and-going-out city, a short ride from Kyoto",kanazawa:"castle town on the Japan Sea: the garden under snow, crab, gold leaf",takayama:"a preserved timber town in the mountains, between Kanazawa and Kyoto",hiroshima:"the inland-sea city: the peace park, the food, the ferry to the shrine island",sendai:"the north's one big city and the way into the Tōhoku hot-spring towns",kagoshima:"a southern port under an active volcano, hot springs in the hills behind",fukuoka:"Kyushu's food city: ramen, the river stalls, everything within a walk",nagasaki:"a harbour city built on hills, with a Chinese and Portuguese past",kumamoto:"the castle city under the Aso caldera",sapporo:"the northern island's city: snow, crab, ramen and a grid you can walk",niseko:"the ski town under Mount Yōtei: deep snow and mountain ryokan",echigoyuzawa:"the second snow-country valley: a bullet-train stop under the ski slopes",nyuto:"a remote mountain ryokan in the Akita cedar forest, all outdoor baths",kakunodate:"the samurai town of black timber walls and weeping cherries",yufuin:"the valley town under Mount Yufu: small ryokan and a mountain skyline"};
+const KX={kakunodate:"stop",yufuin:"inn"};
+const DESC={tokyo:"where most trips start: neighbourhoods a train apart, food at every price",kyoto:"temples, gardens and the old capital",osaka:"the eating-and-going-out city, a short ride from Kyoto",kanazawa:"castle town on the Japan Sea: a great garden, seafood, gold leaf",takayama:"a preserved timber town in the mountains, between Kanazawa and Kyoto",hiroshima:"the inland-sea city: the peace park, the food, the ferry to the shrine island",sendai:"the north's one big city and the way into the Tōhoku hot-spring towns",kagoshima:"a southern port under an active volcano, hot springs in the hills behind",fukuoka:"Kyushu's food city: ramen, the river stalls, everything within a walk",nagasaki:"a harbour city built on hills, with a Chinese and Portuguese past",kumamoto:"the castle city under the Aso caldera",sapporo:"the northern island's city: crab, ramen and a grid you can walk",niseko:"the ski town under Mount Yōtei: deep snow and mountain ryokan",echigoyuzawa:"the second snow-country valley: a bullet-train stop under the ski slopes",nyuto:"a remote mountain ryokan in the Akita cedar forest, all outdoor baths",kakunodate:"the samurai town of black timber walls and weeping cherries",yufuin:"the valley town under Mount Yufu: small ryokan and a mountain skyline"};
+const ABROAD=["HND","NRT","KIX","FUK","NGO","CTS"];
 const APN={HND:"Tokyo Haneda (HND)",NRT:"Tokyo Narita (NRT)",KIX:"Osaka Kansai (KIX)",ITM:"Osaka Itami (ITM)",FUK:"Fukuoka (FUK)",NGS:"Nagasaki (NGS)",HIJ:"Hiroshima (HIJ)",KOJ:"Kagoshima (KOJ)",KMJ:"Kumamoto (KMJ)",OIT:"Ōita (OIT)",KMQ:"Komatsu (KMQ)",NGO:"Nagoya Centrair (NGO)",CTS:"Sapporo New Chitose (CTS)"};
 const apName=c=>APN[c]||(c&&c!=="—"?c:"to confirm");
 /* the airport as it is said mid-sentence, on the first stop's own line: "35 min train from Haneda" */
 const APS={HND:"Haneda",NRT:"Narita",KIX:"Kansai",ITM:"Itami",FUK:"Fukuoka",NGS:"Nagasaki",HIJ:"Hiroshima",KOJ:"Kagoshima",KMJ:"Kumamoto",OIT:"Ōita",KMQ:"Komatsu",NGO:"Centrair",CTS:"New Chitose"};
-const apShort=c=>APS[c]||(c&&c!=="—"?c:"the airport");
-const nm=l=>NAME[l]||C[l]||l;
-const KINDTAG={city:"CITY",inn:"RYOKAN",stop:"TOWN"};
+const apShort=c=>APS[c]?APS[c]+" Airport":(c&&c!=="—"?c:"the airport");
+/* a place no route visits speaks with its own name from places.json; one the kit has never heard of keeps the word it came with */
+const nm=l=>NAME[l]||C[l]||(PLACE[l]||[])[0]||cap(String(l).replace(/[-_]+/g," "));
+const known=l=>!!PLACE[l];
+/* a pair is written one way round where both ways take the same time; two stays in one place are no journey at all */
+const legOf=(a,b)=>a===b?[0,0,"",0]:LEG[a+">"+b]||LEG[b+">"+a];
+const KINDTAG={city:"City",inn:"Ryokan",stop:"Town"};
+/* the first ryokan on the page says what one is */
+let TOLD=false;const kindWord=k=>{if(k!=="inn"||TOLD)return KINDTAG[k];TOLD=true;return "Ryokan (traditional inn)";};
 /* every reason the page prints goes through plainly(): the kit's own shorthand out, the engine's keys out, so a row
  * never explains itself in the vocabulary of the tables it was read from */
 const PLAIN=[
@@ -389,15 +396,14 @@ function kindOf(sp,loc){if(CITY.has(loc))return "city";if(KX[loc])return KX[loc]
  if(!sp)return kindAny(loc);
  const d=decs(sp).find(x=>x.options.some(o=>(o.stops||[]).concat(o.cities||[]).includes(loc)));
  return d&&(d.kind==="inn"||d.kind==="end")?"inn":"stop";}
-/* a plain plan has no route behind it: the place's kind is then read off whichever route knows it */
+/* a plain plan has no route behind it: the place's kind is then read off whichever route knows it, else off the place itself */
 const KANY={};
 function kindAny(loc){if(KANY[loc])return KANY[loc];
  if(CITY.has(loc))return KANY[loc]="city";if(KX[loc])return KANY[loc]=KX[loc];
- let k="stop";for(const sp of spines){const d=decs(sp).find(x=>x.options.some(o=>(o.stops||[]).concat(o.cities||[]).includes(loc)));
+ let k=(PLACE[loc]||[])[1]||"stop";for(const sp of spines){const d=decs(sp).find(x=>x.options.some(o=>(o.stops||[]).concat(o.cities||[]).includes(loc)));
   if(d&&(d.kind==="inn"||d.kind==="end")){k="inn";break;}}
  return KANY[loc]=k;}
 const cls=k=>k==="city"?"c":k==="inn"?"i":"s";
-const tint=k=>k==="city"?"var(--dc)":k==="inn"?"var(--verm)":"var(--warn)";
 
 /* which decisions are rows, and which are the two switches in the bar */
 const isSlot=d=>d.owner.type==="leg"||(d.owner.type==="city"&&!!d.owner.city);
@@ -416,10 +422,9 @@ const sameSet=(a,b)=>{const x=new Set(a),y=new Set(b);if(x.size!==y.size)return 
  * "both" option — and failing that, for an add, the option that is that city on its own */
 const optFor=(d,set,add)=>{let j=d.options.findIndex(o=>sameSet(o.cities||[],[...set]));
  if(j<0&&add)j=d.options.findIndex(o=>sameSet(o.cities||[],[add]));return j;};
-const emptyEnd=d=>d.options.findIndex(o=>!(o.stops||[]).length);
 /* an ending that is really a small set of places, offered every which way — the Fuji night, the Tokyo close, and the
  * option that takes both — is read as its places, not as its options: the page then offers one row per place and adds
- * or drops them a place at a time, landing on whichever option carries exactly the set that leaves (owner, 2026-09-13).
+ * or drops them a place at a time, landing on whichever option carries exactly the set that leaves.
  * A family is only read this way when it flies from one airport and every one of its places can stand alone. */
 const sortKey=a=>a.slice().sort().join("|");
 function endFamilies(d){const by={},out={};
@@ -507,9 +512,7 @@ function fit(sp){return fillOf(sp,null,target,0).rows;}
  * the mirror of assembleSpine's own loop: with every city at the length the kit would give it, the optional ryokan and
  * stop nights go on in trip order, one at a time, re-assembling each time — and off again in reverse order when the
  * count asked for is shorter. An ending is never switched on here: Tokyo is one stay unless the traveller asks for two
- * (owner, 2026-09-13). Only the page's own defaults move; an answer in the address or made by a click is never touched. */
-const autoOn={};
-function defaultTotal(sp){return stopsOf(sp).reduce((a,s)=>a+s.def,0);}
+ *. Only answers nobody gave move; one the reader or the assistant chose is never touched. */
 /* the count a bare address opens on: what the places hold at their own defaults, or the spine's band low if that is
  * more — the engine's `opt.total || (sum < band[0] ? band[0] : null)` */
 function openTotal(sp){const R=resolve(sp),sum=stopsFor(sp,R).reduce((a,s)=>a+s.def,0);
@@ -517,27 +520,32 @@ function openTotal(sp){const R=resolve(sp),sum=stopsFor(sp,R).reduce((a,s)=>a+s.
  const drop=startsTokyo&&R.locs[0]!=="tokyo"?bandOf("tokyo")[0]:0;
  return Math.max(sum,sp.band[0]-drop);}
 function spendNights(sp){
- /* what the page switched on last time is forgotten first, so a new count is filled from the route as it is authored */
- Object.keys(autoOn).forEach(k=>{if(k.indexOf(SID(sp)+"/")===0&&sel[k]===autoOn[k]){delete sel[k];delete autoOn[k];}});
- const N=target,userSet=d=>sel[SID(sp)+"/"+d.key]!=null;
+ /* what nobody chose goes back to the route as it is authored first, so a new count is filled from there */
+ decs(sp).forEach(d=>{const k=SID(sp)+"/"+d.key;if(!picked[k]&&!inBar(d)&&!isEnd(d))delete sel[k];});
+ const N=target,userSet=d=>!!picked[SID(sp)+"/"+d.key];
  const movable=decs(sp).filter(d=>(d.kind==="inn"||d.kind==="stop")&&!userSet(d));
  /* a night the SPINE itself puts on the route is the last thing to go: a short trip loses a city night first */
  const spineOn=d=>((((d.options[defOf(d)])||{}).stops)||[]).length>0;
  const extra={};
- let p=fillOf(sp,extra,N,1);
- for(const d of movable){if(!p.gap)break;if(d.fill==="never")continue;
+ /* a stop the route switches on from a given length (Nara from 13 nights) is on before anything is filled */
+ movable.forEach(d=>{if(d.on_at&&N>=d.on_at&&(d.options[0].stops||[]).length)extra[d.key]=0;});
+ /* once the reader has answered an optional night, a night they freed goes to a city first and to the next stop last */
+ const steer=decs(sp).some(d=>(d.kind==="inn"||d.kind==="stop")&&userSet(d))?0:1;
+ let p=fillOf(sp,extra,N,steer);
+ for(const d of movable){if(!p.gap)break;if(d.fill==="never"||(d.owner.type==="city"&&d.owner.at==="split"))continue;
   const cur=d.options[p.R.ch[d.key]];if(cur&&(cur.stops||[]).length)continue;
   const j=d.options.findIndex(o=>(o.stops||[]).length);if(j<0||whyNot(sp,d,d.options[j],p.R.ch))continue;
-  const t=Object.assign({},extra);t[d.key]=j;const T=fillOf(sp,t,N,1);
+  const t=Object.assign({},extra);t[d.key]=j;const T=fillOf(sp,t,N,steer);
   if(T.gap>=p.gap||T.over)continue;extra[d.key]=j;p=T;}
  const turnOff=(list,depth)=>{let q=fillOf(sp,extra,N,depth);
-  for(const d of list){if(!q.over)break;const cur=d.options[q.R.ch[d.key]];if(!cur||!(cur.stops||[]).length)continue;
+  for(const d of list){if(!q.over)break;if(d.keep)continue;  /* the stops a route is named for */
+   const cur=d.options[q.R.ch[d.key]];if(!cur||!(cur.stops||[]).length)continue;
    const j=d.options.findIndex(o=>!(o.stops||[]).length&&!o.reverse);if(j<0||whyNot(sp,d,d.options[j],q.R.ch))continue;
    const t=Object.assign({},extra);t[d.key]=j;const T=fillOf(sp,t,N,depth);
    if(T.over>=q.over)continue;extra[d.key]=j;q=T;}};
  const back=movable.slice().reverse();
  turnOff(back.filter(d=>!spineOn(d)),1);turnOff(back.filter(d=>spineOn(d)),2);
- Object.keys(extra).forEach(k=>{const key=SID(sp)+"/"+k;sel[key]=extra[k];autoOn[key]=extra[k];});}
+ Object.keys(extra).forEach(k=>{sel[SID(sp)+"/"+k]=extra[k];});}
 
 /* ---------- the settled facts live in the URL hash ---------- */
 let addedSec=-1;
@@ -551,156 +559,204 @@ function findSpine(q){if(!q)return null;const s=String(q).toLowerCase().replace(
  if(ALIAS[s]){const al=spines.find(x=>slugOf(x)===ALIAS[s]);if(al)return al;}
  const hits=spines.filter(x=>words(x).includes(s)||slugOf(x).indexOf(s)>=0);
  return hits.length===1?hits[0]:null;}
-/* set= the answers already made (<decision key>:<option index>, the engine's own choices); n= the nights on screen
- * (<place>[#visit]:<nights>, in trip order); routes= the routes under discussion. A link carries the whole shape */
-const HKEYS=["spine","plan","nights","in","out","start","reverse","repeat","set","n","routes"];
-/* the address is one or more SECTIONS joined by "|", each a whole route state of its own — its route (or a plain plan),
- * its nights, the answers already made and the two airports. One tab per section, in order, the first open; an edit in
- * one tab rewrites that section and leaves the others exactly as they were. A single-section address is what it was. */
+/* An address holds one route or plan per tab, joined by "|", and the whole of each: `set=` every answer
+ * (<decision>:<option index>), `n=` every stop's nights (<place>[@visit]:<nights>, r after them for room only), the total
+ * asked for and the two airports. `mine=` and `held=` name the answers and the nights somebody chose, `open=1` the tab on
+ * screen, `routes=` the routes under discussion. */
+const HKEYS=["spine","plan","open","nights","in","out","reverse","repeat","set","mine","n","held","routes"];
 let SECTIONS=[{}],SEC=0;
+const isYes=v=>/^(1|y|yes|true|on)$/i.test(String(v||""));
+/* a mangled address still opens: a piece that cannot be decoded is read as it stands */
+const dec=t=>{try{return decodeURIComponent(t);}catch(e){return t;}};
 function parseSec(t){const o={};t.split("&").forEach(kv=>{if(!kv)return;const i=kv.indexOf("=");
- const k=decodeURIComponent(i<0?kv:kv.slice(0,i)).toLowerCase(),v=decodeURIComponent((i<0?"":kv.slice(i+1)).replace(/\+/g," "));if(k)o[k]=v;});return o;}
-function readSections(){const parts=location.hash.replace(/^#/,"").split("|").filter(x=>x.trim().length);
- return parts.length?parts.map(parseSec):[{}];}
-/* every reader of the address sees the tab that is open */
-function hashParams(){return SECTIONS[SEC]||{};}
-/* ---------- what each route remembers ----------
- * The address is the whole state, but it is not the only copy of it: every route keeps its own last state in this
- * browser (its nights, its answers, the nights on screen, its ticket), so an address the assistant sends next — which
- * names only what that message is about — opens where the reader left the route rather than at the defaults.
- * MERGE, NEVER RESET: a parameter the address carries wins; a parameter it leaves out keeps what was remembered, and
- * `set=` and `n=` merge KEY BY KEY — an answer the assistant names wins for that decision alone and every other answer
- * the reader made stands. `reset=1` in a section is the one way to ask for the route's own defaults again.
- * An address the page itself wrote is already whole and is taken literally (owner, 2026-09-13). */
-const MEMKEY="jtk.explorer.v1",MEMFIELDS=["nights","in","out","repeat","reverse","start","set","n"];
-let MEM={};
-try{MEM=JSON.parse(localStorage.getItem(MEMKEY)||"{}")||{};}catch(e){MEM={};}
-function memSave(){try{const ks=Object.keys(MEM);if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>{delete MEM[k];});
- localStorage.setItem(MEMKEY,JSON.stringify(MEM));}catch(e){}}
-function memKey(p){if(!p)return null;if(isPlanSec(p))return "plan:"+String(p.plan||"");
- const sp=findSpine(p.spine);return sp?"spine:"+slugOf(sp):null;}
-function memPut(p){const k=memKey(p);if(!k)return;const o={};
- MEMFIELDS.forEach(x=>{if(p[x]!=null&&p[x]!=="")o[x]=p[x];});
- delete MEM[k];MEM[k]=o;memSave();}
-/* two comma lists of key:value, the second winning key by key, the first keeping its order */
-function mergeList(base,add,norm){const m=[],at={};
- [String(base||""),String(add||"")].forEach(str=>str.split(",").forEach(pair=>{if(!pair.trim())return;
-  const i=pair.lastIndexOf(":");if(i<0)return;const k=norm?norm(pair.slice(0,i).trim()):pair.slice(0,i).trim();
-  if(at[k]==null){at[k]=m.length;m.push([k,pair.slice(i+1).trim()]);}else m[at[k]][1]=pair.slice(i+1).trim();}));
- return m.map(kv=>kv[0]+":"+kv[1]).join(",");}
-const nKey=t=>{const v=visitOf(t);return visitStr(v[0],v[1]);};
-const isReset=p=>/^(1|yes|true|on)$/i.test(String((p||{}).reset||""));
-function mergeSec(p){const k=memKey(p);if(!k||isReset(p))return p;
- const st=MEM[k];if(!st)return p;const out=Object.assign({},p);
- MEMFIELDS.forEach(x=>{if(x==="set"||x==="n")return;if(out[x]==null||out[x]==="")if(st[x]!=null)out[x]=st[x];});
- /* a different total is a different trip: the nights remembered against the old one are let go and the fill lands the
-  * new one, exactly as the page's own total stepper does — the answers, which are not about length, are kept */
- const sameN=!p.nights||String(p.nights)===String(st.nights||"");
- out.set=mergeList(st.set,p.set);out.n=mergeList(sameN?st.n:"",p.n,nKey);
- if(!out.set)delete out.set;if(!out.n)delete out.n;
- return out;}
+ const k=dec(i<0?kv:kv.slice(0,i)).toLowerCase(),v=dec((i<0?"":kv.slice(i+1)).replace(/\+/g," "));if(k)o[k]=v;});return o;}
+/* a page written by `route.js --page` carries its route inside it (KIT_ROUTE) and keeps every change in memory: the
+ * places it is shown in, an artifact or a file on a phone, do not pass a route in the address */
+let HELD=typeof KIT_ROUTE==="string"?KIT_ROUTE:null;
+const addr=()=>HELD!=null?HELD:location.hash.replace(/^#/,"");
 const isPlanSec=p=>!!(p&&p.plan&&!p.spine);
 /* the answers and the nights are keyed by the tab they were set in, so two tabs on one route never share them */
 const SID=sp=>SEC+"|"+sp.id;
-/* the list punctuation stays as it is written — a shared address reads as one */
-/* the list punctuation and the repeat marker stay as they are written: tokyo@2 needs no encoding, and an address that
- * still carries the older tokyo#2 is read either way (2026-09-13) */
+/* the list punctuation and the repeat marker stay as they are written, so an address reads as one; the older tokyo#2 is
+ * read as tokyo@2 */
 const hEnc=v=>encodeURIComponent(v).replace(/%2C/gi,",").replace(/%3A/gi,":").replace(/%23/gi,"#").replace(/%40/gi,"@");
-/* a place with its visit marker: "tokyo@2" (or the older "tokyo#2") → ["tokyo",2] */
 const visitOf=t=>{const m=String(t).match(/^(.*?)[@#](\d+)$/);return m?[m[1].trim(),parseInt(m[2],10)||1]:[String(t).trim(),1];};
 const visitStr=(loc,n)=>loc+(n>1?"@"+n:"");
+const nKey=t=>visitStr(...visitOf(t));
 const hashStr=p=>HKEYS.filter(k=>p[k]!=null&&p[k]!=="").map(k=>k+"="+hEnc(p[k])).join("&");
+const wholeAddr=()=>SECTIONS.map((p,i)=>hashStr(Object.assign({},p,{open:SEC===i&&i?"1":""}))).join("|");
+const listOf=v=>String(v||"").split(",").map(x=>x.trim()).filter(Boolean);
+/* `key:value` pairs; the value may itself follow a colon in an inn's name, so the last one splits */
+const pairsOf=v=>listOf(v).map(x=>{const i=x.lastIndexOf(":");return i<0?null:[x.slice(0,i).trim(),x.slice(i+1).trim()];}).filter(Boolean);
+const nightsOf=v=>{const m=/^(\d+)(r)?$/.exec(v||"");return m&&+m[1]>0?{n:+m[1],r:!!m[2]}:null;};
+
+/* ---------- what each route remembers ----------
+ * Every route keeps its last state in this browser, so a tab opened again, or an address that names a route and little
+ * else, opens where the reader left it. An address that gives every city's nights is a whole trip and is taken exactly as
+ * written. `reset=1` asks for the route's own defaults. */
+const MEMKEY="jtk.explorer.v1",MEMFIELDS=["nights","in","out","repeat","reverse","set","mine","n","held"];
+let MEM={};
+try{MEM=JSON.parse(localStorage.getItem(MEMKEY)||"{}")||{};}catch(e){MEM={};}
+const memKey=p=>{const sp=isPlanSec(p)?null:p.spine?findSpine(p.spine):spines[0];return sp?"spine:"+slugOf(sp):null;};
+function memPut(p){const k=memKey(p);if(!k)return;const o={};
+ MEMFIELDS.forEach(x=>{if(p[x]!=null&&p[x]!=="")o[x]=p[x];});MEM[k]=o;
+ try{localStorage.setItem(MEMKEY,JSON.stringify(MEM));}catch(e){}}
+const joinKeys=(...lists)=>[...new Set(lists.flatMap(listOf))].join(",");
+/* two lists of pairs, the second winning key by key */
+function mergePairs(base,add,norm){const m=new Map();[base,add].forEach(v=>pairsOf(v).forEach(([k,x])=>m.set(norm?norm(k):k,x)));
+ return [...m].map(kv=>kv.join(":")).join(",");}
+function mergeSec(p){const st=MEM[memKey(p)];if(!st)return p;const out=Object.assign({},p);
+ MEMFIELDS.forEach(x=>{if(!["set","mine","n","held"].includes(x)&&(out[x]==null||out[x]==="")&&st[x]!=null)out[x]=st[x];});
+ const names=v=>pairsOf(v).map(x=>x[0]).join(",");
+ out.set=mergePairs(st.set,p.set);out.n=mergePairs(st.n,p.n,nKey);
+ out.mine=joinKeys(st.mine,names(p.set),p.in?"in":"",p.out?"out":"")||"-";
+ out.held=joinKeys(st.held,names(p.n))||"-";
+ /* a different length, or a different answer, is filled again around what was chosen by hand */
+ if((p.nights&&String(p.nights)!==String(st.nights))||p.set||p.start||p.reverse){const keep=new Set(listOf(out.held));
+  out.n=pairsOf(out.n).filter(x=>keep.has(nKey(x[0]))).map(x=>x.join(":")).join(",");}
+ return out;}
+
+/* ---------- reading an address ---------- */
 let cur=spines[0],target=spines[0].band[0],ask=null;
-/* true while the address carries the nights itself: the fit holds them and the auto-spend stands down */
-let NFIX=false;
-/* every render reads the hash again, so a fresh link overrides whatever the page was holding: the nights, the start, the
- * direction and the two airports all come from it when it carries them */
-/* the page's own state for one tab, let go when that tab is asked to start again */
-function clearSec(i){const pre=i+"|";[sel,nightsOv,autoOn].forEach(o=>Object.keys(o).forEach(k=>{if(k.indexOf(pre)===0)delete o[k];}));
- delete PLANOFF[i];lastSig=null;}
-let NEEDSYNC=false;
-function readHash(){const raw=location.hash.replace(/^#/,"");
- /* an address the page wrote itself is the whole state already; anything else — a link from the assistant, a reload,
-  * a pasted address — is merged onto what each route remembers, so nothing the reader set is lost */
- const own=raw===LASTWROTE&&!WANTMERGE;WANTMERGE=false;
- const secs=readSections();
- if(!own){secs.forEach((p,i)=>{if(isReset(p)){const k=memKey(p);if(k)delete MEM[k];memSave();clearSec(i);}});
-  SECTIONS=secs.map(mergeSec);NEEDSYNC=true;}
- else SECTIONS=secs;
- if(SEC>=SECTIONS.length)SEC=0;const p=hashParams();
- SECTIONS.forEach(memPut);
- REPEAT=/^(1|yes|true|on)$/i.test(String(p.repeat||""));
- FIN=FOUT="";
- /* a plain stop string has no route behind it: the plan tab draws it as it stands */
- if(isPlanSec(p)){cur=null;ask=null;return p;}
- const found=findSpine(p.spine);ask=p.spine&&!found?p.spine:null;
- cur=found||(ask?null:spines[0]);
- if(!cur)return p;
- /* no nights in the address: open on the route's own default assembly — the nights every stop opens on, added up, the
-  * same plan the route engine prints when it is given no total; never the band's low end nor the ceiling (owner, 2026-09-12) */
- const n=parseInt(p.nights,10);target=n>0?n:openTotal(cur);
- /* a booked ticket picks the option that declares it; if the route's own airport is the one booked, any decision that
-  * moved it goes back to its default instead */
- const want={in:(p.in||"").toUpperCase(),out:(p.out||"").toUpperCase()};
- /* only the route's own shape answers to a ticket: which city it starts from, which way round it runs. An ending or a
-  * stop that happens to name the same airport is the reader's choice, never the ticket's — re-selecting one here is how
-  * a Remove used to undo itself (owner, 2026-09-13). Where nothing declares it, the ticket simply stands (airportsOf) */
- ["in","out"].forEach(side=>{const code=want[side];if(!code)return;
-  const now=airportsOf(cur,stopsOf(cur),true)[side==="in"?0:1];if(now===code)return;
-  for(const d of decs(cur)){if(!isSwitch(d))continue;const j=d.options.findIndex(o=>o[side]===code);if(j>=0){sel[SID(cur)+"/"+d.key]=j;return;}}
-  /* no option declares it: a ticket home picks the ending whose last stop is that airport's own city (a Haneda ticket closes in Tokyo) */
-  /* (a ticket home no longer takes the Tokyo close by itself: the trip may end anywhere with a same-day hop — owner, 2026-09-12) */
-  if(code!==(cur[side]||"").toUpperCase())return;
-  for(const d of decs(cur)){if(!isSwitch(d))continue;const o=d.options[choicesOf(cur)[d.key]];
-   if(o&&o[side]&&o[side]!==code)sel[SID(cur)+"/"+d.key]=defOf(d);}});
- if(p.start!=null&&p.start!==""){const d=startDec(cur);if(d){const v=p.start.toLowerCase();let j=parseInt(v,10);
-  if(!(j>=0&&j<d.options.length))j=d.options.findIndex(o=>o.label.toLowerCase().indexOf(v)>=0);
-  if(j>=0)sel[SID(cur)+"/"+d.key]=j;}}
- if(p.reverse!=null&&p.reverse!==""){const d=dirDec(cur);if(d){const on=/^(1|y|yes|true|on)$/i.test(p.reverse);
-  sel[SID(cur)+"/"+d.key]=on?revIdx(d):d.options.findIndex(o=>!o.reverse);}}
- /* the answers already made, applied as if the reader had clicked them: a key this route does not carry, or an option
-  * index it does not have, is passed over in silence rather than shifting the route to something else */
- if(p.set)String(p.set).split(",").forEach(pair=>{const i=pair.lastIndexOf(":");if(i<0)return;
-  const key=pair.slice(0,i).trim(),j=parseInt(pair.slice(i+1),10);
-  if(!key||!(j>=0))return;const d=decs(cur).find(x=>x.key===key);
-  if(!d||j>=d.options.length)return;sel[SID(cur)+"/"+d.key]=j;});
- /* the nights on screen, the same figures the steppers set — with these the page shows what the link says and neither
-  * re-spreads the total nor spends it on more places */
- NFIX=false;
- /* the merged `n=` is the whole truth about this route's nights — what the address says over what it remembered — so
-  * the figures the page was holding are let go first and laid down again from it */
- {const pre=SID(cur)+"/";Object.keys(nightsOv).forEach(k=>{if(k.indexOf(pre)===0)delete nightsOv[k];});}
- if(p.n){const pairs=[];String(p.n).split(",").forEach(pair=>{const i=pair.lastIndexOf(":");if(i<0)return;
-   const v=parseInt(pair.slice(i+1),10),vo=visitOf(pair.slice(0,i));if(!vo[0]||!(v>0))return;pairs.push([vo[0],vo[1],v]);});
-  /* a remembered figure that no longer describes the stay is let go: where an answer in this address has closed a split
-   * (Nikkō off, so Tokyo is one stay again), the halves it was written for are stale and the fill decides instead */
-  const seen={};stopsOf(cur).forEach(s=>{seen[s.loc]=(seen[s.loc]||0)+1;});
-  const stale={};pairs.forEach(([loc,visit])=>{if(visit>(seen[loc]||0))stale[loc]=1;});
-  pairs.forEach(([loc,visit,v])=>{if(stale[loc])return;
-   nightsOv[SID(cur)+"/"+loc+"#"+visit]=Math.min(stepMax(loc),Math.max(1,v));NFIX=true;});}
- /* the ticket the address carries, held for the airports no choice on this route declares */
- FIN=(p.in||"").toUpperCase();FOUT=(p.out||"").toUpperCase();
- return p;}
-/* the address the page wrote last: anything else in the bar is a fresh link, and a fresh link is the whole state */
-let LASTWROTE=null;
-/* the page's own writes are the whole state and are taken literally — except the sparse one a tab click makes, which
- * asks to be merged with what that route remembers */
-let WANTMERGE=false;
-function writeSections(secs){const s=secs.map(hashStr).join("|");LASTWROTE=s;
- if("#"+s===location.hash)render();else location.hash=s;}
-function setHash(patch){const secs=readSections();if(SEC>=secs.length)SEC=Math.max(0,secs.length-1);
- secs[SEC]=Object.assign({},secs[SEC]||{},patch);writeSections(secs);}
-/* the answers taken away from the route's own default — the ones the reader (or the link) chose; a night the page
- * spent by itself is not one of them, so a later change of total can still spend it somewhere else */
-function setPart(fresh){if(!cur)return "";
- return decs(cur).filter(d=>{const k=SID(cur)+"/"+d.key;return sel[k]!=null&&(!fresh||autoOn[k]==null)&&sel[k]!==defOf(d);})
-  .map(d=>d.key+":"+sel[SID(cur)+"/"+d.key]).join(",");}
-/* the nights on screen: every city stay, in trip order, plus any other stay the reader moved themselves */
-function nPart(){if(!cur)return "";
- return fit(cur).filter(r=>kindOf(cur,r.loc)==="city"||nightsOv[r.key]!=null)
-  .map(r=>{const vo=visitOf(r.key.slice(r.key.indexOf("/")+1));return visitStr(vo[0],vo[1])+":"+r.n;}).join(",");}
-/* a change the reader made keeps the address current, so the link they copy reopens exactly this shape */
-const keepHash=patch=>setHash(Object.assign({set:setPart(),n:nPart()},patch||{}));
+/* everything the page holds for one tab, laid down from its address. True when the address was the whole trip */
+function loadSec(i){SEC=i;const p=SECTIONS[i]||{},pre=i+"|";
+ [sel,nightsOv,roomOnly,picked,byHand].forEach(o=>Object.keys(o).forEach(k=>{if(k.indexOf(pre)===0)delete o[k];}));
+ REPEAT=isYes(p.repeat);REV=false;FIN=(p.in||"").toUpperCase();FOUT=(p.out||"").toUpperCase();ask=null;
+ if(isPlanSec(p)){cur=null;return true;}
+ const found=findSpine(p.spine);ask=p.spine&&!found?p.spine:null;cur=found||(ask?null:spines[0]);
+ if(!cur)return true;
+ const id=SID(cur)+"/",ds=decs(cur),dd=dirDec(cur),sd=startDec(cur);
+ REV=isYes(p.reverse)&&!dd;
+ /* an answer to a decision this route does not have, or an option it does not hold, is passed over */
+ const given=new Set();
+ pairsOf(p.set).forEach(([k,v])=>{const d=ds.find(x=>x.key===k),j=parseInt(v,10);if(d&&j>=0&&j<d.options.length){sel[id+k]=j;given.add(k);}});
+ if(sd&&p.start&&!given.has(sd.key)){let j=parseInt(p.start,10);
+  if(!(j>=0&&j<sd.options.length))j=sd.options.findIndex(o=>o.label.toLowerCase().indexOf(p.start.toLowerCase())>=0);
+  if(j>=0){sel[id+sd.key]=j;given.add(sd.key);}}
+ if(dd&&p.reverse&&!given.has(dd.key)){sel[id+dd.key]=isYes(p.reverse)?revIdx(dd):dd.options.findIndex(o=>!o.reverse);given.add(dd.key);}
+ /* an address that answers every decision says which were chosen; in one that does not, the answers it gives are */
+ const chosen=p.mine||ds.every(d=>given.has(d.key))?new Set(listOf(p.mine)):new Set([...given,p.in?"in":"",p.out?"out":""]);
+ chosen.forEach(k=>{if(k)picked[id+k]=true;});
+ const total=parseInt(p.nights,10);target=total>0?total:openTotal(cur);
+ const rows=stopsOf(cur),n={};pairsOf(p.n).forEach(([k,v])=>{const x=nightsOf(v);if(x)n[nKey(k)]=x;});
+ const nameOf=r=>nKey(r.key.slice(id.length));
+ const whole=!!p.n&&rows.every(r=>!BASE.has(r.loc)||n[nameOf(r)]);
+ const hand=p.held||whole?new Set(listOf(p.held).map(nKey)):new Set(Object.keys(n));
+ rows.forEach(r=>{const x=n[nameOf(r)];if(!x)return;if(x.r)roomOnly[r.key]=true;
+  if(whole||hand.has(nameOf(r)))nightsOv[r.key]=x.n;if(hand.has(nameOf(r)))byHand[r.key]=true;});
+ if(whole)pinNights();
+ return whole;}
+/* the nights as they stand become the nights at every stop, so nothing moves unless somebody moves it */
+function pinNights(){fit(cur).forEach(r=>{nightsOv[r.key]=r.n;});}
+/* what an address left out is filled in: a ticket picks the start or the direction that flies it, then the nights are spent */
+function settle(){const id=SID(cur)+"/",sd=startDec(cur);
+ /* a ticket that fits the route exactly from its far end runs it that way round, Tokyo kept */
+ const fits=()=>{const a=airportsOf(cur,stopsOf(cur),true);return a[0]===FIN&&a[1]===FOUT;};
+ if(FIN&&FOUT&&!REV&&!dirDec(cur)&&!(sd&&picked[id+sd.key])&&!fits()){REV=true;REV=fits();}
+ [["in",FIN],["out",FOUT]].forEach(([side,code])=>{if(!code)return;
+  if(airportsOf(cur,stopsOf(cur),true)[side==="in"?0:1]===code)return;
+  for(const d of decs(cur)){if(!isSwitch(d)||picked[id+d.key])continue;const j=d.options.findIndex(o=>o[side]===code);if(j>=0){sel[id+d.key]=j;return;}}});
+ spendNights(cur);pinNights();}
+/* the tab on screen written back out, every answer and every night of it */
+function packSec(){const p=SECTIONS[SEC]||{};if(!cur)return p;
+ const id=SID(cur)+"/",rows=fit(cur),ap=airportsOf(cur,rows),ch=choicesOf(cur),ds=decs(cur),name=r=>nKey(r.key.slice(id.length));
+ return {spine:slugOf(cur),nights:String(target),in:ap[0]==="—"?"":ap[0],out:ap[1]==="—"?"":ap[1],reverse:REV?"1":"",repeat:REPEAT?"1":"",
+  set:ds.map(d=>d.key+":"+ch[d.key]).join(","),mine:ds.map(d=>d.key).concat("in","out").filter(k=>picked[id+k]).join(","),
+  n:rows.map(r=>name(r)+":"+r.n+(roomOnly[r.key]?"r":"")).join(","),held:rows.filter(r=>byHand[r.key]).map(name).join(","),routes:p.routes};}
+function readAll(){const raw=addr().split("|").filter(x=>x.trim()).map(parseSec);SECTIONS=raw.length?raw:[MEM.last&&findSpine(MEM.last)?{spine:MEM.last}:{}];
+ /* somebody back without an address finds the trip they last changed, and is told it is theirs */
+ if(!raw.length&&SECTIONS[0].spine)SAID="Your trip, as you left it.";
+ const open=Math.max(0,SECTIONS.findIndex(p=>isYes(p.open)));
+ SECTIONS.forEach((p,i)=>{delete p.open;
+  if(isYes(p.reset)){delete MEM[memKey(p)];delete p.reset;}
+  if(isPlanSec(p)){if(FIRST[i]==null)FIRST[i]=p.plan;return;}
+  const came={nights:p.nights||"",in:p.in||"",out:p.out||""};
+  if(!loadSec(i)){SECTIONS[i]=mergeSec(p);if(!loadSec(i))settle();}
+  SECTIONS[i]=packSec();if(BEGAN[i+SECTIONS[i].spine]==null)BEGAN[i+SECTIONS[i].spine]=came;memPut(SECTIONS[i]);});
+ loadSec(open);}
+
+/* ---------- keeping a change ----------
+ * Each change is one step of the browser's own history, so Back and Undo are the same thing; a page that holds its route
+ * keeps the steps itself. A plan's stops that were taken off, and the plan as it arrived, travel with every step. */
+/* BEGAN: the length and airports each route came with, or nothing, for "Start again" (a remembered length is not a start) */
+let PLANOFF={},FIRST={},BEGAN={},STEPS=0,SAVED="";
+const PAST=[],extras=()=>JSON.stringify({off:PLANOFF,first:FIRST,began:BEGAN});
+const setExtras=t=>{const x=t?JSON.parse(t):{};PLANOFF=x.off||{};FIRST=x.first||{};BEGAN=x.began||{};SAVED=t||"";};
+function save(step){const s=wholeAddr(),x=extras();if(s===addr()&&x===SAVED)return;
+ if(HELD==null){try{history[step?"pushState":"replaceState"]({n:STEPS+(step?1:0),x},"","#"+s);if(step)STEPS++;SAVED=x;return;}catch(e){HELD=addr();}}
+ if(step){PAST.push([HELD,SAVED]);STEPS++;}
+ HELD=s;SAVED=x;}
+let SAID="";
+const locsNow=()=>{const p=SECTIONS[SEC];return isPlanSec(p)?planStops(p):cur?stopsOf(cur).map((r,i)=>({loc:r.loc,n:r.n})):[];};
+/* what a press changed, in a line: the places that came and went */
+/* what one version of the trip has that the other has not, place by place. A city slept in again at the very end is a stop
+ * of its own; the two halves of a stay that something else splits are not */
+function gains(was,now){const h=x=>was.some(y=>y.loc===x.loc),out=[];
+ now.forEach((x,i)=>{const n=l=>l.filter(y=>y.loc===x.loc).length,end=h(x)&&i>0&&i===now.length-1&&n(now)>1&&n(now)>n(was)&&(was[was.length-1]||{}).loc!==x.loc;
+  if(h(x)&&!end)return;const o=out.find(y=>y.loc===x.loc&&!end);if(o)o.n+=x.n;else out.push({loc:x.loc,n:x.n,end});});return out;}
+const andList=l=>l.join(", ").replace(/, ([^,]+)$/," and $1");
+const saidAs=x=>x.end?`the last stay in ${nm(x.loc)}`:nm(x.loc);
+const portsNow=()=>{const p=SECTIONS[SEC];if(isPlanSec(p)){const T=planTrip(p);return [T.apIn,T.apOut];}return cur?airportsOf(cur,stopsOf(cur)):[];};
+function sayChange(was,ports){const now=locsNow(),a=gains(was,now),g=gains(now,was),k=a.reduce((t,x)=>t+x.n,0),to=portsNow(),f=now[0],l=now[now.length-1];
+ const air=!ports||!f?"":(to[0]!==ports[0]?`, into ${apShort(to[0])}`:"")+(to[1]!==ports[1]?`, home from ${apShort(to[1])}`:"");
+ const names=x=>andList(x.map(saidAs)),fresh=x=>names(x).replace("the last stay","a last stay"),order=was.map(x=>x.loc).join()!==now.map(x=>x.loc).join();
+ const said=a.length&&g.length?`${fresh(a)} instead of ${names(g)}`:a.length?`Added ${fresh(a)}, ${k===1?"1 night":k+" nights"}`:g.length?`Took ${names(g)} off`:order&&l?`Now from ${nm(f.loc)} to ${nm(l.loc)}`:"";
+ SAID=said?cap(said+air)+".":air?cap(air.slice(2))+".":SAID;}
+/* a change to a trip whose airport the traveller chose says what it does to the hours */
+const tripNow=()=>{const p=SECTIONS[SEC];return isPlanSec(p)?planTrip(p):trip(cur);};
+/* the hours as somebody travels them: the connecting flight counts, and is named when it comes or goes */
+const hoursWord=(a,b)=>{if(a.unk||b.unk)return "";const x=plusFlight(a),y=plusFlight(b),d=b.mins+y-a.mins-x;
+ return d||x!==y?`: ${d?`${hmS(Math.abs(d))} ${d>0?"more":"less"} travel`:"the same travel"}${x&&!y?", with no connecting flight":y&&!x?", counting the connecting flight":x!==y?", counting the connecting flights":""}`:"";};
+const sayHours=(t0,id)=>{if(SAID&&(picked[id+"in"]||picked[id+"out"]))SAID=SAID.replace(/\.$/,"")+hoursWord(t0,tripNow())+".";};
+/* a stay that went without being named (the second half of a split city) shows in the nights, so they are said */
+const sayNightsLeft=was=>{const now=locsNow(),sum=l=>l.reduce((t,x)=>t+x.n,0),d=sum(now)-sum(was);if(SAID&&d!==sum(gains(was,now))-sum(gains(now,was)))SAID=`${SAID} Now ${sum(now)} nights.`;};
+/* what pressing an option would do, found by doing it and putting everything back */
+function tryIt(d,j,also){const st=[sel,nightsOv,roomOnly,picked,byHand],keep=st.map(x=>Object.assign({},x)),a=[FIN,FOUT,target],was=locsNow();
+ change(d,j,also);target=fit(cur).reduce((t,r)=>t+r.n,0);const now=locsNow();
+ const to=portsNow();
+ st.forEach((x,i)=>{Object.keys(x).forEach(k=>delete x[k]);Object.assign(x,keep[i]);});[FIN,FOUT,target]=a;
+ return {came:gains(was,now),gone:gains(now,was),to,now};}
+/* the airport words in a route's own wording hold only while the trip still uses that airport */
+const APWORD=new RegExp(`(?:,? (?:then|out through|in through|and a|for a)) (${Object.values(APS).join("|")})(?: airport| flight(?: home| in)?)?(?=[,.]|$)`,"g");
+const portsTrue=(t,to)=>t.replace(APWORD,(m,w)=>/then/.test(m)&&!/airport/.test(m)&&w!=="Haneda"?m:APS[to[/in through|flight in/.test(m)?0:1]]===w?m:"").replace(/, then (?:the airport|home)\b/,"")
+ .replace(/: (?:a hire car|fly in, hire a car)[^.;]*/,m=>to.includes("NGS")?m:"");
+/* one night more or fewer goes to a city already on the trip: first one short of its usual stay, then the one with most room */
+function nudge(by){const rows=fit(cur),at=l=>rows.reduce((t,r)=>t+(r.loc===l?r.n:0),0);let c=rows.filter(r=>BASE.has(r.loc)&&(by>0||r.n>1));if(!c.length)c=rows.filter(r=>by>0||r.n>1);if(!c.length)return;
+ const room=r=>{const b=bandOf(r.loc),d=defaultNights(r.loc),n=at(r.loc);return by>0?(n<d?100+d-n:b[1]-n):n-b[0];};
+ const r=c.map((x,i)=>[x,room(x),x.n,i]).sort((a,b)=>b[1]-a[1]||(by>0?a[2]-b[2]:b[2]-a[2])||a[3]-b[3])[0][0];
+ nightsOv[r.key]=r.n+by;SAID=`${nm(r.loc)}: ${at(r.loc)+by} nights.`.replace(/\b1 nights/,"1 night");}
+function commit(){if(cur)target=fit(cur).reduce((t,r)=>t+r.n,0);if(cur){SECTIONS[SEC]=packSec();MEM.last=slugOf(cur);}memPut(SECTIONS[SEC]);save(true);draw();}
+function undo(){SAID="";if(HELD==null){history.back();return;}
+ const x=PAST.pop();if(!x)return;STEPS--;HELD=x[0];setExtras(x[1]);readAll();draw();}
+/* the trip in the address, read afresh: on opening, on Back and Forward, and when another address is pasted in */
+function open(){const st=HELD==null?history.state:null;STEPS=(st&&st.n)||(HELD!=null?PAST.length:0);setExtras(st&&st.x);readAll();save(false);draw();}
+
+/* ---------- changing the route on screen ---------- */
+/* one answer changed (`also`: the answers it switches off). Every stop that stays keeps its nights; one that arrives
+ * brings its usual count; and an out-and-back that splits a city, or stops splitting it, shares out the city's own nights */
+function change(d,j,also){const id=SID(cur)+"/",old=fit(cur).map(r=>({loc:r.loc,n:r.n,hand:byHand[r.key],r:roomOnly[r.key]}));
+ const moved=[[d,j]].concat(also||[]),o=d.options[j]||{};
+ moved.forEach(([x,k])=>{sel[id+x.key]=k;picked[id+x.key]=true;});
+ /* a ticket chosen by hand stays as it is; one nobody chose follows the route */
+ if(!picked[id+"in"])FIN="";if(!picked[id+"out"])FOUT="";
+ [nightsOv,byHand,roomOnly].forEach(x=>Object.keys(x).forEach(k=>{if(k.indexOf(id)===0)delete x[k];}));
+ const rows=stopsOf(cur),at=pairUp(old.map(x=>x.loc),rows.map(x=>x.loc)),from=[];at.forEach((k,i)=>{if(k!=null)from[k]=i;});
+ rows.forEach((r,k)=>{const x=from[k]!=null?old[from[k]]:null;if(!x)return;r.n=x.n;r.hand=x.hand;r.r=x.r;});
+ if(moved.some(([x])=>x.owner.type==="city"&&x.owner.at==="split")){
+  const near=(list,i,loc,ok)=>[i-2,i+2,i-1,i+1].find(k=>list[k]&&list[k].loc===loc&&ok(k));
+  old.forEach((x,i)=>{if(at[i]!=null||!BASE.has(x.loc))return;const m=near(old,i,x.loc,k=>at[k]!=null);if(m!=null){rows[at[m]].n+=x.n;rows[at[m]].hand=rows[at[m]].hand||x.hand;}});
+  rows.forEach((r,k)=>{if(from[k]!=null||!BASE.has(r.loc))return;const m=near(rows,k,r.loc,q=>from[q]!=null);if(m==null)return;
+   const n=rows[m].n,a=rows[Math.min(m,k)],b=rows[Math.max(m,k)];a.n=Math.ceil(n/2);b.n=Math.max(1,Math.floor(n/2));a.hand=b.hand=rows[m].hand;});}
+ rows.forEach(r=>{nightsOv[r.key]=r.n;if(r.hand)byHand[r.key]=true;if(r.r)roomOnly[r.key]=true;});}
+/* which stop of one list is which stop of the other: the longest run they share, in order */
+function pairUp(a,b){const L=a.map(()=>[]),at=(i,j)=>i<a.length&&j<b.length?L[i][j]:0;
+ for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?at(i+1,j+1)+1:Math.max(at(i+1,j),at(i,j+1));
+ const out=a.map(()=>null);let i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){out[i++]=j++;}else if(at(i+1,j)>=at(i,j+1))i++;else j++;}return out;}
+/* a new length, a new start or a new direction is filled afresh around the answers and nights chosen by hand */
+function refill(){const id=SID(cur)+"/";
+ Object.keys(nightsOv).forEach(k=>{if(k.indexOf(id)===0&&!byHand[k])delete nightsOv[k];});
+ if(!picked[id+"in"])FIN="";if(!picked[id+"out"])FOUT="";
+ spendNights(cur);pinNights();}
 
 /* ---------- the trip: the rows, the ghosts, the map ---------- */
 /* the indices of `long` that `short` no longer holds — used to ask the assembler itself which decision put a stop
@@ -746,15 +802,15 @@ function friendly(sp,d,j,R){const raw=R.na[d.key+"/"+j];if(!raw)return null;cons
   return plainly(raw.replace(/\bon the route\b/,/@first$/.test(pos)?"at the start of the route":"at the end of the route"));
  return plainly(raw);}
 /* an option refused only because the place it rules out is on the route is not a dead end: switching that place off
- * makes room for it, so the row offers the swap in place of a disabled line (owner, 2026-09-13) */
+ * makes room for it, so the row offers the swap in place of a disabled line */
 function swapOff(sp,d,j,R){const o=d.options[j]||{},clash=(o.not_with||[]).filter(l=>R.locs.includes(l));
- if(!clash.length)return null;const patch={},keys=[],gone=[];
+ if(!clash.length)return null;const patch={},keys=[];
  for(const l of clash){const d2=decs(sp).find(x=>x!==d&&(((x.options[R.ch[x.key]]||{}).stops)||[]).includes(l));
   if(!d2)return null;const e=d2.options.findIndex(x=>!(x.stops||[]).length&&!x.reverse);if(e<0)return null;
-  patch[d2.key]=e;if(keys.indexOf(d2.key+":"+e)<0)keys.push(d2.key+":"+e);if(gone.indexOf(l)<0)gone.push(l);}
+  patch[d2.key]=e;if(keys.indexOf(d2.key+":"+e)<0)keys.push(d2.key+":"+e);}
  const t=Object.assign({},R.ch,patch);t[d.key]=j;
  if(whyNot(sp,d,o,t))return null;
- return {keys:keys.join(","),gone,patch};}
+ return {keys:keys.join(","),patch};}
 function trip(sp){
  const R=resolve(sp),st=fit(sp),cl=R.cities,ds=decs(sp);
  const count={},firstAt={};st.forEach((s,i)=>{count[s.loc]=(count[s.loc]||0)+1;if(firstAt[s.loc]==null)firstAt[s.loc]=i;});
@@ -795,53 +851,39 @@ function trip(sp){
  /* the airports as the trip stands — read here so a ghost that moves one can say so in its own row */
  const [apIn,apOut]=airportsOf(sp,st);
  /* ── the ghosts: every place a decision of this spine could add, where it would fall ── */
- const ghosts=[],addFor={},dimFor={};
- /* the nights a ghost would add — a second visit to a city it is already on takes the split count, not a full stay */
- const ghostOf=(d,j,locs,reason,gone,w,off)=>{const nb=l=>firstAt[l]!=null?(BASE.has(l)?2:1):usualNights(l);
-  const swap=!reason&&gone&&gone.length?gone:null;
-  /* a swap states its own nights only: the places it puts on the route, not every stay downstream of it */
-  const ownN=w&&w.adds?w.adds.filter(a=>locs.includes(a[0])).reduce((a,x)=>a+x[1],0):0;
-  const n=swap?(ownN||locs.reduce((a,l)=>a+nb(l),0)):(w&&w.n!=null?w.n:locs.reduce((a,l)=>a+nb(l),0));
-  const o=d.options[j]||{};
-  const od=sayNights(plainly(o.desc||""),n);
-  /* an either/or: the sibling it replaces is said first, and whatever travels with that sibling is named */
-  /* an option the route cannot take right now still says what it is, then why (owner, 2026-09-12) */
-  let desc=reason?(od?od.replace(/[.\s]*$/,"")+". ":"")+cap(reason):od;
-  if(swap){const lead=nm(swap[0]),rest=swap.slice(1).map(nm);
-   desc="instead of "+lead+(rest.length?" — "+(rest.length<2?rest[0]+" goes":rest.slice(0,-1).join(", ")+" and "+rest[rest.length-1]+" go")+" with it":"")+(od?". "+cap(od):"");}
-  /* a place that splits a stay adds nights the row itself does not name — Nikkō is one night there and two more back in
-   * Tokyo — so the row counts them out before the summary jumps */
-  if(!reason&&!swap&&w&&w.adds&&w.adds.some(a=>!locs.includes(a[0]))){
-   const seen={},ord=[];w.adds.forEach(a=>{if(seen[a[0]]==null){seen[a[0]]=0;ord.push(a[0]);}seen[a[0]]+=a[1];});
-   const say=ord.map(l=>seen[l]+(locs.includes(l)?" in ":" back in ")+nm(l));
-   desc=`+${n} ${n===1?"night":"nights"}: `+(say.length<2?say[0]:say.slice(0,-1).join(", ")+", "+say[say.length-1])+(desc?". "+cap(desc):"");}
+ const ghosts=[],addFor={};
+ /* a row says what pressing it does: every place it brings, their nights, and every place that leaves for them */
+ /* wording written for a longer option can name a place the trip has already and miss one it brings: then each place that
+  * comes speaks for itself */
+ const alone=l=>{for(const d of ds)for(const o of d.options)if((o.stops||[]).length===1&&o.stops[0]===l&&o.desc)return plainly(o.desc);return DESC[l]||"";};
+ const placesIn=(t,ls)=>{const has=l=>t.includes(nm(l));if(!t||ls.every(has)||!st.some(y=>!ls.includes(y.loc)&&has(y.loc)))return t;
+  const each=ls.map(l=>[nm(l),alone(l).replace(/[.\s]+$/,"")]).filter(x=>x[1]);return ls.length===1?(each[0]||["",""])[1]:each.map(x=>x[1].includes(x[0])?x[1]:x[0]+": "+x[1]).join(". ");};
+ const seenG=new Set(),ghostOf=(d,j,want,reason,off)=>{const o=d.options[j]||{};
+  const T1=reason?{came:want.map(l=>({loc:l,n:usualNights(l)})),gone:[]}:tryIt(d,j,pairsOf(off).map(([k,v])=>[ds.find(x=>x.key===k),+v]).filter(x=>x[0]));
+  /* nothing new to sleep in: only the order would change */
+  if(!T1.came.length)return null;
+  const id=JSON.stringify([T1.came,T1.gone]);if(!reason){if(seenG.has(id))return null;seenG.add(id);}
+  const locs=T1.came.map(x=>x.loc),swap=T1.gone.length>0,n=T1.came.reduce((a,x)=>a+x.n,0),od0=sayNights(plainly(o.desc||""),n),od=placesIn(T1.came.some(x=>st.some(y=>y.loc===x.loc))?od0:od0.replace(/\bmore (?=Tokyo nights)/,""),locs);
+  let desc=reason?(od?od.replace(/[.\s]*$/,"")+". ":"")+cap(reason):swap?`replaces ${andList(T1.gone.map(saidAs))}${od?". "+cap(od):""}`:od;
   /* an ending that changes which airport the trip flies from says it here, where the choice is made */
-  /* an option that moves the trip to another airport says so inside its sentence, in plain words (owner, 2026-09-12) */
+  /* an option that moves the trip to another airport says so inside its sentence, in plain words */
   if(!reason){const j=t=>{desc=desc.replace(/[.\s]+$/,"")+(desc?", ":"")+t+".";};
-   if(o.out&&o.out!==apOut)j(`flying home from ${apName(o.out)}`);
-   if(o.in&&o.in!==apIn)j(`arriving at ${apName(o.in)}`);}
+   desc=portsTrue(desc,T1.to);const [i1,o1]=T1.to,a1=T1.now[0].loc,z1=T1.now[T1.now.length-1].loc,far=(l,c)=>{const L=APLEG[l+">"+c];return L?hmS(L[0]):"";};
+   if(o1!==apOut){if(!desc.includes(APS[o1]))j(`flying home from ${apName(o1)}`);}
+   /* the airport was the traveller's choice and stays: the row says how far the new last stop is from it */
+   else if(z1!==st[st.length-1].loc&&far(z1,o1)&&!new RegExp(`(?:then|through|a) ${APS[o1]}\\b`).test(desc))j(`then ${far(z1,o1)} to ${apShort(o1)}`);
+   if(i1!==apIn)j(`arriving at ${apName(i1)}`);
+   else if(a1!==st[0].loc&&far(a1,i1))j(`${far(a1,i1)} from ${apShort(i1)}`);}
   const g={t:"ghost",locs,name:locs.length<2?nm(locs[0]):locs.slice(0,-1).map(nm).join(", ")+" and "+nm(locs[locs.length-1]),kind:kindOf(sp,locs[0]),
-   parts:locs.map(l=>({n:nm(l),k:kindOf(sp,l)})),swap:!!swap,
-   n,desc,rec:j===defOf(d),dis:!!reason,k:d.key,j,off:off||""};
-  /* one decision, one control: only the first of the places a decision brings carries the map handle — the rest are
-   * plotted, and their title says they travel with it */
-  locs.forEach((l,ix)=>{if(reason){if(dimFor[l]==null)dimFor[l]=reason;}
-   else if(addFor[l]==null)addFor[l]={k:d.key,j,off:off||"",swap:!!swap,lead:ix===0,with:nm(locs[0]),n};});
+   parts:locs.map(l=>({n:nm(l),k:kindOf(sp,l)})),swap,
+   n,desc,more:T1.came.length-1,rec:j===defOf(d),dis:!!reason,why:reason?cap(reason):"",k:d.key,j,off:off||""};
   return g;};
  /* where the option's stops actually land, and what they would add: assemble the route again with the option on and
   * align the two sequences — the ghost then sits at the place the assembler puts it, never at a guessed position */
  const withOpt=(d,j,extra)=>{const t=Object.assign({},R.ch,extra||{});t[d.key]=j;const nl=assembleOnce(sp,t).locs;
   const own=new Set(((d.options[j]||{}).stops||[]).concat((d.options[j]||{}).cities||[]));
-  const defs=defsFor(nl);let m=0,at=null,n=0;const adds=[];
-  for(let k=0;k<nl.length;k++){
-   if(m<R.locs.length&&R.locs[m]===nl[k]){m++;continue;}
-   /* every night the option inserts counts, the split's own extra nights included; its own place fixes where it falls */
-   if(own.has(nl[k])&&at==null)at=m;
-   /* a repeat visit of a city already on the route is a SPLIT of that stay, not new nights (owner, 2026-09-12: Nikkō
-    * read "+3 nights: 1 in Nikkō, 2 back in Tokyo" — it is one night, and it splits whatever Tokyo has) */
-   if(d.owner.type==="city"&&d.owner.at==="split"&&BASE.has(nl[k])&&R.locs.includes(nl[k]))continue;
-   n+=defs[k];adds.push([nl[k],defs[k]]);}
-  return at==null?null:{at,n,adds};};
+  let m=0;for(let k=0;k<nl.length;k++){if(m<R.locs.length&&R.locs[m]===nl[k]){m++;continue;}if(own.has(nl[k]))return {at:m};}
+  return null;};
  const posOf=at=>at>=st.length?endPos:rowAt(at);
  const slotPos=d=>{if(d.owner.type==="leg"){
    for(let p=0;p<cl.length-1;p++){if(!legJoins(d.owner,cl[p],cl[p+1],R.reversed))continue;
@@ -854,29 +896,22 @@ function trip(sp){
  const swPos=(d,set)=>{let best=-1;[...set].forEach(c=>{if(firstAt[c]!=null&&firstAt[c]>best)best=firstAt[c];});
   if(best>=0)return rowAt(best)+1;const p=cl.findIndex(c=>(d.options[R.ch[d.key]]||{cities:[]}).cities.includes(c));
   return p>0&&cityPos[p-1]!=null?rowAt(cityPos[p-1])+1:1;};
- /* what a choice would take off the trip: ask the assembler, the same way the Remove buttons do */
- const goneIf=(d,j)=>{const t=Object.assign({},R.ch);t[d.key]=j;const nl=new Set(assembleOnce(sp,t).locs);
-  return R.locs.filter(l=>!nl.has(l));};
+ const put=(p,r,g)=>{if(g)ghosts.push({p,r,g});};
  ds.forEach(d=>{if(inBar(d))return;
   if(isSlot(d)){if(R.ch[d.key]===0)return;const o=d.options[0];if(!(o.stops||[]).length)return;
-   let rs=friendly(sp,d,0,R),w=withOpt(d,0),off="",gone=null;
+   let rs=friendly(sp,d,0,R),w=withOpt(d,0),off="";
    /* the pair that rules each other out (Nikkō and Yudanaka on one leg): with the other one on, this is a swap */
-   if(rs){const sw=swapOff(sp,d,0,R);if(sw){rs=null;off=sw.keys;gone=sw.gone;w=withOpt(d,0,sw.patch);}}
-   ghosts.push({p:w&&!rs?posOf(w.at):slotPos(d),r:0,g:ghostOf(d,0,o.stops,rs,gone,w,off)});}
+   if(rs){const sw=swapOff(sp,d,0,R);if(sw){rs=null;off=sw.keys;w=withOpt(d,0,sw.patch);}}
+   put(w&&!rs?posOf(w.at):slotPos(d),0,ghostOf(d,0,o.stops,rs,off));}
   else if(isCitySw(d)){const set=new Set((d.options[R.ch[d.key]]||{}).cities||[]),seen=new Set();
    d.options.forEach(o=>(o.cities||[]).forEach(c=>{if(set.has(c)||seen.has(c))return;seen.add(c);
     const t=new Set(set);t.add(c);const j=optFor(d,t,c);if(j<0)return;
     const reason=friendly(sp,d,j,R);if(reason&&firstAt[c]!=null)return;  /* a refused city already on the trip says nothing */
-    /* the option may not keep the city that is there now — then this is a swap, and the stops that leave with it are named */
-    const keeps=[...set].every(x=>((d.options[j]||{}).cities||[]).includes(x));
-    const gone=reason||keeps?null:goneIf(d,j).sort((a,b)=>(set.has(b)?1:0)-(set.has(a)?1:0));
     const w=withOpt(d,j);
-    ghosts.push({p:w&&!reason?posOf(w.at):swPos(d,set),r:1,g:ghostOf(d,j,[c],reason,gone,w)});}));}
+    put(w&&!reason?posOf(w.at):swPos(d,set),1,ghostOf(d,j,[c],reason));}));}
   else if(isEnd(d)){const fams=endFamilies(d),on=((d.options[R.ch[d.key]]||{}).stops)||[],covered=new Set();
    const push=(j,locs)=>{const w=withOpt(d,j),rs=friendly(sp,d,j,R);
-    /* one ending replaces another: what this one would take off the trip is named first, as a swap */
-    const gone=rs?null:goneIf(d,j);
-    ghosts.push({p:w&&!rs?posOf(w.at):endPos,r:2,g:ghostOf(d,j,locs,rs,gone,w)});};
+    put(w&&!rs?posOf(w.at):endPos,2,ghostOf(d,j,locs,rs));};
    /* a place at a time: the row says what that one place adds, and the option it lands on is the one whose stops are
     * exactly the ending as it stands plus this place. A place already on the route is not offered — its row removes it */
    Object.keys(fams).forEach(k=>{const F=fams[k];F.all.forEach(j=>covered.add(j));
@@ -884,77 +919,96 @@ function trip(sp){
     F.places.forEach(p=>{if(on.indexOf(p)>=0)return;
      const j=F.find(here.concat([p]));if(j<0||j===R.ch[d.key])return;push(j,[p]);});});
    d.options.forEach((o,j)=>{if(j===R.ch[d.key]||!(o.stops||[]).length||covered.has(j))return;push(j,o.stops);});}});
+ /* the map: one label for one option, on the first of its places no smaller option has taken, naming what comes with it */
+ ghosts.map(x=>x.g).filter(g=>!g.dis).sort((a,b)=>a.locs.length-b.locs.length).forEach(g=>{const l=g.locs.find(x=>!addFor[x]&&firstAt[x]==null&&XY[x]);if(!l)return;
+  const rest=g.locs.filter(x=>x!==l);addFor[l]={k:g.k,j:g.j,off:g.off,swap:g.swap,rest:rest.length<3?andList(rest.map(nm)):rest.length+" more"};});
  /* ── the two figures ── */
  const lIn=st.length&&APLEG[st[0].loc+">"+apIn],lOut=st.length&&APLEG[st[st.length-1].loc+">"+apOut];
- let mins=0,unk=0;const add=L=>{if(L)mins+=L[0];else unk++;};
- add(lIn);for(let i=1;i<st.length;i++)add(LEG[st[i-1].loc+">"+st[i].loc]);add(lOut);
+ let mins=0,unk=0;const add=L=>{if(L)mins+=Math.max(5,Math.round(L[0]/5)*5);else unk++;};
+ add(lIn);for(let i=1;i<st.length;i++)add(legOf(st[i-1].loc,st[i].loc));add(lOut);
  const total=st.reduce((a,s)=>a+s.n,0);
- return {R,st,cl,ds,count,firstAt,owner,ownFirst,srcOf,rec,items,ghosts,addFor,dimFor,apIn,apOut,lIn,lOut,mins,unk,total};}
+ return {R,st,cl,ds,count,firstAt,owner,ownFirst,srcOf,rec,items,ghosts,addFor,apIn,apOut,lIn,lOut,mins,unk,total};}
 
 /* ---------- a plain plan: the stop string the chat handed over, drawn as it stands ----------
  * the same rows, the same map and the same arriving legs as a route, but nothing to add or swap: the shape of a plan
- * is settled in the chat, and the page only moves the nights or drops a stop (owner, 2026-09-13) */
-function parsePlan(t){return String(t||"").split(",").map(x=>x.trim()).filter(Boolean).map(tok=>{
- let loc=tok,n=null;const c=tok.lastIndexOf(":");
- if(c>0){const v=parseInt(tok.slice(c+1),10);if(v>0){n=v;loc=tok.slice(0,c);}}
- return {loc:visitOf(loc)[0],n};}).filter(x=>x.loc&&(XY[x.loc]||NIGHTS[x.loc]));}
+ * is settled in the chat, and the page only moves the nights or drops a stop */
+/* a stop is a place, or an inn by name (`inn:asaba:1`), which stands in its own town. One the kit does not know stays on
+ * the plan as it was written, with no point on the map and no times */
+function parsePlan(t){return listOf(t).map(tok=>{const c=tok.lastIndexOf(":"),v=c>0?nightsOf(tok.slice(c+1)):null;
+ const word=v?tok.slice(0,c):tok,m=/^inn:(.+)$/.exec(word),inn=m&&INN[m[1]]?m[1]:null;
+ return {loc:inn?INN[inn][1]:m?m[1]:visitOf(word)[0],inn,raw:m&&!inn?word:null,n:v?v.n:null,r:!!(v&&v.r)};}).filter(x=>x.loc);}
 /* the stop string as the route tool takes it: a second visit to a place says so */
 function planStr(st){const seen={};return st.map(s=>{const n=(seen[s.loc]=(seen[s.loc]||0)+1);
- return visitStr(s.loc,n)+":"+s.n;}).join(",");}
-function planStops(p){const toks=parsePlan(p.plan),locs=toks.map(t=>t.loc),defs=defsFor(locs);
- return toks.map((t,i)=>({loc:t.loc,key:"p:"+i,n:t.n!=null?Math.min(stepMax(t.loc),t.n):defs[i],def:defs[i],min:1,max:stepMax(t.loc)}));}
-/* a stop dropped from a plan is not gone: it waits where it was, as a dashed row, until a new address arrives. The
- * address itself carries only the live stops (owner, 2026-09-13) */
-const PLANOFF={};
+ return (s.inn?"inn:"+s.inn:s.raw||visitStr(s.loc,n))+":"+s.n+(s.r?"r":"");}).join(",");}
+function planStops(p){const toks=parsePlan(p.plan),defs=defsFor(toks.map(t=>t.loc));
+ return toks.map((t,i)=>Object.assign(t,{key:"p:"+i,n:t.n!=null?t.n:defs[i],def:defs[i]}));}
+/* a plan's stop taken off: the two halves of a stay it stood between are one stay again */
+function planOff(i){const p=SECTIONS[SEC],st=planStops(p),gone=st.splice(i,1)[0];if(!gone)return;
+ const off=(PLANOFF[SEC]=PLANOFF[SEC]||[]);off.forEach(x=>{if(x.at>i)x.at--;});
+ const x={s:gone,at:i},a=st[i-1],b=st[i];
+ if(a&&b&&a.loc===b.loc&&!a.inn&&!b.inn&&a.r===b.r){a.n+=b.n;x.half=b.n;st.splice(i,1);off.forEach(y=>{if(y.at>i)y.at--;});}
+ off.push(x);p.plan=planStr(st);}
+/* and put back where it was, the stay split again if it was one */
+function planOn(ix){const p=SECTIONS[SEC],st=planStops(p),off=PLANOFF[SEC]||[],x=off[ix];if(!x)return;
+ const at=Math.min(x.at,st.length),a=st[at-1],back=[x.s];
+ if(x.half&&a&&a.n>x.half){a.n-=x.half;back.push(Object.assign({},a,{n:x.half}));}
+ st.splice(at,0,...back);off.splice(ix,1);off.forEach(y=>{if(y.at>at)y.at+=back.length;});p.plan=planStr(st);}
+/* a stop dropped from a plan is not gone: it waits where it was, as a dashed row. The address carries only the live stops */
 function planTrip(p){const st=planStops(p);
  const count={},firstAt={};st.forEach((x,i)=>{count[x.loc]=(count[x.loc]||0)+1;if(firstAt[x.loc]==null)firstAt[x.loc]=i;});
  const items=[{t:"ap",dir:"in"}];
  st.forEach((x,i)=>{if(i)items.push({t:"leg",a:st[i-1].loc,b:x.loc,after:i-1});items.push({t:"row",si:i});});
  items.push({t:"ap",dir:"out"});
  const f=st.length&&st[0].loc,l=st.length&&st[st.length-1].loc;
- const ap=(loc,side,tk)=>!loc?"—":((tk&&APLEG[loc+">"+tk]?tk:null)||(loc==="tokyo"?"HND":null)||(AP[loc]||{})[side]||"—");
+ const ap=(loc,side,tk)=>!loc?"—":((tk&&AIRPORTS.includes(tk)?tk:null)||(loc==="tokyo"?"HND":null)||(AP[loc]||{})[side]||"—");
  const apIn=ap(f,"in",(p.in||"").toUpperCase()),apOut=ap(l,"out",(p.out||"").toUpperCase());
  const lIn=f&&APLEG[f+">"+apIn],lOut=l&&APLEG[l+">"+apOut];
- let mins=0,unk=0;const add=L=>{if(L)mins+=L[0];else unk++;};
- add(lIn);for(let i=1;i<st.length;i++)add(LEG[st[i-1].loc+">"+st[i].loc]);add(lOut);
+ let mins=0,unk=0;const add=L=>{if(L)mins+=Math.max(5,Math.round(L[0]/5)*5);else unk++;};
+ add(lIn);for(let i=1;i<st.length;i++)add(legOf(st[i-1].loc,st[i].loc));add(lOut);
  /* the waiting rows keep the slot they were taken from — the ones still waiting move up as the plan shortens, so a
   * dashed row always sits where its stop would go back */
- const gh=(PLANOFF[SEC]||[]).map((x,ix)=>[x,ix]).sort((a,b)=>a[0].at-b[0].at||a[0].orig-b[0].orig)
-  .map(([x,ix])=>{const at=Math.min(x.at,st.length),k=kindAny(x.loc);
+ const gh=(PLANOFF[SEC]||[]).map((x,ix)=>[x,ix]).sort((a,b)=>a[0].at-b[0].at)
+  .map(([{s:x,at:slot},ix])=>{const at=Math.min(slot,st.length),k=kindAny(x.loc);
   const pos=at<st.length?items.findIndex(it=>it.t==="row"&&it.si===at):items.length-1;
   return {p:pos<0?items.length-1:pos,r:0,g:{locs:[x.loc],name:nm(x.loc),kind:k,parts:[{n:nm(x.loc),k}],
    swap:false,n:x.n,desc:DESC[x.loc]||"",rec:false,dis:false,pk:ix}};});
  return {plan:true,st,cl:[],ds:[],count,firstAt,owner:st.map(()=>null),ownFirst:{},srcOf:{},rec:new Set(),
-  items,ghosts:gh,addFor:{},dimFor:{},apIn,apOut,lIn,lOut,mins,unk,total:st.reduce((a,x)=>a+x.n,0)};}
+  items,ghosts:gh,addFor:{},apIn,apOut,lIn,lOut,mins,unk,total:st.reduce((a,x)=>a+x.n,0)};}
 
 /* ---------- the rows ---------- */
+/* every description reads as a sentence, however its source line starts and ends */
+const sent=t=>t?t[0].toUpperCase()+t.slice(1)+(/[.!?]$/.test(t)?"":"."):"";
 const bandOf=loc=>{const r=NQ(loc);return [Math.max(1,r[3]==null?r[0]:r[3]),Math.max(1,r[4]==null?r[2]:r[4])];};
-/* one night either way is a number, not a range: "usually 3", never "usually 3–3" */
-const bandText=loc=>{const [lo,hi]=bandOf(loc);return "usually "+(lo===hi?lo:lo+"–"+hi);};
-const stepMax=loc=>bandOf(loc)[1]+2;
-function nightsCtl(loc,key,n,warn){const [lo,hi]=bandOf(loc),mx=hi+2;
+/* one night either way is a number, not a range: "usually 3 nights", never "usually 3–3" */
+const bandText=loc=>{const [lo,hi]=bandOf(loc);return "usually "+(lo===hi?lo:lo+"–"+hi)+(hi===1?" night":" nights");};
+/* the buttons stop at a month; a longer stay written in an address stands */
+const STEPMAX=30;
+function nightsCtl(loc,key,n,warn){
  return `<span class="nn"><button data-nk="${esc(key)}" data-d="-1"${n<=1?" disabled":""} aria-label="One night fewer at ${esc(nm(loc))}">−</button>`
  +`<span class="n${warn?" warnb":""}">${n}</span><span class="u">${n===1?"night":"nights"}</span>`
- +`<button data-nk="${esc(key)}" data-d="1"${n>=mx?" disabled":""} aria-label="One night more at ${esc(nm(loc))}">+</button></span>`;}
-function ghostCtl(n){return `<span class="nn ghostn"><button disabled tabindex="-1" aria-hidden="true">−</button>`
- +`<span class="n">${n}</span><span class="u">${n===1?"night":"nights"}</span><button disabled tabindex="-1" aria-hidden="true">+</button></span>`;}
+ +`<button data-nk="${esc(key)}" data-d="1"${n>=STEPMAX?" disabled":""} aria-label="One night more at ${esc(nm(loc))}">+</button></span>`;}
+/* where to stay there: the inn the plan names, else the catalogue's page for the place or its one inn */
+function stayHtml(s){const x=s.inn?[INN[s.inn][0],INN[s.inn][2]]:STAY[s.loc];
+ return !x?"":!x[1]?"":`<a class="stay" href="${esc(x[1])}" target="_blank" rel="noopener">${esc((/ in /.test(x[0])?"":"Ryokan: ")+x[0])} ↗</a>`;}
 function rowHtml(T,sp,i,leg){const s=T.st[i],loc=s.loc,k=kindOf(sp,loc),own=T.owner[i];
  const rep=T.firstAt[loc]!==i,[lo,hi]=bandOf(loc);
  const off=T.count[loc]===1&&(s.n<lo||s.n>hi);
  /* the amber is a warning about a choice: it belongs to nights the reader set. Where the settled target itself cannot
   * be met inside every usual range, the row the fit had to trim states its range plainly instead of flagging it */
- const mine=off&&s.n!==s.def;
+ const mine=off&&!!byHand[s.key];
  const src=T.srcOf[loc];
  let d1;
  if(rep){const oo=own?own.d.options[T.R.ch[own.d.key]]:null;
   /* a city the ending brings back is that city again: its own line, not the ending's (the ending is on its own row) */
   const byEnd=own&&own.d.owner&&own.d.owner.type==="end";
   d1=byEnd&&DESC[loc]?DESC[loc]
-   :oo&&(oo.stops||[]).concat(oo.cities||[]).includes(loc)&&oo.desc?oo.desc:`back in ${nm(loc)}, the same stay`;}
+   :oo&&(oo.stops||[]).concat(oo.cities||[]).includes(loc)&&oo.desc?oo.desc:`back in ${nm(loc)}`;}
  else d1=DESC[loc]||(src&&src.lead?plainly(src.o.desc||""):"");
+ /* a stay booked room only, and a stop the kit holds no times or map point for, say so */
+ const note=(known(loc)?"":"Not a place this kit knows, so it isn't on the map and its travel times are missing. ")+((T.plan?s.r:roomOnly[s.key])?"Room only, no dinner. ":"");
  /* every solid row carries an action: the row a decision put there can be removed — from any of the places one decision
-  * brought, since they come and go together — and a city the spine cannot drop reads "fixed" */
- let act=`<span class="fixed">fixed</span>`,grp="";
+  * brought, since they come and go together — and a city the spine cannot drop has no control */
+ let act="",grp="";
  if(T.plan)act=`<button class="act rm" data-prm="${i}" title="Takes ${esc(nm(loc))} off the plan">Remove</button>`;
  else if(own){const gone=[...new Set(T.owner.map((o,ix)=>o&&o.d.key===own.d.key&&o.j===own.j?T.st[ix].loc:null)
    .filter(l=>l&&T.count[l]===1))].map(nm);
@@ -964,38 +1018,38 @@ function rowHtml(T,sp,i,leg){const s=T.st[i],loc=s.loc,k=kindOf(sp,loc),own=T.ow
   const lead=T.ownFirst[own.d.key+"/"+own.j];
   if(lead===i)act=`<button class="act rm" data-k="${esc(own.d.key)}" data-j="${own.j}" title="Takes ${esc(what)} off the trip">Remove</button>`;
   /* the places one decision brought come and go together: the later rows name the row that carries the button */
-  else act=`<span class="fixed">with ${esc(nm(T.st[lead].loc))}</span>`;}
- const rk=off&&!(T.plan&&!mine)?`<span class="rk ${mine?"range":"grp"}">${bandText(loc)}</span>`
-  :`<span class="rk">${T.rec.has(loc)&&!rep?"recommended":""}</span>`;
+  else act=`<span class="fixed">Goes if you remove ${esc(nm(T.st[lead].loc))}</span>`;}
+ const rk=off&&mine?`<span class="rk range">${bandText(loc)}</span>`
+  :`<span class="rk">${""}</span>`;
  return `<div class="row ${cls(k)}"><span class="no">${String(i+1).padStart(2,"0")}</span>`
- +`<span class="nm"><span class="nmt">${esc(nm(loc))}</span><span class="kindtag">${KINDTAG[k]}</span>${leg||""}`
- +`<span class="d">${esc(d1)}</span></span>${rk}${nightsCtl(loc,s.key,s.n,mine)}<span class="ax">${act}</span></div>`;}
+ +`<span class="nm"><span class="nmt">${esc(nm(loc))}</span><span class="kindtag">${kindWord(k)}</span>${leg||""}`
+ +`<span class="d">${esc(note+sent(d1))}</span>${stayHtml(s)}</span>${rk}${nightsCtl(loc,s.key,s.n,mine)}<span class="ax">${act}</span></div>`;}
 function ghostHtml(g,no){
  /* a ghost that brings more than one place names each of them with its own kind */
- const parts=(g.parts||[{n:g.name,k:g.kind}]).map(p=>`<span class="nmt">${esc(p.n)}</span><span class="kindtag">${KINDTAG[p.k]}</span>`).join(`<span class="gl">·</span>`);
+ const parts=(g.parts||[{n:g.name,k:g.kind}]).map(p=>`<span class="nmt">${esc(p.n)}</span><span class="kindtag">${kindWord(p.k)}</span>`).join(`<span class="gl">·</span><wbr>`);
+ /* a place this route cannot take is not on offer, so it is not in the list */
+ if(g.dis)return "";
  const word=g.swap?"Swap":"Add";
- return `<div class="row ghost ${cls(g.kind)}${g.dis?" dis":""}"`
- +(g.dis?` title="${esc(g.desc)}"`
-  :g.pk!=null?` role="button" tabindex="0" data-pk="${g.pk}" aria-label="Put ${esc(g.name)} back"`
+ return `<div class="row ghost ${cls(g.kind)}"`
+ +(g.pk!=null?` role="button" tabindex="0" data-pk="${g.pk}" aria-label="Put ${esc(g.name)} back"`
   :` role="button" tabindex="0" data-k="${esc(g.k)}" data-j="${g.j}"${g.off?` data-off="${esc(g.off)}"`:""} aria-label="${word} ${esc(g.name)}"`)
- +`><span class="no">+</span><span class="nm">${parts}`
- +`<span class="d">${esc(g.desc)}</span></span><span class="rk">${g.rec&&!g.dis?"recommended":""}</span>`
- /* a place that is not offered here has no nights to promise: the column stays empty rather than quoting a figure
-  * for a stay that cannot happen */
- +(g.dis?`<span class="nn ghostn"></span>`:ghostCtl(g.n))
- +`<span class="ax">${g.dis?"":`<span class="act add" aria-hidden="true">${word}</span>`}</span></div>`;}
+ +`><span class="no"></span><span class="nm">${parts}<span class="d">${esc(sent(g.desc))}</span></span>`
+ +`<span class="rk">${g.rec?"Recommended":""}</span><span class="gn">${g.n} ${g.n===1?"night":"nights"}</span>`
+ +`<span class="ax"><span class="act add" aria-hidden="true">${word}</span></span></div>`;}
+const byWay=L=>(L[4]?`, by way of ${esc(L[4])}`:"")+(L[5]?`, ${L[5]===1?"one flight":"two flights"} a day`:"");
 /* the leg no longer sits between two rows, so it names the place it came from on the row it arrives at */
-function legInline(a,b){const L=LEG[a+">"+b],fr=esc(nm(a));
+function legInline(a,b){const L=legOf(a,b),fr=esc(nm(a));
+ if(a===b)return `<span class="legin">a second stay, no travel</span>`;
  if(!L)return `<span class="legin q"><b>to confirm</b> from ${fr}</span>`;
- return `<span class="legin"><b>${hmS(L[0])}</b> ${modeWord(L[2])} from ${fr}</span>`;}
+ return `<span class="legin"><b>${hmS(L[0])}</b> ${modeWord(L[2],L[1])} from ${fr}${byWay(L)}</span>`;}
 /* the ride in from the airport is the same thing: the first stop's own arriving leg */
-function apInline(code,L){const fr=esc(apShort(code));
- if(!L)return `<span class="legin q"><b>to confirm</b> from ${fr}</span>`;
- return `<span class="legin"><b>${hmS(L[0])}</b> ${modeWord(L[2])} from ${fr}</span>`;}
+function apInline(code,L){const fr=esc(apShort(code)),by=change1(code)?`, after a flight from Tokyo, usually ${hmS(change1(code))}`:"";
+ if(!L)return `<span class="legin q"><b>to confirm</b> from ${fr}${by}</span>`;
+ return `<span class="legin"><b>${hmS(L[0])}</b> ${modeWord(L[2],L[1])} from ${fr}${byWay(L)}${by}</span>`;}
 /* the flight home still closes the list on its own line: it goes after the last stop, not into one */
-function apOutHtml(code,L){const t=L?`<b>${hmS(L[0])}</b> ${modeWord(L[2])}`:"<b>to confirm</b>";
- return `<div class="legrow"><span class="ap">depart ${esc(apName(code))} ✈</span> · ${t}</div>`;}
-function itinHtml(T,sp){const q={};
+function apOutHtml(code,L,last){const t=L?`<b>${hmS(L[0])}</b> ${modeWord(L[2],L[1])}`:"<b>to confirm</b>",by=L?byWay(L):"";
+ return `<div class="legrow"><span class="ap">Fly home from ${esc(apName(code))}</span> · <span class="t">${t} from ${last?esc(nm(last)):"the last stop"}${by}</span>${change1(code)?`, then usually a ${hmS(change1(code))} flight to Tokyo`:""}</div>`;}
+function itinHtml(T,sp){const q={};TOLD=false;
  /* inside one position: the place attached to the city just above, then the city switches, then the end */
  T.ghosts.map((x,i)=>[x,i]).sort((a,b)=>a[0].p-b[0].p||a[0].r-b[0].r||a[1]-b[1]).forEach(x=>{(q[x[0].p]=q[x[0].p]||[]).push(x[0].g);});
  let out="";
@@ -1008,79 +1062,92 @@ function itinHtml(T,sp){const q={};
   (q[p]||[]).forEach(g=>{out+=ghostHtml(g);});
   const it=T.items[p];if(!it)break;
   if(it.t==="row")out+=rowHtml(T,sp,it.si,legInto[it.si]||"");
-  else if(it.t==="ap"&&it.dir==="out")out+=apOutHtml(T.apOut,T.lOut);}
- return `<div class="itin">${out}</div>`;}
-
-/* ---------- the summary: the nights against the target, and the travel ---------- */
-/* two figures, and one reserved line under the nights for the difference to the target — so saying it moves nothing */
-function sumHtml(T){const over=T.total-target,tone=over>0?"over":over<0?"under":"ok";
- const flag=over>0?`${over} too many`:over<0?`${-over} too few`:"";
- return `<div class="sum"><div class="stat ${tone}"><b>${T.total}</b> <span class="u">nights</span><span class="flag">${flag}</span></div>`
- +`<div class="stat"><b>${hmS(T.mins)}</b> <span class="u">of travel${T.unk?` + ${T.unk} to confirm`:""}</span><span class="flag"></span></div></div>`;}
+  else if(it.t==="ap"&&it.dir==="out")out+=apOutHtml(T.apOut,T.lOut,(T.st[T.st.length-1]||{}).loc);}
+ return `<div class="itin">${out}</div>${T.st.length?`<p class="times">Times run from door to door, with changes and waits. Tokyo is timed from Tokyo Station, so allow 20–30 minutes more from a hotel elsewhere in the city.</p>`:""}`;}
 
 /* ---------- the map: the same control as the list ---------- */
-function frame(locs,pad,ar){ar=ar||1.4;const pts=locs.map(l=>XY[l]).filter(Boolean);if(!pts.length)return {vb:"0 0 560 400",k:1};
+function frame(locs,pad,ar,lo){ar=ar||1.4;const pts=locs.map(l=>XY[l]).filter(Boolean);if(!pts.length)return {vb:"0 0 560 400",k:1};
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const W=Math.max(x1-x0,ar*(y1-y0),60)/pad,H=W/ar;
+ const W=Math.max(x1-x0,ar*(y1-y0),lo||200)/pad,H=W/ar;
  return {vb:`${((x0+x1)/2-W/2).toFixed(1)} ${((y0+y1)/2-H/2).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`,k:W/560};}
 const mapData=(locs,pad,ar)=>`data-locs="${[...new Set(locs)].join(",")}" data-pad="${pad}" data-ar="${ar}"`;
 const OFF={n:[0,-11],s:[0,14],e:[9,4],w:[-9,4],ne:[8,-7],nw:[-8,-7],se:[8,12],sw:[-8,12]};
 const ANC={n:"middle",s:"middle",e:"start",w:"end",ne:"start",nw:"end",se:"start",sw:"end"};
 const dirOf=l=>(XY[l]||[0,0,"e"])[2];
-const lineSegs=st=>{let g="";for(let i=1;i<st.length;i++){const a=XY[st[i-1].loc],b=XY[st[i].loc];if(!a||!b)continue;
- const L=LEG[st[i-1].loc+">"+st[i].loc];
- g+=`<line class="rt${L&&/flight/.test(L[2])?" f":""}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;}return g;};
-function mapCtl(T,sp){const on=new Set(T.st.map(s=>s.loc));
- const all=[...new Set(T.st.map(s=>s.loc).concat(Object.keys(T.addFor),Object.keys(T.dimFor)))].filter(l=>XY[l]);
+/* a flight is drawn as a low arc, so it never lies along the train line it passes over */
+const lineSegs=(st,arc)=>{let g="";for(let i=1;i<st.length;i++){const a=XY[st[i-1].loc],b=XY[st[i].loc];if(!a||!b)continue;
+ const L=legOf(st[i-1].loc,st[i].loc);
+ const fl=L&&/flight/.test(L[2]);
+  if(fl){const s=a[0]<b[0]?1:-1;g+=`<path class="rt f" d="M${a[0]} ${a[1]} Q${((a[0]+b[0])/2+s*(b[1]-a[1])*arc).toFixed(1)} ${((a[1]+b[1])/2-s*(b[0]-a[0])*arc).toFixed(1)} ${b[0]} ${b[1]}"/>`;continue;}
+  g+=`<line class="rt${fl?" f":""}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;}return g;};
+/* where a trip flies, the map keeps to the side that holds more of it, close enough to read; the one or two places on the
+ * other side become a name at the edge, on the line that leads there */
+function farSide(st){const g=[[]];st.forEach((s,i)=>{const L=i&&legOf(st[i-1].loc,s.loc);if(L&&L[3])g.push([]);if(XY[s.loc])g[g.length-1].push(s.loc);});
+ const sets=[];g.filter(x=>x.length).forEach(x=>{const m=sets.filter(y=>x.some(l=>y.has(l))),n=new Set(x);m.forEach(y=>{y.forEach(l=>n.add(l));sets.splice(sets.indexOf(y),1);});sets.push(n);});
+ if(sets.length<2)return null;sets.sort((a,b)=>b.size-a.size||(a.has("tokyo")?1:0)-(b.has("tokyo")?1:0));
+ const near=sets[0],far=[...new Set(sets.slice(1).flatMap(x=>[...x]))];return near.size>1&&far.length<3?{near,far}:null;}
+function mapCtl(T,sp){const on=new Set(T.st.map(s=>s.loc)),cut=farSide(T.st),by=(a,b)=>Math.hypot(XY[a][0]-XY[b][0],XY[a][1]-XY[b][1]),here=(cut?[...cut.near]:[...on]).filter(l=>XY[l]),
+  /* an option far outside the trip would shrink the whole map to fit it in: the list has it */
+  wide=Math.max(0,...here.map(a=>Math.max(...here.map(b=>by(a,b))))),span=cut?60:Math.max(90,.6*wide),close=l=>(!cut||!cut.far.includes(l))&&here.some(n=>by(l,n)<span);
+ const all=[...new Set(T.st.map(s=>s.loc).concat(Object.keys(T.addFor)))].filter(l=>XY[l]&&(on.has(l)?!cut||!cut.far.includes(l):close(l)));
  const f=frame(all,.72,3);let g="";
- all.forEach(l=>{const p=XY[l],d=dirOf(l),o=OFF[d]||OFF.e,k=kindOf(sp,l),isOn=on.has(l);
-  const a=T.addFor[l],dim=!isOn&&!a?plainly(T.dimFor[l]||nm(l)):null;
-  const dot=isOn?`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="${(4.2*f.k).toFixed(2)}" fill="${tint(k)}"/>`
-   :`<circle class="off" cx="${p[0]}" cy="${p[1]}" r="${(4.2*f.k).toFixed(2)}"/>`;
+ all.forEach(l=>{const p=XY[l],d=dirOf(l),o=OFF[d]||OFF.e,isOn=on.has(l),a=T.addFor[l];
+  const dot=`<circle class="${isOn?"dot":"off"}" cx="${p[0]}" cy="${p[1]}" r="${((isOn?4.2:3.6)*f.k).toFixed(2)}"/>`;
   /* a place comes off the map only when the cross really takes it off: every night of it must belong to one decision
    * (a city the route splits — Tokyo under Nikkō — stays fixed, and the split's own mark is the one that removes it),
    * and of the places one decision brings, only the first carries the handle */
-  let rm=null,belong=null;
+  let rm=null;
   if(isOn){const ix=T.st.map((s,i)=>s.loc===l?i:-1).filter(i=>i>=0),ow=ix.filter(i=>T.owner[i]);
-   if(ow.length&&ow.length===ix.length){const o=T.owner[ow[0]],lead=T.ownFirst[o.d.key+"/"+o.j];
-    if(ix.indexOf(lead)>=0)rm=o;else belong=nm(T.st[lead].loc);}}
-  /* a place already on the trip is never also a dashed option: the swap that would put a second Tokyo at the far end
-   * belongs to its own row in the list, not to the dot the trip already starts from, which stays a plain filled name */
-  const again=null;
-  const gl=a&&!isOn?"+":"";
-  /* the two swaps read alike, in words: "Tokyo instead", "+ Beppu instead" — no glyph to learn */
-  const lab=isOn?(rm?`${esc(nm(l))} <tspan class="x">×</tspan>`:again?`${esc(nm(l))} <tspan class="x">instead</tspan>`:esc(nm(l)))
-   :(a&&a.lead?`+ ${esc(nm(l))}${a.swap?` <tspan class="x">instead</tspan>`:""}`:esc(nm(l)));
+   if(ow.length&&ow.length===ix.length){const o=T.owner[ow[0]];if(ix.indexOf(T.ownFirst[o.d.key+"/"+o.j])>=0)rm=o;}}
+  /* a swap reads in words: "+ Beppu instead" — no glyph to learn */
+  const lab=isOn?esc(nm(l))+(rm?` <tspan class="x">×</tspan>`:""):`+ ${esc(nm(l))}${a.rest?(a.rest.includes(" and ")?", ":" and ")+esc(a.rest):""}${a.swap?` <tspan class="x">instead</tspan>`:""}`;
   const txt=`<text class="${isOn?"on":"off"}" x="${(p[0]+o[0]*f.k).toFixed(1)}" y="${(p[1]+o[1]*f.k).toFixed(1)}" text-anchor="${ANC[d]||"start"}">${lab}</text>`;
-  const at=`data-x="${p[0]}" data-y="${p[1]}" data-dir="${d}"${isOn?' data-on="1"':""}${!isOn&&a&&a.lead?` data-plus="${gl}"`:""}`;
-  const act=isOn?(rm?{k:rm.d.key,j:rm.j,t:"Take "+nm(l)+" off the trip"}
-    :again?{k:again.k,j:again.j,t:"Put "+nm(l)+" back on, at the other end"}:null)
-   :(a&&a.lead?{k:a.k,j:a.j,off:a.off,t:(a.swap?"Swap in ":"Add ")+nm(l)}:null);
-  const ttl=act?act.t:isOn?(belong?nm(l)+" — comes and goes with "+belong:nm(l)+" — fixed on this route")
-   :(a?nm(l)+" — comes with "+a.with:dim||nm(l));
-  const hit=`<circle class="hit" cx="${p[0]}" cy="${p[1]}" r="0"/>`;
-  g+=act?`<g class="opt mk" ${at} role="button" tabindex="0" data-k="${esc(act.k)}" data-j="${act.j}"${act.off?` data-off="${esc(act.off)}"`:""} aria-label="${esc(ttl)}"><title>${esc(ttl)}</title>${hit}${dot}${txt}</g>`
-   :`<g class="mk${dim&&!isOn?" dis":""}" ${at}><title>${esc(ttl)}</title>${dot}${txt}</g>`;});
- return `<svg class="jm" ${mapData(all,.72,3)} viewBox="${f.vb}" role="img" aria-label="The route, and every place a decision could add"><path class="land" d="${JP}"/>${lineSegs(T.st)}${g}</svg>`;}
+  const at=`data-x="${p[0]}" data-y="${p[1]}" data-dir="${d}"${isOn?' data-on="1"':""}`;
+  const act=isOn?(rm?{k:rm.d.key,j:rm.j,t:"Take "+nm(l)+" off the trip"}:null)
+   :{k:a.k,j:a.j,off:a.off,t:(a.swap?"Swap in ":"Add ")+nm(l)+(a.rest?(a.rest.includes(" and ")?", ":" and ")+a.rest:"")};
+  g+=act?`<g class="opt mk" ${at} role="button" tabindex="0" data-k="${esc(act.k)}" data-j="${act.j}"${act.off?` data-off="${esc(act.off)}"`:""} aria-label="${esc(act.t)}"><circle class="hit" cx="${p[0]}" cy="${p[1]}" r="0"/>${dot}${txt}</g>`
+   :`<g class="mk" ${at}>${dot}${txt}</g>`;});
+ if(cut){const st=T.st.map(s=>s.loc),is=l=>cut.far.includes(l),i=st.findIndex((l,k)=>k&&is(l)!==is(st[k-1])),n=is(st[i])?st[i-1]:st[i],t=is(st[i])?st[i]:st[i-1];
+  const word=is(st[0])&&is(st[st.length-1])?"Flights to and from ":is(st[0])?"Flight from ":"Flight to ";
+  g+=`<g class="mk far" data-on="1" data-dir="n" data-from="${XY[n].slice(0,2)}" data-to="${XY[t].slice(0,2)}"><text class="on">${word}${esc(nm(t))}</text></g>`;}
+ return `<svg class="jm" ${mapData(all,.72,3)}${cut||wide<110?' data-cut="1"':""} viewBox="${f.vb}" role="img" aria-label="Map of the route"><path class="land" d="${JP}"/>${lineSegs(T.st,cut?.14:.3)}${g}</svg>`;}
 const DIRS=["n","s","e","w","ne","nw","se","sw"];
 const ovA=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
 /* --fs is authored in user units as 11.5*(viewBox/pixel), so every label renders at 11.5px
    whatever the frame; the loop then picks each label a side that collides with nothing. */
-function paintMap(sv,u,narrow){sv.style.setProperty("--fs",((narrow?10.2:11.5)*u).toFixed(3));
+function paintMap(sv,u,narrow){sv.style.setProperty("--fs",(13*u).toFixed(3));
  sv.querySelectorAll("rect.pill,line.ld").forEach(r=>r.remove());
  /* the tap circles are sized at the very end of fitMaps; back to nothing before any measuring starts */
  sv.querySelectorAll("circle.hit").forEach(c=>c.setAttribute("r",0));
  const k=(sv.viewBox.baseVal.width||560)/560,px=3.2*u,py=2.2*u;
- const gs=[...sv.querySelectorAll("g.mk")];
- const dots=gs.map(gg=>{const x=+gg.dataset.x,y=+gg.dataset.y,r=4.6*k;return {x:x-r,y:y-r,w:2*r,h:2*r};});
- const labs=[];
+ const gs=[...sv.querySelectorAll("g.mk")],vb=sv.viewBox.baseVal;gs.forEach(g=>{g.style.display="";});
+ /* the name at the edge sits where its line leaves the frame */
+ sv.querySelectorAll("g.far").forEach(g=>{const [a,b]=g.dataset.from.split(",").map(Number),[c,d]=g.dataset.to.split(",").map(Number),mx=70*u,my=26*u,near=(p,x,y)=>Math.hypot(p.x-x,p.y-y)<1,at=[];let q=[a,b];
+  for(const e of sv.querySelectorAll("path.rt.f")){let n;try{n=e.getTotalLength();}catch(x){break;}const s=e.getPointAtLength(0),z=e.getPointAtLength(n),fwd=near(s,a,b)&&near(z,c,d);if(!fwd&&!(near(z,a,b)&&near(s,c,d)))continue;
+   for(let i=0;i<=n;i+=4*u){const p=e.getPointAtLength(fwd?i:n-i);if(i>30*u&&(p.x<vb.x+mx||p.x>vb.x+vb.width-mx||p.y<vb.y+my||p.y>vb.y+vb.height-my))break;q=[p.x,p.y];at.push(q);}break;}
+  g.dataset.x=q[0].toFixed(1);g.dataset.y=q[1].toFixed(1);g.dataset.at=JSON.stringify([1,.85,.7,.55,.4].map(f=>at[Math.round((at.length-1)*f)]||q));});
+ gs.forEach(g=>{const c=g.querySelector("circle.dot,circle.off");if(c)c.setAttribute("r",((g.dataset.on?5.2:4.2)*u).toFixed(2));});
+ /* the dot as drawn: its size was set for the first frame, which a narrow page then changes */
+ const rad=gg=>{const c=gg.querySelector("circle.dot,circle.off");return (c?+c.getAttribute("r"):4.2*k)+.8*u;};
+ const dots=gs.map(gg=>{const x=+gg.dataset.x,y=+gg.dataset.y,r=rad(gg);return {x:x-r,y:y-r,w:2*r,h:2*r};});
+ /* an optional place counts only once it has found room, so it never pushes a stop of the trip about */
+ const none={x:-1e6,y:-1e6,w:0,h:0},full=dots.slice();gs.forEach((g,i)=>{if(!g.dataset.on||g.classList.contains("far"))dots[i]=none;});
+ const labs=[],solid=[];sv.querySelectorAll(".rt:not(.f)").forEach(e=>{try{const n=e.getTotalLength();for(let i=0;i<=n;i+=5*u)solid.push(e.getPointAtLength(i));}catch(x){}});
  /* a label sits beside its dot; where that side is taken it steps further out, alternating above and below, and keeps
   * a hairline leader back to the dot so the further-out ones still read as that place's name */
- /* on a phone a tight cluster (Osaka, Nara, Kōyasan, Arima) needs to step further out before a side comes free */
- const STEP=narrow?[1,1.9,2.8,3.7,4.8,6,7.4]:[1,1.9,2.8,3.7];
+ /* a tight cluster (Osaka, Nara, Kōyasan, Arima) needs to step further out before a side comes free */
+ const STEP=[1,1.9,2.8,3.7,4.8,6,7.4];
  const put=(t,x,y,d,st)=>{const o=OFF[d]||OFF.e,sc=st||1;
-  t.setAttribute("x",(x+o[0]*k*sc).toFixed(1));t.setAttribute("y",(y+o[1]*k*sc).toFixed(1));t.setAttribute("text-anchor",ANC[d]||"start");};
+  t.setAttribute("x",(x+o[0]*k*sc).toFixed(1));t.setAttribute("y",(y+o[1]*k*sc).toFixed(1));t.setAttribute("text-anchor",ANC[d]||"start");
+  /* then moved so the whole pill, not only the lettering, stands clear of its own dot, by the same gap on every side */
+  let b;try{b=t.getBBox();}catch(e){return;}
+  const g=rad(t.parentNode)+(3+(sc-1)*9)*u,q=d.length>1?.72:1,L=b.x-px,R=b.x+b.width+px,T=b.y-py,B=b.y+b.height+py;
+  const dx=/e/.test(d)?x+g*q-L:/w/.test(d)?x-g*q-R:x-(L+R)/2,dy=/s/.test(d)?y+g*q-T:/n/.test(d)?y-g*q-B:y-(T+B)/2;
+  t.setAttribute("x",(x+o[0]*k*sc+dx).toFixed(1));t.setAttribute("y",(y+o[1]*k*sc+dy).toFixed(1));};
+ /* how much of the route's own line a label would cover, sampled every few pixels: enough to prefer a clear side */
+ const line=[];sv.querySelectorAll(".rt").forEach(e=>{try{const n=e.getTotalLength();for(let i=0;i<=n;i+=3*u)line.push(e.getPointAtLength(i));}catch(x){}});
+ const onLine=r=>line.reduce((a,p)=>a+(p.x>r.x&&p.x<r.x+r.w&&p.y>r.y&&p.y<r.y+r.h?1:0),0)*6*u*u;
  /* the label each place already has, so a repaint starts from the full name again */
  gs.forEach(gg=>{const t=gg.querySelector("text");if(!t)return;
   if(t.dataset.full==null)t.dataset.full=t.innerHTML;else t.innerHTML=t.dataset.full;});
@@ -1088,63 +1155,88 @@ function paintMap(sv,u,narrow){sv.style.setProperty("--fs",((narrow?10.2:11.5)*u
  const order=gs.map((g,i)=>i).sort((a,b)=>(gs[b].dataset.on?1:0)-(gs[a].dataset.on?1:0));
  const place=gi=>{const gg=gs[gi],t=gg.querySelector("text");if(!t)return null;
   const x=+gg.dataset.x,y=+gg.dataset.y,pref=gg.dataset.dir||"e";
-  let best=null,bestOv=Infinity,done=false;
-  for(const sc of STEP){
-   for(const d of [pref,...DIRS.filter(q=>q!==pref)]){put(t,x,y,d,sc);
-    let b;try{b=t.getBBox();}catch(e){return null;}
-    const r={x:b.x-px,y:b.y-py,w:b.width+2*px,h:b.height+2*py};
-    let ov=labs.reduce((a,q)=>a+ovA(r,q),0);
-    dots.forEach((q,qi)=>{if(qi!==gi)ov+=ovA(r,q);});
-    /* the nearer side wins ties: stepping out is only worth it when it clears a real collision */
-    if(ov<bestOv-.5){bestOv=ov;best=[d,r,sc];}
-    if(ov<=0){done=true;break;}}
-   if(done)break;}
+  let best=null,bestOv=Infinity;
+  const grow=(r,m)=>({x:r.x-m,y:r.y-m,w:r.w+2*m,h:r.h+2*m}),
+   apart=(a,q)=>Math.hypot(Math.max(0,a.x-q.x-q.w,q.x-a.x-a.w),Math.max(0,a.y-q.y-q.h,q.y-a.y-a.h));
+  for(const sc of STEP)for(const d of [pref,...DIRS.filter(q=>q!==pref)]){put(t,x,y,d,sc);
+   let b;try{b=t.getBBox();}catch(e){return null;}
+   const r={x:b.x-px,y:b.y-py,w:b.width+2*px,h:b.height+2*py};
+   /* covering another label or dot matters most; then room round the label, a clear line, and no other dot close enough
+    * to be taken for its own; then the nearer side, level with the dot, and the side the place asks for */
+   const hard=labs.reduce((a,q)=>a+ovA(r,q),0)+dots.reduce((a,q,qi)=>a+(qi===gi?0:ovA(r,q)),0);
+   let ov=hard*50+labs.reduce((a,q)=>a+ovA(grow(r,4*u),q),0)*.5+onLine(grow(r,2*u))*25;
+   dots.forEach((q,qi)=>{if(qi!==gi)ov+=Math.max(0,12*u-apart(r,q))*16*u;});
+   /* a name that stepped out points back at its dot: never across another place's dot, or it reads as that place's name */
+   if(sc>1&&!gg.classList.contains("far")){const o=OFF[d]||OFF.e,len=Math.hypot(o[0],o[1])||1,
+     ends=[[Math.max(r.x,Math.min(x,r.x+r.w)),Math.max(r.y,Math.min(y,r.y+r.h))],[r.x+r.w/2-o[0]/len*r.w/2.6,r.y+r.h/2-o[1]/len*r.h/2.2]];
+    dots.forEach((q,qi)=>{if(qi===gi||q===none)return;const X=q.x+q.w/2,Y=q.y+q.h/2;
+     const near=Math.min(...ends.map(([ex,ey])=>{const L=(ex-x)**2+(ey-y)**2||1,f=Math.max(0,Math.min(1,((X-x)*(ex-x)+(Y-y)*(ey-y))/L));return f<.1?Infinity:Math.hypot(x+f*(ex-x)-X,y+f*(ey-y)-Y);}));
+     if(near<q.w/2+3*u)ov+=6000*u*u;});}
+   /* the flight's name stands well clear of the train line, or it reads as a name for it */
+   if(gg.classList.contains("far")&&solid.length)ov+=Math.max(0,45*u-Math.min(...solid.map(p=>apart(r,{x:p.x,y:p.y,w:0,h:0}))))*90*u;
+   /* and off the edge of the map, by as much as the other names */
+   if(gg.classList.contains("far"))ov+=(Math.max(0,9*u-(r.y-vb.y))+Math.max(0,9*u-(vb.y+vb.height-r.y-r.h))+Math.max(0,9*u-(vb.x+vb.width-r.x-r.w)))*60*u;
+   ov+=(sc-1)*(gg.classList.contains("far")?900:70)*u*u+(d===pref?0:d==="e"||d==="w"?4:8)*u*u;
+   if(ov<bestOv-.01){bestOv=ov;best=[d,r,sc,hard,onLine(r)];}}
   if(!best)return null;
-  put(t,x,y,best[0],best[2]);return {ov:bestOv,rect:best[1],dir:best[0],step:best[2]};};
- order.forEach(gi=>{const gg=gs[gi];let res=place(gi);
-  /* on a phone a dashed label that still collides falls back to its mark alone */
-  if(res&&narrow&&!gg.dataset.on&&res.ov>0){gg.querySelector("text").textContent=gg.dataset.plus||"+";res=place(gi);}
+  put(t,x,y,best[0],best[2]);return {ov:best[3],rect:best[1],dir:best[0],step:best[2],line:best[4],score:bestOv};};
+ /* the flight's name may stand anywhere along the part of its line in sight: the first point with a clear place beside it */
+ const along=gi=>{const gg=gs[gi],pts=JSON.parse(gg.dataset.at||"[]"),go=q=>{gg.dataset.x=q[0].toFixed(1);gg.dataset.y=q[1].toFixed(1);return place(gi);};let b=null;
+  pts.forEach((q,i)=>{const z=go(q);if(z&&(!b||z.score+i*60*u*u<b.v))b={v:z.score+i*60*u*u,q};});return b?go(b.q):place(gi);};
+ order.forEach(gi=>{const gg=gs[gi],far=gg.classList.contains("far"),opt=!gg.dataset.on,me=full[gi];
+  /* an optional place with no room for its dot and its name beside it, clear of the route, is left to the list */
+  const res=opt&&(dots.some(q=>ovA(me,q)>0)||labs.some(q=>ovA(me,q)>0))?null:far?along(gi):place(gi);
+  if(opt&&(!res||res.ov>0||res.line>0||res.step>1.9)){gg.style.display="none";return;}
+  if(opt)dots[gi]=me;
   if(!res)return;
   labs.push(res.rect);
   /* a label that stepped out keeps a leader from the dot to the near edge of its pill */
-  if(res.step>1){const o=OFF[res.dir]||OFF.e,len=Math.hypot(o[0],o[1])||1;
+  if(res.step>1&&!far){const o=OFF[res.dir]||OFF.e,len=Math.hypot(o[0],o[1])||1;
    const ux=o[0]/len,uy=o[1]/len,r0=5.2*k;
    const cx=res.rect.x+res.rect.w/2,cy=res.rect.y+res.rect.h/2;
    const ln=document.createElementNS("http://www.w3.org/2000/svg","line");
    ln.setAttribute("class","ld");ln.setAttribute("x1",(+gg.dataset.x+ux*r0).toFixed(1));ln.setAttribute("y1",(+gg.dataset.y+uy*r0).toFixed(1));
    ln.setAttribute("x2",(cx-ux*res.rect.w/2.6).toFixed(1));ln.setAttribute("y2",(cy-uy*res.rect.h/2.2).toFixed(1));
-   gg.insertBefore(ln,gg.firstChild);}
+   /* under every name, so it never runs through one */
+   sv.insertBefore(ln,sv.querySelector("g.mk"));}
   const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
   r.setAttribute("class","pill");r.setAttribute("x",res.rect.x.toFixed(1));r.setAttribute("y",res.rect.y.toFixed(1));
   r.setAttribute("width",res.rect.w.toFixed(1));r.setAttribute("height",res.rect.h.toFixed(1));r.setAttribute("rx",(2*u).toFixed(1));
   gg.insertBefore(r,gg.querySelector("text"));});}
 function fitMaps(){document.querySelectorAll("svg.jm").forEach(sv=>{
- const w=sv.getBoundingClientRect().width||560;
+ const w=sv.getBoundingClientRect().width;if(w<40)return;  /* no room yet: drawn when there is */
  const locs=(sv.dataset.locs||"").split(",").filter(Boolean),pad=+sv.dataset.pad||.75;
  /* a phone gets a taller banner: the same places in a squarer frame have room for their labels */
  const narrow=w<=600;
- let ar=+sv.dataset.ar||1.4;if(narrow)ar=Math.min(ar,1.2);else if(w<900)ar=Math.min(ar,1.5);
+ let ar=+sv.dataset.ar||1.4;if(narrow)ar=Math.min(ar,1.2);else if(w<900)ar=Math.min(ar,1.5);const cut=sv.dataset.cut;
  /* the map is a locator, not the page: a wider frame at the same width is a shorter one, and the labels keep their
-  * on-screen size because the type scales with the frame (owner, 2026-09-12) */
- ar=Math.max(ar,w/(narrow?330:320));
- if(locs.length)sv.setAttribute("viewBox",frame(locs,narrow?pad*.88:pad,ar).vb);  /* a little more room at the edges on a phone */
+  * on-screen size because the type scales with the frame */
+ ar=cut?Math.max(narrow?.95:1.5,w/(narrow?400:440)):Math.max(ar,w/(narrow?330:320));
+ if(locs.length)sv.setAttribute("viewBox",frame(locs,cut?.84:narrow?pad*.88:pad,ar,/* Hokkaido is drawn wider: its coast is long and plain close to */cut?(locs.includes("sapporo")?200:110):200).vb);  /* a little more room at the edges on a phone */
  paintMap(sv,(sv.viewBox.baseVal.width||560)/w,narrow);
- /* grow the frame so no label (with its pill) can fall outside the map — twice, because the repaint may move a label
+ /* grow the frame so no label (with its pill) can fall outside the map — again, because the repaint may move a label
   * to a side the first pass had not reserved */
- for(let pass=0;pass<2;pass++){
+ for(let pass=0;pass<6;pass++){
   const vb=sv.viewBox.baseVal;let x0=vb.x,y0=vb.y,x1=vb.x+vb.width,y1=vb.y+vb.height,grew=0;
-  sv.querySelectorAll("g.mk").forEach(gg=>{let b;try{b=gg.getBBox();}catch(e){return;}
+  sv.querySelectorAll("g.mk").forEach(gg=>{if(gg.style.display)return;let b;try{b=gg.getBBox();}catch(e){return;}
    if(b.x<x0){x0=b.x;grew=1}if(b.y<y0){y0=b.y;grew=1}
    if(b.x+b.width>x1){x1=b.x+b.width;grew=1}if(b.y+b.height>y1){y1=b.y+b.height;grew=1}});
   if(!grew)break;
-  const W=Math.max(x1-x0,ar*(y1-y0))*1.04,H=W/ar,cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const W=Math.max(x1-x0,ar*(y1-y0))*(pass<1?1.06:1.02),H=W/ar,cx=(x0+x1)/2,cy=(y0+y1)/2;
   sv.setAttribute("viewBox",`${(cx-W/2).toFixed(1)} ${(cy-H/2).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`);
   /* the last pass only widens the frame around the labels where they already sit — repainting could move one back out */
-  if(pass)break;
+  if(pass>4)break;
   paintMap(sv,W/w,narrow);}
- /* the tap area last: 44px across on a phone, so a mark is a finger-sized target without ever having widened the frame */
- const u2=(sv.viewBox.baseVal.width||560)/w,r=((narrow?22:16)*u2).toFixed(1);
- sv.querySelectorAll("circle.hit").forEach(c=>c.setAttribute("r",r));});}
+ /* the tap area last: up to 44px across on a phone, never past halfway to the next dot, so no two of them overlap */
+ const u2=(sv.viewBox.baseVal.width||560)/w,most=(narrow?22:16)*u2,at=[...sv.querySelectorAll("g.mk:not(.far)")].filter(g=>!g.style.display).map(g=>[+g.dataset.x,+g.dataset.y]);
+ sv.querySelectorAll("circle.hit").forEach(c=>{const x=+c.getAttribute("cx"),y=+c.getAttribute("cy");
+  const near=Math.min(...at.map(p=>Math.hypot(p[0]-x,p[1]-y)).filter(d=>d>.01),Infinity)/2;c.setAttribute("r",Math.min(most,near).toFixed(1));});});}
+/* a press on the map belongs to the label under it, else to the nearest dot within a fingertip — a place the route fixes
+ * included, so a press on Kyoto never adds its neighbour */
+function markAt(sv,X,Y){const under=document.elementsFromPoint(X,Y).find(x=>x.matches&&x.matches("svg.jm text,svg.jm tspan,svg.jm rect.pill"));
+ if(under)return under.closest("g.mk");
+ let best=null,d=24;sv.querySelectorAll("g.mk:not(.far)").forEach(g=>{if(g.style.display)return;const c=g.querySelector("circle.dot,circle.off").getBoundingClientRect();
+  const q=Math.hypot(c.x+c.width/2-X,c.y+c.height/2-Y);if(q<d){d=q;best=g;}});return best;}
 
 /* ---------- preferences and constraints: the only controls outside the list and the map ---------- */
 /* a choice set in a field: every option visible in the list, and an option the route cannot take says why in its own
@@ -1158,50 +1250,88 @@ function choiceHtml(T,d,labelOf,aria){const ch=T.R.ch[d.key];
  const w=Math.max(...d.options.map((o,j)=>labelOf(o,j).length));
  return `<span class="pfsel"><select data-sel="${esc(d.key)}" aria-label="${esc(aria)}" style="width:calc(${w}ch + 1.9rem)">${opts}</select></span>`;}
 const fld=(lab,val,cap)=>`<div class="pf"><span class="pfl">${lab}</span><span class="pfv">${val}</span>${cap?`<span class="pfc">${cap}</span>`:""}</div>`;
-/* a plan has no route behind it: no start, no direction, no target — the bar states what the plan comes to */
-function planBarHtml(T){return `<div class="chat"><div class="pfs">`
- +`<div class="pf"><span class="pfl">Nights</span><span class="pfv num">${T.total}</span></div>`
- +`<div class="pf"><span class="pfl">Travel</span><span class="pfv num">${hmS(T.mins)}</span>${T.unk?`<span class="pfc">+ ${T.unk} to confirm</span>`:""}</div>`
- +fld("Arrive",esc(apName(T.apIn)),"")+fld("Depart",esc(apName(T.apOut)),"")
- +`</div></div>`;}
-function barHtml(T,sp){const F=[];
- /* the stepper is the row stepper, exactly: same buttons, same figure, no unit word — the label already says nights */
- F.push(fld("Total nights",
-  `<span class="nn tgt"><button data-tgt="-1"${target<=1?" disabled":""} aria-label="One night fewer">−</button>`
-  +`<span class="n">${target}</span>`
-  +`<button data-tgt="1"${target>=40?" disabled":""} aria-label="One night more">+</button></span>`,
-  `runs ${sp.band.join("–")}`));
- /* where the trip starts, and which way round it runs, are route decisions — they sit in the row as fields like the
-  * rest, not as a line of their own. Where the reverse IS one of the start options it stays in Start under its own
-  * name: one choice, one field. A route with neither keeps neither field */
+/* the airport menus hold what a ticket is likely to say: the airports with long-haul flights and the ones nearest this end of the
+ * trip. An address or a plan may still name any other, and it shows while it is chosen */
+/* a smaller airport is offered where it is the place's own, or nearer over land than any with long-haul flights */
+const nearAps=l=>{const a=AP[l]||{},t=c=>(APLEG[l+">"+c]||[1e9])[0],big=Math.min(...ABROAD.map(t));
+ return [a.in,a.out].concat((a.near||[]).filter(c=>t(c)<big&&!APLEG[l+">"+c][3]));};
+function apSel(T,side){const code=side==="in"?T.apIn:T.apOut,loc=T.st.length?T.st[side==="in"?0:T.st.length-1].loc:null;
+ const opts=(code==="—"?[["","to confirm"]]:[]).concat(AIRPORTS.filter(c=>c===code||(APLEG[loc+">"+c]&&(ABROAD.includes(c)&&(!APLEG[loc+">"+c][4]||c==="HND"||c==="NRT")||nearAps(loc).includes(c)))).map(c=>[c,apName(c)]));
+ return `<span class="pfsel"><select data-ap="${side}" aria-label="${side==="in"?"Airport you arrive at":"Airport you fly home from"}">`
+  +[["Long-haul flights",c=>ABROAD.includes(c)],["Usually with a change in Tokyo",c=>c&&!ABROAD.includes(c)],["",c=>!c]].map(([g,f])=>{const l=opts.filter(o=>f(o[0])).map(([c,t])=>`<option value="${c}"${c===code||(!c&&code==="—")?" selected":""}>${esc(t)}</option>`).join("");
+   return l&&g?`<optgroup label="${g}">${l}</optgroup>`:l;}).join("")+`</select></span>`;}
+/* Undo steps back one change; the other puts the route back as the kit draws it, at the length and ticket asked for */
+const againBtn=(plan,c)=>`<button class="act${c||""}" data-again="1"${plan&&FIRST[SEC]===SECTIONS[SEC].plan?" disabled":""}>Start again</button>`;
+const sumHtml=(nights,T,note,off,plan)=>`<div class="sum"><span class="fig">${nights}</span><span class="fig">${T.unk?"at least ":""}<b>${hmS(T.mins)}</b> travel${plusFlight(T)?`<small>+${hmS(plusFlight(T))}${change1(T.apIn)&&change1(T.apOut)?", two flights via Tokyo":" flight via Tokyo"}</small>`:""}</span>`
+ +`<p class="note${/^(Your plan: )?\d+ stays?$/.test(note)?" cnt":""}" aria-live="polite">${esc(note).replace(/This route usually runs [^.]*\./,m=>off?`<b class="off">${m}</b>`:m)}</p><div class="again"><button class="act" data-undo="1"${STEPS>0?"":" disabled"}>Undo</button>${againBtn(plan)}</div></div>`;
+const staysOf=T=>`${T.st.length} ${T.st.length===1?"stay":"stays"}`+(T.unk?`, ${T.unk} travel ${T.unk===1?"time":"times"} to confirm`:"");
+/* the start and the flights: fields on a wide page, one line of words on a phone until it is pressed */
+let FLOPEN=false;
+const fieldsHtml=(T,F)=>`<div class="chat${FLOPEN?" open":""}"><button class="fold" data-fold="1" aria-expanded="${FLOPEN}"><span>Into ${esc(apName(T.apIn))}, home from ${esc(apName(T.apOut))}</span><b>${FLOPEN?"Close":"Change"}</b></button><div class="pfs">${F.slice(0,-2).join("")}<div class="air">${F.slice(-2).join("")}</div></div></div>`;
+/* a plan has no route behind it: no start, no direction, no target */
+function planBarHtml(T){return sumHtml(`<b>${T.total}</b> ${T.total===1?"night":"nights"}`,T,SAID||"Your plan: "+staysOf(T),false,true)
+ +fieldsHtml(T,[fld("Fly into",apSel(T,"in"),""),fld("Home from",apSel(T,"out"),"")]);}
+function barHtml(T,sp){const F=[],less=(sp.cities||[])[0]&&(sp.cities[0]==="tokyo"||((sp.cities[0].options||[{}])[0].cities||[])[0]==="tokyo")&&!T.firstAt.hasOwnProperty("tokyo")?bandOf("tokyo")[0]:0,[lo,hi]=sp.band.map(x=>x-less),out=target<lo||target>hi,k=n=>n===1?"1 night":n+" nights";
+ const nights=`<span class="nn tgt"><button data-tgt="-1"${T.st.every(r=>r.n<=1)?" disabled":""} aria-label="One night fewer">−</button>`
+  +`<span class="n">${T.total}</span><button data-tgt="1"${target>=40?" disabled":""} aria-label="One night more">+</button></span> ${T.total===1?"night":"nights"}`;
+ /* the nights asked for and the nights on the stops are one sentence, so the two never read as a contradiction */
+ const d=T.total-target,suits=out?` This route usually runs ${lo}–${hi} nights.`:"";
+ const note=SAID?SAID+(out?suits:""):d<0?`${k(-d)} fewer than the ${target} asked for. Press + to add ${d===-1?"it":"them"}.${suits}`:d>0?`${k(d)} more than the ${target} asked for.${suits}`:out?suits.trim():staysOf(T);
+ /* where the trip starts, and which way round it runs, are route decisions. Where the reverse IS one of the start
+  * options it stays in Start under its own name: one choice, one field. A route with neither keeps neither field */
  const sd=startDec(sp),dd=dirDec(sp);
- if(sd)F.push(fld("Start",choiceHtml(T,sd,o=>o.label,sd.question||"Where does the trip start?")));
+ if(sd)F.push(fld("Start",choiceHtml(T,sd,o=>o.label+(/^No Tokyo\b/.test(o.desc||"")&&!/Tokyo/.test(o.label)?", no Tokyo":""),sd.question||"Where does the trip start?")));
  if(dd&&(!sd||dd.key!==sd.key))
   F.push(fld("Direction",choiceHtml(T,dd,o=>o.label||(o.reverse?"The other way round":"As drawn"),dd.question||"Which way round?")));
- const over=T.total-target,tone=over>0?"over":over<0?"under":"";
- const flag=over>0?`${over} too many`:over<0?`${-over} too few`:"";
- F.push(`<div class="pf"><span class="pfl">Nights on the route</span><span class="pfv num${tone?" "+tone:""}">${T.total}</span>${flag?`<span class="pfc ${tone}">${esc(flag)}</span>`:""}</div>`);
- F.push(`<div class="pf"><span class="pfl">Travel</span><span class="pfv num">${hmS(T.mins)}</span>${T.unk?`<span class="pfc">+ ${T.unk} to confirm</span>`:""}</div>`);
- F.push(fld("Arrive",esc(apName(T.apIn)),""));
- F.push(fld("Depart",esc(apName(T.apOut)),""));
- return `<div class="chat"><div class="pfs">`+F.join("")+`</div></div>`;}
-/* the one bar control the list itself does not own: the target nights */
-document.addEventListener("click",e=>{const t=e.target.closest?e.target.closest("[data-tgt]"):null;
- if(!t||t.disabled)return;
- if(cur)Object.keys(nightsOv).forEach(k=>{if(k.indexOf(SID(cur)+"/")===0)delete nightsOv[k];});
- setHash({nights:Math.max(1,Math.min(40,target+(+t.dataset.tgt))),set:setPart(true),n:""});});
-
+ F.push(fld("Fly into",apSel(T,"in"),""),fld("Home from",apSel(T,"out"),""));
+ return sumHtml(nights,T,note,!SAID&&d!==0||out,false)+fieldsHtml(T,F);}
 /* ---------- the page ---------- */
-function giveHtml(T){const stops=planStr(T.st);
- const cmd=`plan "${stops}" --in ${T.apIn} --out ${T.apOut}`;
- /* the command is the route tool's own shorthand, place ids and all; the line above it is the same plan in the names
-  * the page uses, so the couple can read what they are handing over before they hand it over */
- const plan=T.st.map(s=>`${esc(nm(s.loc))} <b>${s.n}</b>`).join(`<span class="s">·</span>`);
- return `<div class="give"><b>Give this to your assistant</b><div class="plan">${plan}<span class="s">·</span>in at <b>${esc(apName(T.apIn))}</b><span class="s">·</span>home from <b>${esc(apName(T.apOut))}</b></div><div class="cbox"><code id="cmd">${esc(cmd)}</code>`
- +`<button class="copy" data-copy="1">Copy</button></div>`
- +`<p>Paste that line into the chat and the kit's route tool prices the whole trip, leg by leg, and checks it.</p></div>`;}
-/* the routes under discussion, in the order the link names them — the rest wait behind one button */
-let MORE=false;
+/* the same trip as a walk along its own route, so the assistant can go on from it with every option still open. Every
+ * answer is written: at a given length the tool would settle the ones left out by itself */
+function walkCmd(T){
+ /* a ticket the route cannot be walked on (it lands somewhere the chosen start does not, or so far from the first stop
+  * that the tool would turn the route round) is handed over as the plan alone */
+ const own=airportsOf(cur,T.st,true)[0],first=T.st[0].loc,clash=decs(cur).some(d=>{const o=d.options[T.R.ch[d.key]]||{},a=REV?o.out:o.in,z=REV?o.in:o.out;
+  return (a&&a!==T.apIn)||(z&&z!==T.apOut);});
+ if(clash||(!REV&&T.apIn!==own&&!((AP[first]||{}).near||[]).includes(T.apIn)))return "";
+ const q=v=>/[^\w.@=-]/.test(v)?`"${v}"`:v,ds=decs(cur);
+ /* one stay of a city slept in twice is named by its number: without it the tool shares the figure between the two */
+ const at=s=>{const k=nKey(s.key.slice(SID(cur).length+1));return k===s.loc&&T.st.filter(x=>x.loc===s.loc).length>1?k+"@1":k;};
+ return `spine ${slugOf(cur)} --total ${T.total} --in ${T.apIn} --out ${T.apOut}`+(REV?" --reverse":"")+(REPEAT?" --repeat":"")
+  +ds.map(d=>` --set ${q(d.key+"="+(T.R.ch[d.key]+1))}`).join("")
+  +T.st.map(s=>` --nights ${at(s)}=${s.n}${roomOnly[s.key]?"r":""}`).join("");}
+function giveHtml(T){
+ /* the route tool's own shorthand, place ids and all; the line above it is the same plan in the names the page uses, so
+  * the reader can see what they are handing over */
+ const said=`My Japan trip, ${T.total} ${T.total===1?"night":"nights"}: ${T.st.map(s=>nm(s.loc)+" "+s.n).join(", ")}. Into ${apName(T.apIn)}, home from ${apName(T.apOut)}.`;
+ const cmd=`plan "${planStr(T.plan?T.st:T.st.map(s=>({loc:s.loc,n:s.n,r:roomOnly[s.key]})))}" --in ${T.apIn} --out ${T.apOut}`;
+ const walk=T.plan?"":walkCmd(T);
+ const plan=T.st.map((s,i)=>`<span class="np">${esc(nm(s.loc))} <b>${s.n}</b>${i?"":s.n===1?" night":" nights"}</span>`).join(`<span class="s">·</span><wbr>`);
+ return `<div class="give"><h2>Give this to your assistant</h2><div class="plan">${plan}<span class="s">·</span>into <b>${esc(apName(T.apIn))}</b><span class="s">·</span>home from <b>${esc(apName(T.apOut))}</b></div>`
+ +`<button class="copy" data-copy="1">Copy this trip</button>`
+ +`<p>Then paste it into the chat where you're planning, and carry on from there.</p>`
++`<textarea id="cmd" readonly hidden rows="8">${esc(said+"\n\nFor my assistant, the same trip for the kit's route tool:\n"+cmd+(walk?"\n"+walk:""))}</textarea>${againBtn(!!T.plan," phoneagain")}</div>`;}
+/* two or three routes at once: what separates them, a line each; the lines are the tabs */
+/* where a route goes, each place once, in order */
+const placesOf=st=>[...new Set(st.map(s=>s.loc))].map(l=>esc(nm(l))).join("\u00a0· ");
+/* an airport long-haul flights don't use is one more flight inside Japan, there or back */
+const change1=c=>CONN[c]||0,plusFlight=T=>change1(T.apIn)+change1(T.apOut);
+const flightsOf=T=>(change1(T.apIn)?1:0)+(change1(T.apOut)?1:0)+[T.lIn,T.lOut].concat(T.st.slice(1).map((s,k)=>legOf(T.st[k].loc,s.loc))).reduce((a,L)=>a+((L&&L[3])||0),0);
+const statOf=T=>({pl:placesOf(T.st),n:T.total,t:(T.unk?"at least ":"")+hmS(T.mins)+(plusFlight(T)?`<small>+${hmS(plusFlight(T))}</small>`:""),f:flightsOf(T)});
+const cmpRow=(name,at,on,x,why)=>`<tr${on?' class="on"':""}><th scope="row"><button class="tab${on?" on":""}" ${at}${on?' aria-pressed="true"':""}><b>${esc(name)}${on?`<i>shown below</i>`:""}</b>${x?`<span class="pl">${x.pl}</span>`:""}<span class="fr">${esc(why)}</span></button></th>`
+ +`<td class="bf">${esc(why)}</td>`+(x?`<td>${x.n}</td><td>${x.t}</td><td>${x.f}</td>`:`<td colspan="3"></td>`)+`<td class="go">${on?"":"<i></i>"}</td></tr>`;
+const cmpTable=(rows,same)=>`<table class="cmp${same?" same":""}"><thead><tr><th scope="col">Route</th><th scope="col" class="bf">Good for</th><th scope="col">Nights</th><th scope="col">Travel</th><th scope="col">Flights</th><td class="go"></td></tr></thead><tbody>${rows}</tbody></table>`;
+function sideBySide(){if(SECTIONS.length<2)return "";const at=SEC,out=SECTIONS.map((p,i)=>{loadSec(i);const T=isPlanSec(p)?planTrip(p):cur?trip(cur):null;
+  return cmpRow(tabName(p,i),`data-sec="${i}"`,i===at,T&&statOf(T),T&&cur&&cur.for||"");}).join("");
+ loadSec(at);return cmpTable(out);}
+/* a route in the list, at exactly the nights it would open on */
+const freshFor=(slug,p)=>{const o={spine:slug},nb=(findSpine(slug)||{}).band;if(!MEM["spine:"+slug]&&p&&!isPlanSec(p)&&p.spine)["nights","repeat"].forEach(k=>{if(p[k])o[k]=p[k];});
+ if(nb&&o.nights)o.nights=String(Math.min(nb[1],Math.max(nb[0],+o.nights)));return o;};
+const PEEK={};
+function peek(sp){const at=SEC,o=mergeSec(freshFor(slugOf(sp),SECTIONS[at])),k=JSON.stringify(o);if(PEEK[k])return PEEK[k];
+ SECTIONS.push(o);if(!loadSec(SECTIONS.length-1))settle();const x=statOf(trip(cur));SECTIONS.pop();loadSec(at);return PEEK[k]=x;}
+/* every other route waits behind one button; the list stands open for somebody who came without one */
+let MORE=!addr()&&!MEM.last;
 /* the routes under discussion: pinned from any section of the address */
 function pinned(){const out=[];
  SECTIONS.forEach(p=>String(p.routes||"").split(",").forEach(q=>{const sp=findSpine(q);if(sp&&out.indexOf(sp)<0)out.push(sp);}));
@@ -1210,148 +1340,109 @@ const secSpine=p=>isPlanSec(p)?null:findSpine(p.spine);
 function tabName(p,i){if(isPlanSec(p)){const ps=SECTIONS.filter(isPlanSec);
   return ps.length<2?"Your plan":"Your plan "+(ps.indexOf(p)+1);}
  const sp=secSpine(p);return sp?sp.name:(p.spine||"Route");}
-function tabsHtml(sp){const pin=pinned(),mine=SECTIONS.map(secSpine);
- /* one route, no routes pinned: the nine tabs, exactly as they were. A plan on its own keeps its own tab instead */
- if(SECTIONS.length<2&&!pin.length&&!isPlanSec(SECTIONS[0]))
-  return `<div class="tabs" role="group" aria-label="The nine routes">`
-  +spines.map(x=>`<button class="tab${x===sp?" on":""}" data-tab="${esc(slugOf(x))}">${esc(x.name)}</button>`).join("")
-  +`</div>`;
- const extra=pin.filter(x=>mine.indexOf(x)<0),rest=spines.filter(x=>mine.indexOf(x)<0&&extra.indexOf(x)<0);
- return `<div class="tabs" role="group" aria-label="The routes">`
- +SECTIONS.map((p,i)=>`<button class="tab${i===SEC?" on":""}" data-sec="${i}">${esc(tabName(p,i))}</button>`).join("")
- +extra.concat(MORE?rest:[]).map(x=>`<button class="tab" data-tab="${esc(slugOf(x))}">${esc(x.name)}</button>`).join("")
- +(rest.length?`<button class="tab more" data-more="1">${MORE?"Fewer routes":"Explore more routes"}</button>`:"")
- +`</div>`;}
+function tabsHtml(sp){const pin=pinned(),plan=isPlanSec(SECTIONS[SEC]),one=!!sp&&SECTIONS.length<2,mine=one?[]:SECTIONS.map(secSpine),open=MORE||(!sp&&!plan);
+ /* the routes being talked about stay in sight; the rest wait behind one button */
+ const rest=pin.filter(x=>x!==sp&&mine.indexOf(x)<0),all=pin.concat(spines.filter(x=>pin.indexOf(x)<0)).filter(x=>mine.indexOf(x)<0);
+ const list=open?all:rest.length?all.filter(x=>pin.indexOf(x)>=0||(one&&x===sp)):[];if(!all.length)return "";
+ const bar=(up,a,chg)=>`<button class="pickb${up?" up":""}${a?"":" alone"}" data-more="1" aria-expanded="${open}">${a}<span class="chg">${chg}</span></button>`;
+ const xs=open&&one?list.map(x=>x===sp?statOf(trip(sp)).n:peek(x).n):[],same=xs.every(n=>n===xs[0]);
+ return `<div class="pick">`+(xs.length?`<h2>Choose a route</h2><p>${same?`All are shown at ${xs[0]} nights. `:"Each is shown at the nights it opens on. "}You can change the nights and the stops once it opens. Flights are the ones inside Japan. A plus after the hours is the extra flight to or from Tokyo, for airports without long-haul flights.</p>`:"")+(list.length?cmpTable(list.map(x=>cmpRow(x.name,`data-tab="${esc(slugOf(x))}"`,one&&x===sp,one&&x===sp?statOf(trip(sp)):peek(x),x.for||"")).join(""),same):"")
+  +(open?(sp||plan?bar(true,"","Close the list"):""):bar(false,one&&!list.length?`<b>${esc(sp.name)}</b><span class="pl">${placesOf(stopsOf(sp))}</span>`:"","Other routes"))+`</div>`;}
 function pageHtml(sp){
- /* a link that could mean two routes picks neither: the tabs stand open and the page says so in a line */
- if(!sp)return tabsHtml(null)+`<p class="prompt">Which route? <b>${esc(ask||"")}</b> matches more than one of them — pick one above.</p>`;
+ /* a link that could mean two routes, or none, picks nothing: the tabs stand open and the page says so in a line */
+ if(!sp){const w=String(ask||"").toLowerCase(),some=spines.filter(x=>slugOf(x).indexOf(w)>=0).length>1;
+  return tabsHtml(null)+`<p class="prompt">${some?`Which route? <b>${esc(ask)}</b> could be more than one of them. Pick one above.`:`There is no route called <b>${esc(ask||"")}</b>. Pick one above.`}</p>`;}
  const T=trip(sp);
  /* no prose about the route: the selected tab names it, the row and the list say what it is. The chat does the
-  * describing (owner, 2026-09-12) */
- return tabsHtml(sp)
+  * describing */
+ return sideBySide()+tabsHtml(sp)
  +`<div class="core">${barHtml(T,sp)}<div class="tl"><div class="pairF">${mapCtl(T,sp)}${itinHtml(T,sp)}</div></div>${giveHtml(T)}</div>`;}
 
 function planPageHtml(p){const T=planTrip(p);
- if(!T.st.length)return tabsHtml(null)+`<p class="prompt">This plan has no stops the kit knows. Ask the chat for the stop string again.</p>`;
- return tabsHtml(null)
+ if(!T.st.length)return tabsHtml(null)+`<div class="again"><button class="act" data-undo="1"${STEPS>0?"":" disabled"}>Undo</button>${againBtn(true)}</div><p class="prompt">This plan has no stops left.</p>`;
+ return sideBySide()+tabsHtml(null)
  +`<div class="core">${planBarHtml(T)}<div class="tl"><div class="pairF">${mapCtl(T,null)}${itinHtml(T,null)}</div></div>${giveHtml(T)}</div>`;}
-/* after a merge the address in the bar is written out in full — every answer, every night, the ticket — so the next
- * link the assistant is handed (or the one the reader copies) carries the state as it now stands */
-function syncHash(){NEEDSYNC=false;if(!cur)return;
- const secs=SECTIONS.map(x=>Object.assign({},x)),p=Object.assign({},secs[SEC]||{});
- delete p.reset;p.nights=String(target);p.set=setPart();p.n=nPart();
- const ap=airportsOf(cur,fit(cur));if(ap[0]&&ap[0]!=="—")p.in=ap[0];if(ap[1]&&ap[1]!=="—")p.out=ap[1];
- secs[SEC]=p;memPut(p);writeSections(secs);}
 const app=document.getElementById("app");
-let lastSig=null;
-function render(){readHash();
- const p=hashParams();
- if(isPlanSec(p)){app.innerHTML=planPageHtml(p);fitMaps();NEEDSYNC=false;return;}
- if(cur){const sd=startDec(cur),dd=dirDec(cur);
-  const sig=[SEC,cur.id,target,sd?sel[SID(cur)+"/"+sd.key]:"",dd?sel[SID(cur)+"/"+dd.key]:""].join("|");
-  if(sig!==lastSig){lastSig=sig;if(!NFIX)spendNights(cur);}}
- app.innerHTML=pageHtml(cur);if(cur)fitMaps();
- if(NEEDSYNC&&cur)syncHash();}
-render();
-addEventListener("hashchange",render);
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(fitMaps,120);});
+/* the control the reader was on, found again once the page is redrawn: the same one, else its partner on the same row (a
+ * button that has just gone grey, a Remove that has become an Add), so the keyboard never goes back to the top */
+const FOCUS=["fold","nk","d","tgt","k","j","prm","pk","sel","ap","sec","tab","more","undo","again","copy"];
+function focusMark(){const e=document.activeElement;if(!e||!app.contains(e)||!e.dataset)return null;
+ const q=k=>e.dataset[k]!=null?`[data-${k}="${CSS.escape(e.dataset[k])}"]`:"",first=FOCUS.find(k=>e.dataset[k]!=null);if(!first)return null;
+ return {map:!!e.closest("svg"),exact:FOCUS.map(q).join(""),loose:q(first)};}
+function focusBack(m){if(!m)return;const ok=e=>!e.disabled&&!e.closest("svg")===!m.map;
+ const e=[m.exact,m.loose].flatMap(q=>[...app.querySelectorAll(q)]).find(ok)||(m.map?null:app.querySelector(".tab.on")||app.querySelector(".pickb"));
+ if(e)e.focus({preventScroll:true});}
+/* what was pressed stays under the finger when the bar above it grows or shrinks by a line */
+function draw(){const m=focusMark(),p=SECTIONS[SEC],e0=m&&!m.map?document.activeElement:null,top=e=>e.getBoundingClientRect().top,y0=e0&&e0.closest(".row")?top(e0):null;
+ app.innerHTML=isPlanSec(p)?planPageHtml(p):pageHtml(cur);fitMaps();focusBack(m);
+ if(y0!=null){const e=document.activeElement;if(e&&e.closest&&e.closest(".row")){const by=top(e)-y0;if(Math.abs(by)>.5&&(Math.abs(by)<60||(e0.dataset.nk&&e.dataset.nk===e0.dataset.nk)))scrollBy(0,by);}}}
+open();
+if(HELD==null){const again=()=>{if(HELD==null&&addr()!==wholeAddr())open();};addEventListener("popstate",()=>{if(HELD==null)open();});addEventListener("hashchange",again);}
+/* the map is drawn for the width it has; a chat's frame can open with no width at all and get one later, with no resize event */
+let rt,seenW=0;const refit=()=>{const w=app.clientWidth;if(w&&w!==seenW){seenW=w;clearTimeout(rt);rt=setTimeout(fitMaps,60);}};
+if(window.ResizeObserver)new ResizeObserver(refit).observe(app);else addEventListener("resize",refit);
 
-/* ---------- the four things a click can mean ---------- */
-function act(el){
- const more=el.closest?el.closest("[data-more]"):null;
- if(more){MORE=!MORE;render();return true;}
- /* a tab of its own in the address: opening it changes nothing but which one is on screen */
- const sec=el.closest?el.closest("[data-sec]"):null;
- if(sec){SEC=Math.max(0,Math.min(SECTIONS.length-1,+sec.dataset.sec));render();return true;}
- const tab=el.closest?el.closest("[data-tab]"):null;
- /* the nights asked for, the repeat visit and the routes under discussion belong to the trip and stay; the answers, the
-  * nights on screen, the start, the direction — and the ticket, which is now flown to as written — belong to the route
-  * being left, so a route opened from a tab states its own airports (owner, 2026-09-13) */
- if(tab){const slug=tab.dataset.tab,secs=readSections(),known=!!MEM["spine:"+slug];
-  /* whichever tab this opens, it opens where that route was left: the sparse write below is merged with what the route
-   * remembers, and the address is written out in full again (owner, 2026-09-13) */
-  WANTMERGE=true;
-  const at=secs.findIndex(p=>!isPlanSec(p)&&secSpine(p)&&slugOf(secSpine(p))===slug);
-  if(at>=0){SEC=at;render();return true;}
-  /* one route on the address: the tab replaces it, as it always did (a plan is never replaced — it opens beside it) */
-  if(secs.length<2&&!pinned().length&&!isPlanSec(secs[0])){SEC=0;
-   const patch={spine:slug,plan:"",start:"",reverse:"",set:"",n:"",in:"",out:""};
-   /* a route this browser has never opened takes the length the reader is working in; one it knows takes its own */
-   if(known)patch.nights="";
-   setHash(patch);return true;}
-  /* a route the address only pins: it opens in a tab of its own, at its own defaults and its own airports */
-  const fresh={spine:slug};if(!known)["nights","repeat"].forEach(k=>{if(secs[SEC]&&secs[SEC][k])fresh[k]=secs[SEC][k];});
-  const t=addedSec>0&&addedSec<secs.length?secs[addedSec]:null;
-  if(t&&SEC===addedSec&&!t.set&&!t.n)secs[addedSec]=fresh;else{secs.push(fresh);addedSec=secs.length-1;}
-  SEC=addedSec;writeSections(secs);return true;}
- /* the plan tab: a night either way, or a stop off the plan */
- const prm=el.closest?el.closest("[data-prm]"):null;
- if(prm){const st=planStops(hashParams()),i=+prm.dataset.prm;
-  if(!st[i])return true;const gone=st.splice(i,1)[0];
-  const off=(PLANOFF[SEC]=PLANOFF[SEC]||[]);off.forEach(x=>{if(x.at>i)x.at--;});
-  off.push({loc:gone.loc,n:gone.n,at:i,orig:i});
-  setHash({plan:planStr(st)});return true;}
- /* the dashed row of a stop taken off: it goes back where it was */
- const pk=el.closest?el.closest("[data-pk]"):null;
- if(pk){const off=PLANOFF[SEC]||[],x=off[+pk.dataset.pk];if(!x)return true;
-  const st=planStops(hashParams()),at=Math.min(x.at,st.length);st.splice(at,0,{loc:x.loc,n:x.n});
-  off.splice(+pk.dataset.pk,1);off.forEach(y=>{if(y.at>at)y.at++;});
-  setHash({plan:planStr(st)});return true;}
- const pn=el.closest?el.closest("[data-nk]"):null;
- if(pn&&String(pn.dataset.nk).indexOf("p:")===0){if(pn.disabled)return true;
-  const st=planStops(hashParams()),i=+String(pn.dataset.nk).slice(2);const x=st[i];if(!x)return true;
-  x.n=Math.min(stepMax(x.loc),Math.max(1,x.n+(+pn.dataset.d)));setHash({plan:planStr(st)});return true;}
- if(!cur)return false;
- const sw=el.closest?el.closest("[data-sw]"):null;
- if(sw){if(sw.disabled)return true;const d=decs(cur).find(x=>x.key===sw.dataset.sw);
-  if(!d)return true;
-  /* the shape of the trip changes but the reader's own nights do not: a place that survives the flip keeps the count
-   * they set, and the rest of the trip is fitted around it. The two airports move with the route, so the link the page
-   * is holding is rewritten to the ones it now flies — otherwise the old ticket would pull the route back */
-  sel[SID(cur)+"/"+d.key]=+sw.dataset.j;
-  const ap=airportsOf(cur,stopsOf(cur),true);
-  const patch={in:ap[0]&&ap[0]!=="—"?ap[0]:"",out:ap[1]&&ap[1]!=="—"?ap[1]:""};
-  if(isStart(d))patch.start=sw.dataset.j;else patch.reverse=d.options[+sw.dataset.j].reverse?"1":"";
-  keepHash(patch);
-  return true;}
- const nb=el.closest?el.closest("[data-nk]"):null;
- if(nb){if(nb.disabled)return true;const key=nb.dataset.nk,loc=key.slice(key.indexOf("/")+1,key.lastIndexOf("#"));
-  const st=fit(cur).find(s=>s.key===key);if(!st)return true;
-  nightsOv[key]=Math.min(stepMax(loc),Math.max(1,st.n+(+nb.dataset.d)));keepHash();return true;}
- const k=el.dataset&&el.dataset.k!=null?el:(el.closest?el.closest("[data-k]"):null);
- if(k){String(k.dataset.off||"").split(",").filter(Boolean).forEach(pr=>{const i=pr.lastIndexOf(":");
-   if(i>0)sel[SID(cur)+"/"+pr.slice(0,i)]=+pr.slice(i+1);});
-  sel[SID(cur)+"/"+k.dataset.k]=+k.dataset.j;
-  /* an option that flies home from somewhere else moves the ticket with it */
-  const dk=decs(cur).find(x=>x.key===k.dataset.k),ok=(dk&&dk.options[+k.dataset.j])||{},pk={};
-  if(ok.in)pk.in=ok.in;if(ok.out)pk.out=ok.out;
-  keepHash(pk);return true;}
- return false;}
+/* a route chosen low in the list opens at its name, not part-way down */
+function toTop(){const e=app.querySelector(".pick");if(e&&e.getBoundingClientRect().top<0)e.scrollIntoView();}
+
+/* ---------- what a press can mean ---------- */
+function act(el){const hit=n=>{const x=el.closest("[data-"+n+"]");return x&&!x.disabled?x:null;};let x;
+ if(hit("more")){MORE=!MORE;draw();return;}
+ if(hit("undo")){undo();return;}
+ if(hit("fold")){FLOPEN=!FLOPEN;draw();return;}
+ const p=SECTIONS[SEC],plan=isPlanSec(p),id=cur?SID(cur)+"/":"",was=locsNow(),ports=portsNow();SAID="";
+ if(hit("again")){if(plan){p.plan=FIRST[SEC];PLANOFF[SEC]=[];}
+  else{SECTIONS[SEC]=Object.assign({spine:p.spine,repeat:p.repeat,routes:p.routes},BEGAN[SEC+p.spine]);if(!loadSec(SEC))settle();}
+  sayChange(was,ports);{const n=locsNow().reduce((a,x)=>a+x.n,0);SAID=`As it opened: ${n} nights.${SAID?" "+SAID:""}`;}
+  commit();return;}
+ /* a tab of its own in the address: opening it changes nothing but which one is on screen, so it is no step to undo */
+ if((x=hit("sec"))){loadSec(Math.max(0,Math.min(SECTIONS.length-1,+x.dataset.sec)));save(false);draw();return;}
+ if((x=hit("tab"))){MORE=false;const slug=x.dataset.tab,at=SECTIONS.findIndex(q=>secSpine(q)&&slugOf(secSpine(q))===slug);
+  if(at>=0){if(at!==SEC)loadSec(at);save(false);draw();toTop();return;}
+  /* the length and the repeat visit belong to the trip and go along to a route this browser has never opened; one it
+   * knows opens as it was left. One route on the address: the tab replaces it. Otherwise it opens in a tab of its own */
+  const fresh=freshFor(slug,p),want=+(p&&p.nights)||0,got=+fresh.nights||0,most=fresh.spine&&!MEM["spine:"+slug]&&want&&got&&want!==got?`Opened at ${got} nights, the ${got<want?"most":"fewest"} this route usually runs.`:"";
+  if(SECTIONS.length<2&&!pinned().length&&!plan)SECTIONS[SEC]=fresh;
+  else if(addedSec>0&&addedSec===SEC&&SECTIONS[SEC])SECTIONS[SEC]=fresh;
+  else{SECTIONS.push(fresh);addedSec=SECTIONS.length-1;SEC=addedSec;}
+  SECTIONS[SEC]=mergeSec(fresh);if(!loadSec(SEC))settle();if(BEGAN[SEC+slug]==null)BEGAN[SEC+slug]={nights:String(target),in:fresh.in||"",out:fresh.out||""};SAID=most;commit();toTop();return;}
+ if(plan){
+  if((x=hit("prm")))planOff(+x.dataset.prm);
+  else if((x=hit("pk")))planOn(+x.dataset.pk);
+  else if((x=hit("nk"))){const st=planStops(p),s=st[+x.dataset.nk.slice(2)];if(!s)return;s.n=Math.max(1,s.n+(+x.dataset.d));p.plan=planStr(st);}
+  else return;
+  sayChange(was,ports);commit();return;}
+ if(!cur)return;
+ if((x=hit("tgt"))){nudge(+x.dataset.tgt);commit();return;}
+ if((x=hit("nk"))){const k=x.dataset.nk;if(nightsOv[k]==null)return;nightsOv[k]=Math.max(1,nightsOv[k]+(+x.dataset.d));byHand[k]=true;commit();return;}
+ if((x=hit("k"))){const of=k=>decs(cur).find(d=>d.key===k),d=of(x.dataset.k);if(!d)return;
+  const t0=tripNow();change(d,+x.dataset.j,pairsOf(x.dataset.off).map(([k,j])=>[of(k),+j]).filter(y=>y[0]));sayChange(was,ports);sayHours(t0,id);sayNightsLeft(was);commit();}}
+/* a phone moves a tap to the nearest thing it takes for a button; the map goes by where the finger really came down */
+let down=null;app.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY];});
 app.addEventListener("click",e=>{
  const c=e.target.closest("[data-copy]");
- if(c){const t=document.getElementById("cmd").textContent;
-  const done=()=>{c.textContent="Copied";setTimeout(()=>{c.textContent="Copy";},1400);};
+ if(c){const t=document.getElementById("cmd").value;
+  const done=()=>{c.textContent="Copied";setTimeout(()=>{c.textContent="Copy this trip";},1400);};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));
   else fallback(t,done);return;}
- act(e.target);});
-function fallback(t,done){const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");
- a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();
- try{document.execCommand("copy");done();}catch(err){}a.remove();}
+ const sv=e.target.closest("svg.jm"),at=e.detail&&down?down:[e.clientX,e.clientY],m=sv&&markAt(sv,...at);down=null;if(!sv)act(e.target);else if(m)act(m);});
+/* where the page may not reach the clipboard, the words themselves are laid out to be copied by hand */
+function fallback(t,done){const a=document.getElementById("cmd");a.hidden=false;a.focus();a.select();let ok=false;
+ try{ok=document.execCommand("copy");}catch(err){}if(ok){a.hidden=true;done();}else a.previousElementSibling.textContent="Copy the words below and paste them into the chat where you're planning.";}
 app.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;
  const t=e.target;if(!t||!t.getAttribute||t.getAttribute("role")!=="button")return;
  e.preventDefault();act(t);});
-/* a field whose value is a choice rewrites the route the moment it changes — and the ticket with it, since the two
- * airports move with the route (the same patch the old links applied) */
-app.addEventListener("change",e=>{const sl=e.target.closest?e.target.closest("[data-sel]"):null;
- if(sl){if(!cur)return;const d=decs(cur).find(x=>x.key===sl.dataset.sel);if(!d)return;
-  sel[SID(cur)+"/"+d.key]=+sl.value;
-  const ap=airportsOf(cur,stopsOf(cur),true);
-  const patch={in:ap[0]&&ap[0]!=="—"?ap[0]:"",out:ap[1]&&ap[1]!=="—"?ap[1]:""};
-  if(isStart(d))patch.start=sl.value;else patch.reverse=d.options[+sl.value].reverse?"1":"";
-  keepHash(patch);return;}
- if(e.target.id!=="nights")return;
- const v=parseInt(e.target.value,10);
- /* a new total is a new fit: the figures the page was holding are let go, the answers are kept */
- Object.keys(nightsOv).forEach(k=>{if(cur&&k.indexOf(SID(cur)+"/")===0)delete nightsOv[k];});
- setHash({nights:v>0?Math.min(40,v):"",set:setPart(true),n:""});});
+/* the menus: a start or a direction rewrites the route and is filled afresh; an airport changes the ticket and the ride to it */
+app.addEventListener("change",e=>{const t=e.target,p=SECTIONS[SEC];
+ if(t.dataset.ap){const side=t.dataset.ap;if(!t.value)return;
+  const t0=tripNow();
+  if(isPlanSec(p))p[side]=t.value;else{if(side==="in")FIN=t.value;else FOUT=t.value;picked[SID(cur)+"/"+side]=true;}
+  const t1=tripNow(),u0=t0.unk,u1=t1.unk,at=locsNow(),s0=at[side==="in"?0:at.length-1];
+  SAID=`${side==="in"?"Into":"Home from"} ${apName(t.value)}`+(u1>u0||(s0&&!APLEG[s0.loc+">"+t.value])?`. The travel time ${side==="in"?"to":"from"} ${s0?nm(s0.loc):"the trip"} isn't known yet.`:hoursWord(t0,t1)+".");commit();return;}
+ if(!t.dataset.sel||!cur)return;const d=decs(cur).find(x=>x.key===t.dataset.sel);if(!d)return;
+ const id=SID(cur)+"/",was=locsNow(),ports=portsNow(),had=was.reduce((a,x)=>a+x.n,0);sel[id+d.key]=+t.value;picked[id+d.key]=true;delete picked[id+"in"];if(isDir(d))delete picked[id+"out"];
+ const off=decs(cur).filter(x=>(x.kind==="inn"||x.kind==="stop")&&!picked[id+x.key]&&!((x.options[choicesOf(cur)[x.key]]||{}).stops||[]).length);off.forEach(x=>{sel[id+x.key]=choicesOf(cur)[x.key];picked[id+x.key]=true;});
+ /* a place the new start brings adds its nights; one it drops leaves its nights to the rest */
+ {const L=resolve(cur).locs,N=defsFor(L).map((n,i)=>({loc:L[i],n})),sum=l=>l.reduce((a,x)=>a+x.n,0);target=Math.max(had,had-sum(gains(N,was))+sum(gains(was,N)));}
+ SAID="";refill();off.forEach(x=>{delete picked[id+x.key];});sayChange(was,ports);const has=locsNow().reduce((a,x)=>a+x.n,0);if(has!==had)SAID=`${SAID} Now ${has} nights.`.trim();commit();});
 </script>

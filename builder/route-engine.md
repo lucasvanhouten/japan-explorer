@@ -9,7 +9,8 @@ cd builder
 node route.js spines [--nights N] [--draws food,onsen,…] [--repeat] [--in HND --out KIX]
 node route.js spine s1 [--set inn=nikko --set end=2 …] [--nights kyoto=5 …] [--total 12] [--in HND --out KIX] [--repeat]
 node route.js compare "tokyo:4,hakone:1,kyoto:4" "tokyo:4,kanazawa:3,kyoto:4" [--in HND --out KIX]
-node route.js stays kyoto [--budget modest|comfortable|splurge] [--bath] [--all]
+node route.js compare classic kanazawa --total 13 --set inn=nikko     (routes by name; --set applies to each that has the option)
+node route.js stays kyoto [--budget modest|comfortable|splurge] [--bath] [--children] [--all]
 node route.js plan "tokyo:4,nikko:1,tokyo:2,kyoto:4" --in HND --out KIX [--repeat] [--nights N]
 node route.js connectors kyoto kanazawa [--all]
 node route.js exit kyoto
@@ -24,6 +25,9 @@ node route.js places
 - **`plan`** prices any stop string — `place:nights`, comma-separated: a loc key (`kawaguchiko`), a name (`"Lake Kawaguchi"`, `Kaga`), or `inn:<catalog slug or name>:nights`, resolved to the inn's town; `nikko:2r` is two room-only nights (no inn dinner, so the run of inn dinners resets there). Without `--in` the nearest long-haul gateway to the first stop is assumed (Haneda for Tokyo); without `--out`, the nearest exit from the last stop. It prints the itinerary table, the **Totals** line with its arithmetic, and **Checks** — `**!**` a violation, `**flag**` a flag, `·` a note. The route explorer's "give this to your assistant" line is a stop string for this command.
 - **`connectors A B`** prints the inns on the road between two places with each inn's **stop key** — only inns on the kit's shortlist, never one the master table omits. Free rows (detour ≤ 1h30), or where none is free the three nearest marked `a stop, not a free connector`; `--all` lists every shortlisted inn with both legs researched. Air legs never connect.
 - **`exit <stop>`** ranks every airport with a researched leg, names the two nearest, and labels each **long-haul** or **connects to Haneda**. **`legs A B`** prints one leg. **`places`** lists every place with its kind, range and the spines that carry it.
+- **`--page <file>.html`** on `spine`, `plan` or `compare` also writes the route page with those routes inside it, one file that needs no server: publish it as an artifact or send it.
+- **`plan … --start YYYY-MM-DD`** fills the dates with weekdays and names the public holidays and busy weeks on the trip; **`--booked`** leaves out advice on changing the route.
+- An option it does not know stops the run and prints the ones it does. `node check.js` tests this copy; `guides/if-something-breaks.md` says how to repair it. `node serve.js` serves the route page and prints its address.
 - `--json` on any command returns the same data. `orders` (every order of a stop list, ranked) remains as an internal helper and is not part of the agent-facing surface.
 
 ## What it checks

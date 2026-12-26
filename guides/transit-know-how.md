@@ -32,7 +32,9 @@ one cross-platform change at Tsuruga** — signposted and easy, but a change
 ## The rail pass question
 
 The **Japan Rail Pass** is a fixed-price national pass. Since the October 2023 increase the 7-day
-ordinary pass costs **¥50,000** (14-day ¥80,000, 21-day ¥100,000) — up from ¥29,650, which is why
+ordinary pass costs **¥50,000** (14-day ¥80,000, 21-day ¥100,000) on the official site, up from ¥29,650. Agencies abroad have charged
+¥53,000 for the 7-day pass since October 2026, and the site's price is held only for a time
+([JR Central](https://global.jr-central.co.jp/en/news/_pdf/2026/0001.pdf)): check it on the day. The jump is why
 older advice reads so differently ([japan-guide](https://www.japan-guide.com/e/e2361.html)).
 
 The pass **now allows the fastest trains** — the Nozomi and Mizuho services it used to exclude — but
@@ -78,7 +80,7 @@ Three exceptions catch people out:
   Check the specific departure, not just the route.
 
 **How to book from abroad.** The official app for the Tōkaidō, Sanyō and Kyushu lines is **smartEX**:
-reservations open about a month out, seat changes are free before departure, and you board with a QR
+every seat opens a month ahead and some open a year ahead ([smartEX](https://smart-ex.jp/en/product/plan/service/)), seat changes are free before departure, and you board with a QR
 code ([smartEX](https://smart-ex.jp/en/beginner/)). Note that the northern and coastal lines
 (Sendai, Kanazawa) belong to a different railway company and are booked through **eki-net** instead.
 

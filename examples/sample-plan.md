@@ -45,7 +45,7 @@ temples, deer in the park — which turned it from a half-day trip into a stop o
 
 ## Stage 3 — where to go
 
-Shape 1, the classic first trip, bent once: Nara gets its own nights instead of being a day trip out
+The Classic, bent once: Nara gets its own nights instead of being a day trip out
 of Kyoto, and the hot-spring stop between the cities is dropped. That buys the traditional-inn night
 they asked for without adding a fourth base. Osaka came off the longlist — a fourth base in twelve
 nights, and Kyoto had rooms.
@@ -69,9 +69,9 @@ the stay options wait for Stage 4.
 
 One thing was said out loud, and it belongs in any run of this kit: **the built-in hotel shortlist
 covers design and luxury properties only.** At a comfortable budget even its cheapest entries
-are a stretch, and Japan is full of good mid-priced city hotels the kit does not carry. So the two
-hotels below are the shortlist's most affordable entries, named as such, with a plain warning that
-an ordinary booking site will show cheaper rooms in both cities. The inn is different — the
+are a stretch, and Japan is full of good mid-priced city hotels the kit does not carry. That was said
+with the two hotels below, with a plain warning that an ordinary booking site will show cheaper rooms
+in both cities. The inn is different — the
 shortlist covers that tier well, and it is where the splurge goes.
 
 **Tokyo**
@@ -120,10 +120,10 @@ Those answers fill the `Stay options` column the table left empty: the lean mark
 | 2 | Kyoto · city | Apr 17–22 | 5 | [Sowaka](https://www.google.com/maps?cid=3046628050993449764) (chosen) · [Hotel The Mitsui Kyoto](https://www.google.com/maps?cid=9260278570712509021) |
 | | ↓ 45 min · 0 changes · train | | | |
 | 3 | Nara · city | Apr 22–24 | 2 | [Tsukihitei](https://ryokancatalog.com/inn/tsukihitei) (chosen) · [Fufu Nara](https://ryokancatalog.com/inn/fufu-nara) |
-| | ↓ out to Kansai (KIX) · 1h54 · 1 change · train | | | |
+| | ↓ out to Kansai (KIX) · 1h25 · 1 change · train | | | |
 
-**Totals:** 6h00 total transit · 3 separate stays · 2 inn nights / 10 city nights · 0
-one-nighters — `36min + 2h45 + 45min + 1h54 (out to the airport) = 6h00`.
+**Totals:** 5h30 total transit · 3 separate stays · 2 inn nights / 10 city nights · 0
+one-nighters — `35min + 2h45 + 45min + 1h25 (out to the airport) = 5h30`.
 
 **Notes:** land in the afternoon, so day one in Tokyo is a shower, a walk and dinner nearby · forward
 the big suitcase from the Tokyo hotel on the morning you leave for Kyoto · Tsukihitei's check-in is
@@ -141,8 +141,8 @@ Both orderings were priced.
 
 | Order | Total transit | Separate stays | Inn / city nights | One-nighters |
 |---|---|---|---|---|
-| Tokyo → Nara | 6h00 | 3 | 2 / 10 | 0 |
-| Nara → Tokyo | 6h00 | 3 | 2 / 10 | 0 |
+| Tokyo → Nara | 5h30 | 3 | 2 / 10 | 0 |
+| Nara → Tokyo | 5h30 | 3 | 2 / 10 | 0 |
 
 Reversed, the internal travel is identical, but the inn night then lands on day two, when jet lag is
 at its worst and a ten-course dinner at seven in the evening is wasted. The order above wins on jet

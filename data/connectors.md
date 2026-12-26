@@ -4,75 +4,79 @@
 *For every researched city pair, the inn that sits on the road between them — both halves of the journey researched, and what the stop costs over going straight through. `node builder/route.js connectors <A> <B>` prints the same rows for one pair; this file is the whole table, for reading without a terminal.*
 
 <!-- generated:connectors -->
-*123 places to break a journey, worked out of the same researched legs as the corridor table. Read a row as: the direct journey between those two places takes `direct`, and a night at that inn on the way makes it the two legs shown, costing `detour` more than going straight through. **Prefer one of these to an inn you have to go out and come back from**: the night costs almost nothing in travel. **`Leg in` and `Leg out` are researched legs like any other here** — put either straight into an **Onward** cell, in either direction. A pair with no row has no researched place to break at, and a journey made by air has none at all, because a flight cannot be broken at an inn. One inn per valley, the best-scored of the kit's shortlist; the master inn table in Stage 4 holds the others there, and its `Reach` column answers the pairs this table does not.*
+*117 places to break a journey, worked out of the same researched legs as the corridor table. Read a row as: the direct journey between those two places takes `direct`, and a night at that inn on the way makes it the two legs shown, costing `detour` more than going straight through. **Prefer one of these to an inn you have to go out and come back from**: the night costs almost nothing in travel. **`Leg in` and `Leg out` are researched legs like any other here** — put either straight into an **Onward** cell, in either direction. A pair with no row has no researched place to break at, and a journey made by air has none at all, because a flight cannot be broken at an inn. One inn per valley, the best-scored of the kit's shortlist; the master inn table in Stage 4 holds the others there, and its `Reach` column answers the pairs this table does not.*
 
 | From → To | Direct | Connector inn | Leg in | Leg out | Detour |
 |---|---|---|---|---|---|
 | Nagasaki → Kurokawa Onsen | 4h35/2 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 40 min/0 shinkansen | 2h15/0 car | −1h40 |
 | Fukuoka → Nagasaki | 2h/1 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 40 min/0 shinkansen | −20 min |
 | Beppu → Nagasaki | 4h/2 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h/0 bus | 3h/0 car | none |
-| Kanazawa → Kyoto | 2h30/1 | [Hanamurasaki](https://ryokancatalog.com/inn/hanamurasaki) · Yamanaka Onsen | 55 min/0 train | 1h35/1 train | none |
+| Kyoto → Yamanaka Onsen | 2h10/1 | [Kanshuku-en Eshikoto](https://ryokancatalog.com/inn/kanshuku-en-eshikoto) · Eiheiji | 1h45/1 train | 30 min/0 car | +5 min |
 | Osaka → Nagoya | 1h35/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 55 min/0 shinkansen | +5 min |
 | Kanazawa → Kyoto | 2h30/1 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 35 min/0 train | 2h/1 train | +5 min |
-| Kyoto → Yamashiro Onsen | 2h/1 | [Hanamurasaki](https://ryokancatalog.com/inn/hanamurasaki) · Yamanaka Onsen | 1h35/1 train | 30 min/0 car | +5 min |
 | Nagasaki → Kurokawa Onsen | 4h35/2 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 3h/0 car | 1h45/0 bus | +10 min |
+| Fukuoka → Amakusa | 3h45/4 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 3h/2 train | +15 min |
+| Fukuoka → Amagase | 2h15/2 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 1h30/0 car | +15 min |
+| Kanazawa → Kyoto | 2h30/1 | [Kanshuku-en Eshikoto](https://ryokancatalog.com/inn/kanshuku-en-eshikoto) · Eiheiji | 1h/0 train | 1h45/1 train | +15 min |
 | Tokyo → Osaka | 3h15/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 2h45/0 shinkansen | 45 min/0 train | +15 min |
+| Kyoto → Yamanaka Onsen | 2h10/1 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 2h/1 train | 30 min/0 car | +20 min |
 | Nagasaki → Kagoshima | 3h/2 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 40 min/0 shinkansen | 2h35/1 train | +20 min |
 | Nagasaki → Amakusa | 3h25/3 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 40 min/0 shinkansen | 3h/2 train | +20 min |
 | Beppu → Kurokawa Onsen | 2h25/0 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h/0 bus | 1h45/0 bus | +20 min |
 | Nagasaki → Amakusa | 3h25/3 | [Mt.Resort Unzen Kyushu Hotel](https://ryokancatalog.com/inn/mt-resort-unzen-kyushu-hotel) · Unzen | 1h15/0 car | 2h30/0 car | +20 min |
 | Osaka → Hakone | 3h25/2 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 3h/1 train | +20 min |
-| Sendai → Kanazawa | 4h30/1 | [Atamiso](https://ryokancatalog.com/inn/atamiso) · Bandai-Atami | 1h/1 shinkansen | 3h55/2 shinkansen | +25 min |
+| Sendai → Kanazawa | 4h30/1 | [Auberge Suzukane](https://ryokancatalog.com/inn/auberge-suzukane) · Bandai-Atami | 1h/1 shinkansen | 3h55/2 shinkansen | +25 min |
 | Sendai → Kanazawa | 4h30/1 | [Tsuchiyu Bettei Satonoyu](https://ryokancatalog.com/inn/tsuchiyu-bettei-satonoyu) · Tsuchiyu Onsen | 1h/0 train | 3h55/1 shinkansen | +25 min |
 | Kyoto → Yamashiro Onsen | 2h/1 | [Kanshuku-en Eshikoto](https://ryokancatalog.com/inn/kanshuku-en-eshikoto) · Eiheiji | 1h45/1 train | 40 min/0 car | +25 min |
-| Fukuoka → Kurokawa Onsen | 2h30/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h45/0 train | 1h15/0 car | +30 min |
 | Kanazawa → Osaka | 2h45/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 2h30/1 train | 45 min/0 train | +30 min |
 | Kumamoto → Nagasaki | 2h/2 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h50/1 train | 40 min/0 shinkansen | +30 min |
 | Nara → Osaka | 1h/0 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 45 min/0 train | +30 min |
 | Sendai → Kanazawa | 4h30/1 | [Otogi no Yado Yoneya](https://ryokancatalog.com/inn/otogi-no-yado-yoneya) · Sukagawa | 1h20/1 train | 3h40/2 shinkansen | +30 min |
-| Yufuin → Kurokawa Onsen | 1h45/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h/0 train | 1h15/0 car | +30 min |
-| Kagoshima → Kagoshima airport | 1h05/0 | [Myoken Ishiharaso](https://ryokancatalog.com/inn/myoken-ishiharaso) · Kirishima | 55 min/0 train | 45 min/0 bus | +35 min |
 | Osaka → Hiroshima | 2h05/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 1h55/0 shinkansen | +35 min |
 | Tokyo → Hakone | 2h10/1 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 1h15/0 train | 1h30/1 train | +35 min |
 | Fukuoka → Yufuin | 2h10/0 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 1h45/0 car | +35 min |
-| Fukuoka → Yufuin | 2h10/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h45/0 train | 1h/0 train | +35 min |
 | Nara → Kansai airport | 1h25/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 1h15/0 train | +35 min |
-| Takayama → Kyoto | 3h50/1 | [Hanamurasaki](https://ryokancatalog.com/inn/hanamurasaki) · Yamanaka Onsen | 2h50/1 train | 1h35/1 train | +35 min |
-| Kyoto → Yamanaka Onsen | 1h35/1 | [Kanshuku-en Eshikoto](https://ryokancatalog.com/inn/kanshuku-en-eshikoto) · Eiheiji | 1h45/1 train | 30 min/0 car | +40 min |
 | Takayama → Osaka | 3h55/2 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 3h50/1 train | 45 min/0 train | +40 min |
 | Tokyo → Takayama | 4h55/1 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 3h/0 shinkansen | 2h35/1 train | +40 min |
+| Kyoto → Yamashiro Onsen | 2h/1 | [Hanamurasaki](https://ryokancatalog.com/inn/hanamurasaki) · Yamanaka Onsen | 2h10/1 train | 30 min/0 car | +40 min |
 | Tokyo → Nyūtō Onsen | 4h/1 | [Wabizakura](https://ryokancatalog.com/inn/wabizakura) · Kakunodate | 3h05/0 shinkansen | 1h35/1 train | +40 min |
+| Yufuin → Kurokawa Onsen | 1h45/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h10/2 train | 1h15/0 car | +40 min |
 | Fukuoka → Kurokawa Onsen | 2h30/0 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 2h15/0 car | +45 min |
-| Fukuoka → Amagase | 1h45/0 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 1h30/0 car | +45 min |
 | Izu peninsula → Haneda airport | 2h/2 | [Arcana Izu](https://ryokancatalog.com/inn/arcana-izu) · Yugashima | 30 min/0 car | 2h15/2 train | +45 min |
 | Kyoto → Hakone | 3h/1 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 2h20/1 shinkansen | 1h30/1 train | +50 min |
 | Takayama → Kyoto | 3h50/1 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 2h35/1 train | 2h/1 train | +50 min |
 | Tokyo → Kyoto | 2h45/0 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 1h15/0 train | 2h20/1 shinkansen | +50 min |
 | Kanazawa → Takayama | 2h25/0 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 35 min/0 train | 2h35/1 train | +50 min |
+| Takayama → Kyoto | 3h50/1 | [Kanshuku-en Eshikoto](https://ryokancatalog.com/inn/kanshuku-en-eshikoto) · Eiheiji | 2h55/1 train | 1h45/1 train | +50 min |
 | Beppu → Kumamoto | 2h30/1 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h/0 bus | 2h25/1 train | +55 min |
-| Kyoto → Yamanaka Onsen | 1h35/1 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 2h/1 train | 30 min/0 car | +55 min |
+| Kagoshima → Kagoshima airport | 1h05/0 | [Myoken Ishiharaso](https://ryokancatalog.com/inn/myoken-ishiharaso) · Kirishima | 1h15/2 train | 45 min/0 bus | +55 min |
 | Kyoto → Kansai airport | 1h15/0 | [Tsukihitei](https://ryokancatalog.com/inn/tsukihitei) · Nara | 45 min/0 train | 1h25/1 train | +55 min |
 | Tokyo → Kanazawa | 2h40/0 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 3h/0 shinkansen | 35 min/0 train | +55 min |
 | Sendai → Kanazawa | 4h30/1 | [Onyado Kawasemi](https://ryokancatalog.com/inn/onyado-kawasemi) · Iizaka Onsen | 1h15/1 train | 4h10/2 shinkansen | +55 min |
 | Tokyo → Izu peninsula | 1h45/0 | [Arcana Izu](https://ryokancatalog.com/inn/arcana-izu) · Yugashima | 2h10/1 train | 30 min/0 car | +55 min |
-| Beppu → Kagoshima | 3h10/1 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h/0 bus | 3h10/1 scenic | +1h |
+| Fukuoka → Amakusa | 3h45/4 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 2h15/2 train | 2h30/0 car | +1h |
+| Fukuoka → Kurokawa Onsen | 2h30/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 2h15/2 train | 1h15/0 car | +1h |
+| Fukuoka → Amagase | 2h15/2 | [Yoyokaku](https://ryokancatalog.com/inn/yoyokaku) · Karatsu | 1h15/0 train | 2h/0 car | +1h |
 | Kumamoto → Takachiho | 2h/0 | [Takefue](https://ryokancatalog.com/inn/takefue) · Kurokawa Onsen | 1h50/0 car | 1h10/0 car | +1h |
 | Tokyo → Izu peninsula | 1h45/0 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 1h15/0 train | 1h30/2 train | +1h |
 | Kanazawa → Nikkō | 4h/2 | [Beniya Mukayu](https://ryokancatalog.com/inn/beniya-mukayu) · Yamashiro Onsen | 35 min/0 train | 4h30/3 train (two researched halves) | +1h05 |
 | Kyoto → Izu peninsula | 2h40/0 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 2h20/1 shinkansen | 1h30/2 train | +1h05 |
 | Kumamoto → Kurokawa Onsen | 1h50/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h40/1 train | 1h15/0 car | +1h05 |
 | Osaka → Fukuoka | 3h05/1 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 45 min/0 train | 3h30/0 shinkansen | +1h10 |
-| Kanazawa → Minakami / Tanigawa | 3h15/1 | [Fujiiso](https://ryokancatalog.com/inn/fujiiso) · Yamada Onsen | 2h/0 train | 2h25/1 shinkansen | +1h10 |
+| Kanazawa → Minakami / Tanigawa | 3h15/1 | [Iwanoyu](https://ryokancatalog.com/inn/iwanoyu) · Yamada Onsen | 2h/0 train | 2h25/1 shinkansen | +1h10 |
 | Fukuoka → Beppu | 2h/0 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 2h10/0 train | 1h/0 bus | +1h10 |
+| Beppu → Kagoshima | 3h10/1 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h/0 bus | 3h25/1 scenic | +1h10 |
 | Kyoto → Fukuoka | 3h30/0 | [Migiwatei Ochi Kochi](https://ryokancatalog.com/inn/migiwatei-ochi-kochi) · Tomonoura | 2h10/1 train | 2h30/0 shinkansen | +1h10 |
 | Kyoto → Lake Kawaguchi | 4h15/1 | [Fuefukigawa Onsen Zabou](https://ryokancatalog.com/inn/fuefukigawa-onsen-zabou) · Kōshū | 3h45/2 train | 1h45/1 train | +1h15 |
 | Lake Kawaguchi → Haneda airport | 3h/1 | [Fuefukigawa Onsen Zabou](https://ryokancatalog.com/inn/fuefukigawa-onsen-zabou) · Kōshū | 1h45/1 train | 2h30/1 train | +1h15 |
 | Sendai → Kanazawa | 4h30/1 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 2h30/1 train | 3h15/1 shinkansen | +1h15 |
 | Tokyo → Lake Kawaguchi | 2h/0 | [Fuefukigawa Onsen Zabou](https://ryokancatalog.com/inn/fuefukigawa-onsen-zabou) · Kōshū | 1h30/0 train | 1h45/1 train | +1h15 |
+| Kagoshima → Amakusa | 3h55/4 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 2h40/1 scenic | 2h30/0 car | +1h15 |
+| Fukuoka → Yufuin | 2h10/0 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 2h15/2 train | 1h10/2 train | +1h15 |
 | Izu peninsula → Haneda airport | 2h/2 | [Gora Kadan Fuji](https://ryokancatalog.com/inn/gora-kadan-fuji) · Oyama | 1h25/1 train | 1h55/1 car | +1h20 |
-| Kanazawa → Nikkō | 4h/2 | [Fujiiso](https://ryokancatalog.com/inn/fujiiso) · Yamada Onsen | 2h/0 train | 3h20/2 shinkansen | +1h20 |
-| Kanazawa → Echigo-Yuzawa | 3h30/1 | [Fujiiso](https://ryokancatalog.com/inn/fujiiso) · Yamada Onsen | 2h/0 train | 2h50/1 shinkansen | +1h20 |
 | Kanazawa → Takayama | 2h25/0 | [Hanamurasaki](https://ryokancatalog.com/inn/hanamurasaki) · Yamanaka Onsen | 55 min/0 train | 2h50/1 train | +1h20 |
+| Kanazawa → Nikkō | 4h/2 | [Iwanoyu](https://ryokancatalog.com/inn/iwanoyu) · Yamada Onsen | 2h/0 train | 3h20/2 shinkansen | +1h20 |
+| Kanazawa → Echigo-Yuzawa | 3h30/1 | [Iwanoyu](https://ryokancatalog.com/inn/iwanoyu) · Yamada Onsen | 2h/0 train | 2h50/1 shinkansen | +1h20 |
 | Kumamoto → Kurokawa Onsen | 1h50/0 | [Shinsen](https://ryokancatalog.com/inn/shinsen) · Takachiho | 2h/0 car | 1h10/0 car | +1h20 |
 | Kyoto → Izu peninsula | 2h40/0 | [Gora Kadan Fuji](https://ryokancatalog.com/inn/gora-kadan-fuji) · Oyama | 2h35/0 train | 1h25/1 train | +1h20 |
 | Tokyo → Echigo-Yuzawa | 1h45/0 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 1h40/0 train | 1h25/0 car | +1h20 |
@@ -80,13 +84,11 @@
 | Tokyo → Sendai | 1h40/0 | [Otogi no Yado Yoneya](https://ryokancatalog.com/inn/otogi-no-yado-yoneya) · Sukagawa | 1h45/1 train | 1h20/1 train | +1h20 |
 | Sendai → Nyūtō Onsen | 2h30/1 | [Wabizakura](https://ryokancatalog.com/inn/wabizakura) · Kakunodate | 2h15/0 shinkansen | 1h35/1 train | +1h20 |
 | Kyoto → Hiroshima | 1h55/0 | [Ryokan Nishiyama](https://ryokancatalog.com/inn/ryokan-nishiyama) · Onomichi | 2h20/1 shinkansen | 1h/1 train | +1h25 |
-| Sendai → Minakami / Tanigawa | 2h30/1 | [Atamiso](https://ryokancatalog.com/inn/atamiso) · Bandai-Atami | 1h/1 shinkansen | 2h55/2 shinkansen | +1h25 |
+| Sendai → Minakami / Tanigawa | 2h30/1 | [Auberge Suzukane](https://ryokancatalog.com/inn/auberge-suzukane) · Bandai-Atami | 1h/1 shinkansen | 2h55/2 shinkansen | +1h25 |
 | Sendai → Minakami / Tanigawa | 2h30/1 | [Tsuchiyu Bettei Satonoyu](https://ryokancatalog.com/inn/tsuchiyu-bettei-satonoyu) · Tsuchiyu Onsen | 1h/0 train | 2h55/1 train | +1h25 |
-| Fukuoka → Amagase | 1h45/0 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 2h10/0 train | 1h/0 train | +1h25 |
 | Kumamoto → Nagasaki | 2h/2 | [Mt.Resort Unzen Kyushu Hotel](https://ryokancatalog.com/inn/mt-resort-unzen-kyushu-hotel) · Unzen | 2h10/2 ferry | 1h15/0 car | +1h25 |
 | Kyoto → Fukuoka | 3h30/0 | [Kinsuikan](https://ryokancatalog.com/inn/kinsuikan) · Miyajima | 2h40/2 train | 2h15/2 train | +1h25 |
 | Tokyo → Minakami / Tanigawa | 1h40/0 | [ryugon](https://ryokancatalog.com/inn/ryugon) · Echigo-Yuzawa | 1h45/0 train | 1h25/0 car | +1h30 |
-| Kurokawa Onsen → Amagase | 1h15/0 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 1h45/0 bus | 1h/0 train | +1h30 |
 | Kyoto → Hakone | 3h/1 | [Asaba](https://ryokancatalog.com/inn/asaba) · Izu peninsula | 2h40/0 train | 1h50/2 train | +1h30 |
 | Kyoto → Lake Kawaguchi | 4h15/1 | [Okuyugawara Yui](https://ryokancatalog.com/inn/okuyugawara-yui) · Yugawara | 2h20/1 shinkansen | 3h30/2 train | +1h35 · a stop, not a free connector |
 | Tokyo → Nagoya | 2h05/0 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 2h45/0 shinkansen | 55 min/0 shinkansen | +1h35 · a stop, not a free connector |
@@ -96,15 +98,12 @@
 | Takayama → Nagoya | 2h45/0 | [Hiiragiya](https://ryokancatalog.com/inn/hiiragiya) · Kyoto | 3h50/1 train | 55 min/0 shinkansen | +1h55 · a stop, not a free connector |
 | Kanazawa → Nikkō | 4h/2 | [Shoraiso](https://ryokancatalog.com/inn/shoraiso) · Yudanaka | 2h10/1 train | 3h50/3 shinkansen | +2h · a stop, not a free connector |
 | Kanazawa → Nikkō | 4h/2 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 3h15/1 shinkansen | 2h50/2 shinkansen | +2h05 · a stop, not a free connector |
-| Fukuoka → Amakusa | 1h55/1 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 1h/0 train | 3h/2 train | +2h05 · a stop, not a free connector |
 | Kyoto → Nikkō | 4h40/2 | [Asaba](https://ryokancatalog.com/inn/asaba) · Izu peninsula | 2h40/0 train | 4h10/3 train | +2h10 · a stop, not a free connector |
 | Kyoto → Lake Kawaguchi | 4h15/1 | [Asaba](https://ryokancatalog.com/inn/asaba) · Izu peninsula | 2h40/0 train | 3h45/3 train | +2h10 · a stop, not a free connector |
 | Osaka → Nikkō | 5h10/3 | [Hakone Suishoen](https://ryokancatalog.com/inn/hakone-suishoen) · Hakone | 3h25/2 shinkansen | 4h/3 train | +2h10 · a stop, not a free connector |
 | Kyoto → Lake Kawaguchi | 4h15/1 | [Gora Kadan Fuji](https://ryokancatalog.com/inn/gora-kadan-fuji) · Oyama | 2h35/0 train | 3h55/2 train | +2h15 · a stop, not a free connector |
 | Kyoto → Nikkō | 4h40/2 | [Hakone Suishoen](https://ryokancatalog.com/inn/hakone-suishoen) · Hakone | 3h/1 train | 4h/3 train | +2h20 · a stop, not a free connector |
 | Kyoto → Nikkō | 4h40/2 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 4h15/1 shinkansen | 2h50/2 shinkansen | +2h20 · a stop, not a free connector |
-| Fukuoka → Amakusa | 1h55/1 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 1h45/0 train | 2h30/0 car | +2h20 · a stop, not a free connector |
-| Fukuoka → Kumamoto | 40 min/0 | [Tayuta](https://ryokancatalog.com/inn/tayuta) · Amakusa | 1h55/1 train | 1h10/0 car/train | +2h25 · a stop, not a free connector |
 | Fukuoka → Miyajima | 2h15/2 | [Migiwatei Ochi Kochi](https://ryokancatalog.com/inn/migiwatei-ochi-kochi) · Tomonoura | 2h30/0 shinkansen | 2h10/2 shinkansen | +2h25 · a stop, not a free connector |
 | Tokyo → Nikkō | 2h/0 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 1h40/0 train | 2h50/2 shinkansen | +2h30 · a stop, not a free connector |
 | Beppu → Kagoshima | 3h10/1 | [Takefue](https://ryokancatalog.com/inn/takefue) · Kurokawa Onsen | 2h25/0 bus | 3h20/1 train | +2h30 · a stop, not a free connector |
@@ -112,25 +111,20 @@
 | Kyoto → Lake Kawaguchi | 4h15/1 | [Hakone Suishoen](https://ryokancatalog.com/inn/hakone-suishoen) · Hakone | 3h/1 train | 3h45/3 train | +2h30 · a stop, not a free connector |
 | Sendai → Kakunodate | 2h15/0 | [Yamado](https://ryokancatalog.com/inn/yamado) · Hotto-Yuda | 2h/1 shinkansen | 2h50/2 shinkansen | +2h35 · a stop, not a free connector |
 | Tokyo → Nikkō | 2h/0 | [Otogi no Yado Yoneya](https://ryokancatalog.com/inn/otogi-no-yado-yoneya) · Sukagawa | 1h45/1 train | 2h50/2 shinkansen | +2h35 · a stop, not a free connector |
-| Kagoshima → Amakusa | 2h20/1 | [Myoken Ishiharaso](https://ryokancatalog.com/inn/myoken-ishiharaso) · Kirishima | 55 min/0 train | 4h/0 car | +2h35 · a stop, not a free connector |
-| Fukuoka → Amakusa | 1h55/1 | [Yoyokaku](https://ryokancatalog.com/inn/yoyokaku) · Karatsu | 1h15/0 train | 3h20/0 car | +2h40 · a stop, not a free connector |
 | Sendai → Kakunodate | 2h15/0 | [Tsuchiyu Bettei Satonoyu](https://ryokancatalog.com/inn/tsuchiyu-bettei-satonoyu) · Tsuchiyu Onsen | 1h/0 train | 3h55/1 shinkansen | +2h40 · a stop, not a free connector |
 | Tokyo → Kakunodate | 3h05/0 | [Bettei Senjuan](https://ryokancatalog.com/inn/bettei-senjuan) · Minakami / Tanigawa | 1h40/0 train | 4h05/1 shinkansen | +2h40 · a stop, not a free connector |
 | Tokyo → Kakunodate | 3h05/0 | [Onyado Kawasemi](https://ryokancatalog.com/inn/onyado-kawasemi) · Iizaka Onsen | 2h/1 train | 3h55/2 shinkansen | +2h50 · a stop, not a free connector |
-| Kagoshima → Amakusa | 2h20/1 | [Sanso Tensui](https://ryokancatalog.com/inn/sanso-tensui) · Amagase | 2h40/1 scenic | 2h30/0 car | +2h50 · a stop, not a free connector |
 | Sendai → Kakunodate | 2h15/0 | [Onyado Kawasemi](https://ryokancatalog.com/inn/onyado-kawasemi) · Iizaka Onsen | 1h15/1 train | 3h55/2 shinkansen | +2h55 · a stop, not a free connector |
 | Tokyo → Nikkō | 2h/0 | [Onyado Kawasemi](https://ryokancatalog.com/inn/onyado-kawasemi) · Iizaka Onsen | 2h/1 train | 2h55/2 train | +2h55 · a stop, not a free connector |
 | Tokyo → Kakunodate | 3h05/0 | [ryugon](https://ryokancatalog.com/inn/ryugon) · Echigo-Yuzawa | 1h45/0 train | 4h20/1 shinkansen | +2h55 · a stop, not a free connector |
 | Tokyo → Nikkō | 2h/0 | [ryugon](https://ryokancatalog.com/inn/ryugon) · Echigo-Yuzawa | 1h45/0 train | 3h10/2 shinkansen | +2h55 · a stop, not a free connector |
 | Kyoto → Nikkō | 4h40/2 | [ryugon](https://ryokancatalog.com/inn/ryugon) · Echigo-Yuzawa | 4h30/1 shinkansen | 3h10/2 shinkansen | +3h · a stop, not a free connector |
-| Tokyo → Nikkō | 2h/0 | [Atamiso](https://ryokancatalog.com/inn/atamiso) · Bandai-Atami | 2h10/1 shinkansen | 2h50/2 shinkansen | +3h · a stop, not a free connector |
-| Sendai → Kakunodate | 2h15/0 | [Atamiso](https://ryokancatalog.com/inn/atamiso) · Bandai-Atami | 1h/1 shinkansen | 4h20/2 shinkansen | +3h05 · a stop, not a free connector |
+| Tokyo → Nikkō | 2h/0 | [Tsuchiyu Bettei Satonoyu](https://ryokancatalog.com/inn/tsuchiyu-bettei-satonoyu) · Tsuchiyu Onsen | 2h15/0 shinkansen | 2h45/1 shinkansen | +3h · a stop, not a free connector |
+| Sendai → Kakunodate | 2h15/0 | [Auberge Suzukane](https://ryokancatalog.com/inn/auberge-suzukane) · Bandai-Atami | 1h/1 shinkansen | 4h20/2 shinkansen | +3h05 · a stop, not a free connector |
 | Tokyo → Kakunodate | 3h05/0 | [Otogi no Yado Yoneya](https://ryokancatalog.com/inn/otogi-no-yado-yoneya) · Sukagawa | 1h45/1 train | 4h25/2 shinkansen | +3h05 · a stop, not a free connector |
 | Tokyo → Kakunodate | 3h05/0 | [Tsuchiyu Bettei Satonoyu](https://ryokancatalog.com/inn/tsuchiyu-bettei-satonoyu) · Tsuchiyu Onsen | 2h15/0 shinkansen | 3h55/1 shinkansen | +3h05 · a stop, not a free connector |
-| Kagoshima → Amakusa | 2h20/1 | [Onyado Chikurintei](https://ryokancatalog.com/inn/onyado-chikurintei) · Takeo Onsen | 2h35/1 train | 3h/2 train | +3h20 · a stop, not a free connector |
-| Fukuoka → Amakusa | 1h55/1 | [Sanso Murata](https://ryokancatalog.com/inn/sanso-murata) · Yufuin | 2h10/0 train | 3h05/0 car | +3h20 · a stop, not a free connector |
 | Sendai → Kakunodate | 2h15/0 | [Otogi no Yado Yoneya](https://ryokancatalog.com/inn/otogi-no-yado-yoneya) · Sukagawa | 1h20/1 train | 4h25/2 shinkansen | +3h25 · a stop, not a free connector |
-| Fukuoka → Amakusa | 1h55/1 | [Takefue](https://ryokancatalog.com/inn/takefue) · Kurokawa Onsen | 2h30/0 car | 2h55/0 car | +3h30 · a stop, not a free connector |
+| Fukuoka → Kumamoto | 40 min/0 | [Tayuta](https://ryokancatalog.com/inn/tayuta) · Amakusa | 3h45/4 train | 1h10/0 car/train | +4h15 · a stop, not a free connector |
 
 *Hours are door to door and run both ways; `2h/1` is two hours and one change. A detour of `none` or less means the two halves come to no more than the direct journey. Up to 1h30 extra still counts as a free connector; past that the row is marked **a stop, not a free connector** — the place is worth a night of its own, and the detour is the price of it. Those marked rows appear only where a pair has no free connector at all.*
 <!-- /generated:connectors -->

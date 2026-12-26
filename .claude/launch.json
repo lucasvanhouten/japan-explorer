@@ -3,8 +3,8 @@
  "configurations": [
   {
    "name": "kit-explorer",
-   "runtimeExecutable": "npx",
-   "runtimeArgs": ["--yes", "serve", "-l", "8790", "."],
+   "runtimeExecutable": "node",
+   "runtimeArgs": ["builder/serve.js"],
    "port": 8790
   }
  ]

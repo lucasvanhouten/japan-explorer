@@ -1,14 +1,14 @@
 # Where to stay — Nara
 
-*Japan Trip Kit · open this file only when **Nara** is on the plan. It is an INDEX, not a table: the inns you can reach from here and this place's hotels. The full row for any inn is in the master table in `stages/4-where-to-stay.md`, which you should have read first.*
+*Japan Trip Kit · open this file only when **Nara** is on the plan. It is an INDEX, not a table: the inns you can reach from here and this place's hotels. The full row for any inn is in `data/inns.md`; with Node.js, `stays <place>` prints the rows with their write-ups. Read `stages/4-where-to-stay.md` first.*
 
 **Every band here needs confirming for your dates.** Inn rates were researched for January; hotel rates are three-night stays for two, taxes included, checked across February, May and October. Japanese holidays run well above them: **11 February** (National Foundation Day), **Golden Week**, **Obon** and the **autumn-colour weekends**. One room can differ by a third between a Tuesday and a Saturday. **Off those months, read an inn band as a floor:** blossom and autumn colour run a third higher, high summer and the rainy season lower, and the property's own page for the actual dates is the only quote.
 
 ## The inns — 7 within reach
 
-- `tsukihitei` · Tsukihitei editor's pick · A 8.1 · bath unstated · $750–950 · [book on Ikyu](https://www.ikyu.com/en-us/00001181/) · in Nara
+- `tsukihitei` · Tsukihitei editor's pick · A 8.1 · bath no · $750–950 · [book on Ikyu](https://www.ikyu.com/en-us/00001181/) · in Nara
 - `fufu-nara` · Fufu Nara · B 7.7 · bath yes · $780–1200 · [book on Ikyu](https://www.ikyu.com/en-us/00002739/) · in Nara
-- `neold-private-house` · NEOLD Private House · B 7.7 · bath unstated · $560–660 · in Nara
+- `neold-private-house` · NEOLD Private House · B 7.7 · bath no · $560–660 · in Nara
 - `hiiragiya` · Hiiragiya editor's pick · A 8.7 · bath no · ask · 45 min/0 from Nara
 - `nakanobo-zuien` · Nakanobo Zuien · B 7.9 · bath some · ask · 1h35/2 from Nara
 - `auberge-yusura` · Auberge Yusura · B 7.6 · bath yes · $870–1200 · [book on Ikyu](https://www.ikyu.com/en-us/00002538/) · 2h/2 from Nara
@@ -20,7 +20,7 @@ _No hotel rows for Nara: the kit's hotel research does not reach here, and the i
 
 ---
 
-**How to read the index.** Each line is `slug · name · tier score · in-room bath · price band · the Ikyu booking link where the kit has one · the researched time and number of changes from this file's gateway city`, written `2h15/1 from Tokyo` — two and a quarter hours, one change. **The full record — the link, the hook, the fits tags, every city that reaches it — is one row of the master inn table in `stages/4-where-to-stay.md`. Look the slug up there; do not re-research it.** A page for any slug is also at `https://ryokancatalog.com/inn/<slug>`.
+**How to read the index.** Each line is `slug · name · tier score · in-room bath · price band · the Ikyu booking link where the kit has one · the researched time and number of changes from this file's gateway city`, written `2h15/1 from Tokyo` — two and a quarter hours, one change. **The full record — the link, the hook, the fits tags, every city that reaches it — is one row of the master inn table in `data/inns.md`. Look the slug up there; do not re-research it.** A page for any slug is also at `https://ryokancatalog.com/inn/<slug>`.
 
 Tier: **S** ≥ 9 · **A** ≥ 8 · **B** ≥ 7; `—` means nobody has written the inn up in English. Nothing below 7.5 is on this list. Bath: **yes** every room · **some** certain rooms · **no** · **unstated** ask the inn. Price bands are US dollars for two with both meals (`ask` = quotes on request) for an inn, room only for a hotel — not comparable as printed. A row marked **editor's pick** is kept whatever the sort would do with it. **Every time here was looked up in a real timetable**; a journey that is not here is a gap to look up live and label an estimate. Where a line says `changes to confirm`, the hours were researched and the number of changes was not.
 

@@ -4,6 +4,7 @@
 Thumbs.db
 node_modules/
 *.log
+my-trip/
 
 # iCloud Drive syncs the source project's folder and resolves a write collision by keeping both
 # copies — "START-HERE 2.md", "LICENSE 3", "stays 2". They are stale text under a name nothing

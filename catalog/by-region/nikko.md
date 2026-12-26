@@ -5,5 +5,5 @@
 | Inn | Where | Region | Tier | Score | Food | Bath | Svc | Room | Place | Rooms | In-room onsen | Ikyu /5 | slug |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Fufu Nikko | Nikko, Tochigi | Kanto | A | 8.8 | 4.5 | 4.5 | 4.5 | 4.5 | 4.5 | 24 | Yes | 4.79 | fufu-nikko |
-| Kinugawa Kanaya Hotel | Kinugawa Onsen, Nikko, Tochigi | Kanto | B | 7.8 | 5 |  | 4.5 | 4 | 4 | 41 | No (hotel) |  | kinugawa-kanaya-hotel |
-| Yunohanaso | Nasushiobara, Tochigi | Kanto | B | 7.7 | 4.5 | 3.5 | 4 | 4 | 3.5 |  | Yes |  | yunohanaso |
+| Kinugawa Kanaya Hotel | Kinugawa Onsen, Nikko, Tochigi | Kanto | B | 7.8 | 5 |  | 4.5 | 4 | 4 | 41 | Some |  | kinugawa-kanaya-hotel |
+| Yunohanaso | Nasushiobara, Tochigi | Kanto | B | 7.7 | 4.5 | 3.5 | 4 | 4 | 3.5 |  | Some |  | yunohanaso |

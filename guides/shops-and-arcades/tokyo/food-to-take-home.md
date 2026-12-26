@@ -1,0 +1,7 @@
+# Tokyo: Food to take home
+
+| Place | Area | What it is | Good to know | Hours | Links |
+|---|---|---|---|---|---|
+| **Kayanoya Ginza / 東京銀座 茅乃舎** | Ginza | A Kyushu dashi maker's Ginza shop: additive-free dashi packs, soy sauces and seasonings, with tastings at the counter. | Worth it for the deep broth the dashi packs give for the effort of a teabag. Look for the original and vegetable dashi, Tokyo-only gift kits, the soy sauces and the ponzu. | 11:00–20:00 | [map](https://www.google.com/maps?cid=17709573040879068950) |
+| **Kikumi Senbei / 菊見せんべい総本店** | Sendagi | Shop from the 1870s known for baking its senbei square instead of round. | Buy a few single crackers to eat as you walk: soy sauce is the classic, and there are green tea, sweet and chili versions. The old shopfront is worth a look too. | 10:00–19:00; closed Mon | [map](https://www.google.com/maps?cid=9428842607184507925) · [site](https://kikumisenbei.tokyo/) |
+| **Komatsuya / 柳ばし 小松屋** | Yanagibashi | Tiny wooden shop by an old bridge selling tsukudani, seafood and seaweed simmered in soy sauce. | The conger eel is the one to buy, rich, less sweet than most and good on plain rice. Oyster is sold in the colder months. Small packs keep for a few weeks at room temperature. | ~Mon–Fri 9:30–18:00; Sat 9:30–17:00; Sun 11:00–16:00 | [map](https://www.google.com/maps?cid=7925648134687536830) · [site](https://www.tsukudani.net/) |

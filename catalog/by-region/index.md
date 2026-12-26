@@ -15,7 +15,7 @@
 | Snow country & Tōhoku | 32 | `catalog/by-region/tohoku.md` | `stays/sendai.md` | Niigata, Gunma, Fukushima, Miyagi, Yamagata, Akita, Iwate, Aomori |
 | Hokkaido | 15 | `catalog/by-region/hokkaido.md` | `stays/sapporo.md` | Hokkaido |
 | Hiroshima/Miyajima & the Inland Sea | 22 | `catalog/by-region/inlandsea.md` | `stays/hiroshima.md` | Hiroshima, Okayama, Yamaguchi, Shimane, Tottori, Kagawa, Ehime, Tokushima, Kochi, Floating — the Seto Inland Sea (boards near Onomichi) |
-| Kyushu | 31 | `catalog/by-region/kyushu.md` | `stays/kyushu.md` | Fukuoka, Oita, Kumamoto, Kagoshima, Nagasaki, Saga, Miyazaki |
+| Kyushu | 32 | `catalog/by-region/kyushu.md` | `stays/kyushu.md` | Fukuoka, Oita, Kumamoto, Kagoshima, Nagasaki, Saga, Miyazaki |
 | Okinawa | 2 | `catalog/by-region/okinawa.md` | — | Okinawa |
 
-202 rows in all. The live catalogue at https://ryokancatalog.com is always the primary; a snapshot ships here so the kit works offline.
+203 rows in all. The live catalogue at https://ryokancatalog.com is always the primary; a snapshot ships here so the kit works offline.

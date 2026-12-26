@@ -10,7 +10,7 @@
  *   node route.js spines [--nights N] [--draws food,onsen] [--repeat] [--in X --out Y]   the menu: the nine spines
  *   node route.js spine s1 [--set inn=nikko …] [--nights kyoto=5 …] [--total 12] [--in X --out Y] [--reverse] [--before "<stops>"]   one spine, walked
  *   node route.js compare classic kanazawa --total 14 [--in X --out Y]     two or three routes side by side (spine names or stop strings)
- *   node route.js stays kyoto [--budget modest|comfortable|splurge] [--bath] [--all]   the shortlist for a place (or a group: fuji, fujilakes, snow, kaga, east, sapporo-onsen)
+ *   node route.js stays kyoto [--budget modest|comfortable|splurge] [--bath] [--children] [--all]   the shortlist for a place (or a group: fuji, fujilakes, snow, kaga, east, sapporo-onsen)
  *   node route.js plan "tokyo:4,nikko:2r,tokyo:2,kyoto:4" --in HND --out KIX [--repeat] [--nights N]
  *   node route.js connectors kyoto kanazawa [--all]   node route.js exit kyoto   node route.js legs tokyo nikko
  *   --json on any command; --md (default) prints the kit's markdown tables.
@@ -81,7 +81,7 @@ const LABEL = { tokyo: "Tokyo", sendai: "Sendai", kanazawa: "Kanazawa", takayama
 const AIRPORT = { HND: { label: "Haneda (HND)", hubs: ["tokyo"], intl: true }, NRT: { label: "Narita (NRT)", hubs: ["tokyo"], intl: true },
   KIX: { label: "Kansai (KIX)", hubs: ["osaka", "kyoto"], intl: true }, ITM: { label: "Itami (ITM)", hubs: ["osaka", "kyoto"] },
   FUK: { label: "Fukuoka (FUK)", hubs: ["fukuoka"], intl: true }, NGS: { label: "Nagasaki (NGS)", hubs: ["nagasaki"] },
-  HIJ: { label: "Hiroshima (HIJ)", hubs: ["hiroshima"] }, KOJ: { label: "Kagoshima (KOJ)", hubs: ["kagoshima"], intl: true },
+  HIJ: { label: "Hiroshima (HIJ)", hubs: ["hiroshima"] }, KOJ: { label: "Kagoshima (KOJ)", hubs: ["kagoshima"], intl: true, asia: true },
   KMJ: { label: "Kumamoto (KMJ)", hubs: ["kumamoto"] }, OIT: { label: "Ōita (OIT)", hubs: ["beppu", "yufuin"] },
   KMQ: { label: "Komatsu (KMQ)", hubs: ["kanazawa"] }, NGO: { label: "Nagoya Centrair (NGO)", hubs: ["nagoya"], intl: true },
   CTS: { label: "New Chitose (CTS)", hubs: ["sapporo"], intl: true } };
@@ -261,9 +261,12 @@ function legRaw(a, b) {
    * airport-to-airport flight row, and the transfer row at the far end — three researched halves, two joins */
   AP_CODES.forEach((A) => { const t1 = researchedDirect(a, apKey(A)); if (!t1 || t1.flight) return;
     AP_CODES.forEach((H) => { if (H === A) return; const fl = researchedDirect(apKey(A), apKey(H)); if (!fl || !fl.flight) return;
+      const beyond = H !== "HND" && A !== "HND" && [A, H].sort().join() !== "CTS,ITM";
       const t2 = researchedDirect(apKey(H), b); if (!t2 || t2.flight) return;
       cands.push({ h: t1.t[0] + fl.t[0] + t2.t[0], x: t1.t[1] + fl.t[1] + t2.t[1] + 2, flightH: fl.t[0], mode: "flight",
-        source: `composed via ${AIRPORT[A].label} and ${AIRPORT[H].label}`, text: `${t1.text} Then ${fl.text} Then ${t2.text}`, flags: {}, via: [A, H] }); }); });
+        source: `composed via ${AIRPORT[A].label} and ${AIRPORT[H].label}`, text: `${t1.text} Then ${fl.text} Then ${t2.text}`, flags: {}, via: [A, H], beyond }); }); });
+  /* the flights that skip Haneda stand only where the way without them flies too: no train that runs all day is traded for one */
+  { const plain = cands.filter((c) => !c.beyond).sort((p, q) => p.h - q.h || p.x - q.x)[0]; if (plain && !plain.flightH) cands.splice(0, cands.length, ...cands.filter((c) => !c.beyond)); }
   cands.sort((p, q) => p.h - q.h || p.x - q.x);
   if (cands.length) { const best = cands[0]; best.alternatives = cands.slice(1).filter((c) => c.flightH && c.source !== best.source).slice(0, 2); return best; }
   /* nothing joins the pair: no number is printed, and the order that needs it is never recommended */
@@ -279,11 +282,13 @@ function airportLeg(loc, code) {
    * Kōyasan to Haneda is 3h50 of train through Tokyo, and 1h30 by car to Kansai plus a 1h15 flight */
   if (direct && direct.source !== "estimated") cands.push({ h: direct.t[0], x: direct.t[1], flightH: isFlight(direct) ? direct.t[0] : 0, mode: modeOf(direct), source: "table", text: direct.text });
   ap.hubs.forEach((hub) => { const acc = researchedDirect(hub, lc); if (!acc) return; const to = leg(loc, hub); if (to.estimated) return;
+    /* the researched journey to this airport has the change in it; two legs put end to end would lose that time */
+    if (direct && direct.source !== "estimated" && !isFlight(direct) && !to.flightH && !acc.flight) return;
     cands.push({ h: to.h + acc.t[0], x: to.x + acc.t[1] + (loc === hub ? 0 : 1), flightH: to.flightH, mode: to.mode,
       source: to.source === "table" ? "composed via " + short(hub) : to.source, text: `${to.text} Then ${acc.text}` }); });
   AP_CODES.forEach((A) => { if (A === code) return; const t1 = researchedDirect(loc, apKey(A)); if (!t1 || t1.flight) return;
     const fl = researchedDirect(apKey(A), lc); if (!fl || !fl.flight) return;
-    cands.push({ h: t1.t[0] + fl.t[0], x: t1.t[1] + fl.t[1] + 1, flightH: fl.t[0], mode: "flight",
+    cands.push({ h: t1.t[0] + fl.t[0], x: t1.t[1] + fl.t[1] + 1, flightH: fl.t[0], mode: "flight", few: (fl.flags || {}).few || 0,
       source: `composed via ${AIRPORT[A].label}`, via: [A], text: `${t1.text} Then ${fl.text}`, halves: [{ h: t1.t[0], x: t1.t[1], mode: t1.mode, what: `${short(loc)} → ${AIRPORT[A].label}` }, { h: fl.t[0], x: fl.t[1], mode: "flight", what: `${AIRPORT[A].label} → ${ap.label}` }] }); });
   /* the shortest TRUE door-to-door time wins, flights included — but flying costs half an hour at the desk before the
    * gate, and that is STATED and counted, never hidden as a ranking penalty (owner, 2026-09-13). The flight rows
@@ -292,6 +297,8 @@ function airportLeg(loc, code) {
    * unless flying saves two changes or more — because a quarter hour is not worth a bag drop, and one change is not
    * either. The runner-up by the other mode rides along for the Checks. */
   const flighty = (c) => !!(c.flightH || c.mode === "flight");
+  /* a flight that leaves once or twice a day counts only where every other way flies too */
+  if (cands.some((c) => !flighty(c))) cands.splice(0, cands.length, ...cands.filter((c) => !c.few));
   cands.forEach((c) => { if (flighty(c)) { c.h += CHECKIN_H; c.checkin = CHECKIN_H; } });
   cands.sort((p, q) => p.h - q.h || p.x - q.x);
   const bestG = cands.find((c) => !flighty(c)), bestF = cands.find(flighty);
@@ -304,7 +311,10 @@ function airportLeg(loc, code) {
 }
 /* "connects to Haneda": the tables hold the airport's own flight to HND */
 const hanedaRow = (code) => (code === "HND" || code === "NRT" ? null : researchedDirect(apKey(code), "hnd"));
-const airportClass = (code) => (AIRPORT[code].intl ? "long-haul" : hanedaRow(code) ? "connects to Haneda" : "domestic; its Haneda flight is not in the tables");
+/* the flight between an airport and Tokyo, in minutes, where a long-haul trip needs one. asia: abroad only to a few cities in Asia,
+ * so a trip from further off connects there too */
+const connects = (c) => ((!AIRPORT[c].intl || AIRPORT[c].asia) && hanedaRow(c) ? Math.round(hanedaRow(c).t[0] * 60) : 0);
+const airportClass = (code) => (AIRPORT[code].asia ? "a few Asian cities; otherwise connects to Haneda" : AIRPORT[code].intl ? "long-haul" : hanedaRow(code) ? "connects to Haneda" : "domestic; its Haneda flight is not in the tables");
 function airportsRanked(loc, intlOnly) { return AP_CODES.filter((c) => !intlOnly || AIRPORT[c].intl)
   .map((c) => ({ code: c, label: AIRPORT[c].label, intl: !!AIRPORT[c].intl, cls: airportClass(c), leg: airportLeg(loc, c) }))
   .filter((a) => !a.leg.estimated && (a.intl || hanedaRow(a.code) || intlOnly === false))
@@ -332,11 +342,16 @@ function buildPlan(stops, optIn) {
    * island or a day-trip place slept in (Naoshima counted as a city night until 2026-09-13) */
   const isInn = (st) => st.kind !== "city";
   const sourced = legs.filter((l) => !l.estimated);
-  const t = { hours: +sourced.reduce((s, l) => s + l.h, 0).toFixed(2), hoursCapped: +sourced.reduce((s, l) => s + cappedH(l), 0).toFixed(2),
+  /* the total is the legs as they print, each to five minutes, so anybody adding up the table gets the same figure */
+  const r5 = (h) => (h > 0 ? Math.max(1, Math.round(h * 12)) / 12 : 0);
+  const t = { hours: +sourced.reduce((s, l) => s + r5(l.h), 0).toFixed(4), hoursCapped: +sourced.reduce((s, l) => s + Math.min(r5(l.h), r5(cappedH(l))), 0).toFixed(4),
     flightHours: +sourced.reduce((s, l) => s + l.flightH, 0).toFixed(2), changes: sourced.reduce((s, l) => s + l.x, 0), checkins: stops.length, nights,
     innNights: stops.filter(isInn).reduce((s, st) => s + st.nights, 0), roomOnlyNights: stops.filter((st) => st.roomOnly).reduce((s, st) => s + st.nights, 0),
     oneNighters: stops.filter((st) => st.nights === 1).length, unsourced: legs.filter((l) => l.estimated).length };
   t.cityNights = nights - t.innNights;
+  /* an airport long-haul flights don't use needs one more flight, to Tokyo or from it: said beside the hours, never inside them */
+  const conn = [opt.in, opt.out].map((c) => (c ? connects(c) / 60 : 0));
+  t.connecting = +conn.reduce((s, h) => s + r5(h), 0).toFixed(4); t.connectingFlights = conn.filter(Boolean).length;
   /* per night: the arrival transfer and the exit leg always in it; each domestic flight leg at min(actual, 3h); half rounds up */
   t.perNight = nights ? roundHalfUp(t.hoursCapped * 60 / nights) : 0;
   t.flightCapped = t.hoursCapped < t.hours - 1e-9;
@@ -445,27 +460,50 @@ const nightsCell = (st) => `${st.nights}${st.roomOnly ? " · room only" : ""}`;
 const perNightTxt = (t) => (t.unsourced ? `≥ ${t.perNight} min per night (partial — ${t.unsourced} unsourced)` : `${t.perNight} min per night`);
 const hoursTxt = (t) => (t.unsourced ? `≥ ${hm(t.hours)} (partial — ${t.unsourced} leg${t.unsourced > 1 ? "s" : ""} unsourced)` : hm(t.hours));
 const hoursTxt5 = (t) => (t.unsourced ? `≥ ${hm5(t.hours)} (partial — ${t.unsourced} leg${t.unsourced > 1 ? "s" : ""} unsourced)` : hm5(t.hours));
+/* in a table cell "10h30 + 1h45 connecting"; in a line of its own words */
+const plusCell = (t) => (t.connecting ? ` + ${hm5(t.connecting)} connecting` : "");
+const plusLine = (t) => (t.connecting ? ` · plus ${t.connectingFlights > 1 ? "connecting flights" : "a connecting flight"} by way of Tokyo, ${hm5(t.connecting)}` : "");
 const apLabel = (code) => (code && AIRPORT[code] ? AIRPORT[code].label : "—");
 const ITIN_HEAD = ["| # | Stop | Dates | Nights | Stay options |", "|---|---|---|---|---|"];
 /* the explorer address (2026-09-13): one hash section per route, `plan=` for a plain stop string. The page path is
  * the one `spine` prints, so every command hands over the same file; sections are joined with `|` by the assistant. */
-const EXPLORER_PAGE = "http://localhost:8790/guides/route-explorer.html"; /* served by the kit's .claude/launch.json (kit-explorer); a file:// open renders blank (live QA 2026-09-13) */
+const EXPLORER_PAGE = "http://localhost:8790/guides/route-explorer.html"; /* served by builder/serve.js, which .claude/launch.json (kit-explorer) starts; a file:// open renders blank (live QA 2026-09-13) */
 /* the repeat marker is written `@2` — nothing in a URL has to escape it — and `#2` is still read wherever a
  * stop string or a `--nights` key is parsed, so anything written earlier still works (owner, 2026-09-13) */
-const planHash = (P) => { const seen = {}; return P.stops.map((st) => { seen[st.loc] = (seen[st.loc] || 0) + 1; return `${st.loc}${seen[st.loc] > 1 ? `@${seen[st.loc]}` : ""}:${st.nights}`; }).join(","); };
+const planHash = (P) => { const seen = {}; return P.stops.map((st) => { seen[st.loc] = (seen[st.loc] || 0) + 1; return `${st.inn ? `inn:${slugOf(st.inn)}` : st.loc + (seen[st.loc] > 1 ? `@${seen[st.loc]}` : "")}:${st.nights}${st.roomOnly ? "r" : ""}`; }).join(","); };
 const explorerPlanSection = (P) => `plan=${planHash(P)}${P.opt.in ? `&in=${P.opt.in}` : ""}${P.opt.out ? `&out=${P.opt.out}` : ""}`;
 /* the stop's kind in the word the reader uses: a ryokan, a city, or a town (2026-09-13) */
 const kindWord = (st) => (st.kind === "inn" ? "ryokan" : st.kind === "city" ? "city" : "town");
 const MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/* `--start YYYY-MM-DD` fills the Dates column and the title: a stop of n nights from day d reads `Jan 2–6`,
- * a one-night stop reads `Jan 6`. Without a start date the column is empty and the title says `<dates>`. */
+/* `--start YYYY-MM-DD` fills the Dates column and the title: a stop of n nights from day d reads `Apr 8–12`,
+ * a one-night stop reads `Apr 14`. Without a start date the column is empty and the title says `<dates>`. */
 function parseStart(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim()); if (!m) throw new Error("--start takes a date as YYYY-MM-DD, e.g. --start YYYY-MM-DD");
   const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); if (isNaN(d.getTime())) throw new Error(`--start: ${s} is not a date`); return d; }
+const DAY_ABBR = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const dayTxt = (d) => `${MONTH_ABBR[d.getUTCMonth()]} ${d.getUTCDate()}`;
 const addDays = (d, n) => new Date(d.getTime() + n * 86400000);
 function dateSpan(from, nights) { if (!from) return ""; const to = addDays(from, nights);
   if (nights <= 1) return dayTxt(from);
   return from.getUTCMonth() === to.getUTCMonth() ? `${dayTxt(from)}–${to.getUTCDate()}` : `${dayTxt(from)} – ${dayTxt(to)}`; }
+/* Japan's public holidays for one year, by the law's rules: fixed days, the Monday holidays, the two equinoxes, a Sunday
+ * holiday moved to the next free day, and a day caught between two holidays */
+function holidays(y) {
+  const t = (m, d) => Date.UTC(y, m - 1, d), monday = (m, n) => t(m, 1 + ((8 - new Date(t(m, 1)).getUTCDay()) % 7) + (n - 1) * 7), leap = Math.floor((y - 1980) / 4);
+  const H = new Map([[t(1, 1), "New Year's Day"], [monday(1, 2), "Coming of Age Day"], [t(2, 11), "National Foundation Day"], [t(2, 23), "Emperor's Birthday"],
+    [t(3, Math.floor(20.8431 + 0.242194 * (y - 1980)) - leap), "Vernal Equinox Day"], [t(4, 29), "Shōwa Day"], [t(5, 3), "Constitution Day"], [t(5, 4), "Greenery Day"], [t(5, 5), "Children's Day"],
+    [monday(7, 3), "Marine Day"], [t(8, 11), "Mountain Day"], [monday(9, 3), "Respect for the Aged Day"], [t(9, Math.floor(23.2488 + 0.242194 * (y - 1980)) - leap), "Autumnal Equinox Day"],
+    [monday(10, 2), "Sports Day"], [t(11, 3), "Culture Day"], [t(11, 23), "Labour Thanksgiving Day"]]);
+  [...H.keys()].filter((d) => new Date(d).getUTCDay() === 0).forEach((d) => { do d += 86400000; while (H.has(d)); H.set(d, "substitute holiday"); });
+  [...H.keys()].forEach((d) => { const mid = d + 86400000; if (H.has(mid + 86400000) && !H.has(mid)) H.set(mid, "holiday between two holidays"); });
+  return H; }
+const BUSY = [[12, 28, 1, 4, "New Year"], [4, 29, 5, 6, "Golden Week"], [8, 11, 8, 16, "Obon, the mid-August holiday"]];
+/* the days of the trip on which trains and inns fill and some shops shut */
+function busyDays(start, nights) { const L = [], runs = new Set();
+  for (let i = 0; i <= nights; i++) { const d = addDays(start, i), md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+    const run = BUSY.find(([a, b, c, e]) => (a > c ? md >= a * 100 + b || md <= c * 100 + e : md >= a * 100 + b && md <= c * 100 + e));
+    if (run) { runs.add(run[4]); continue; }
+    const h = holidays(d.getUTCFullYear()).get(d.getTime()); if (h) L.push(`${DAY_ABBR[d.getUTCDay()]} ${dayTxt(d)}, ${h}`); }
+  return [...runs].concat(L); }
 function printPlan(P, opt) {
   const L = [], t = P.totals, o = P.opt || opt;
   const start = (opt && opt.start) || null;
@@ -474,14 +512,19 @@ function printPlan(P, opt) {
   L.push("", ITIN_HEAD[0], ITIN_HEAD[1]);
   let li = 0; if (o.in) L.push(`| | ${legCell(P.legs[li++])} | | | |`);
   let day = start;
-  P.stops.forEach((st, i) => { const dates = day ? dateSpan(day, st.nights) : ""; if (day) day = addDays(day, st.nights);
+  P.stops.forEach((st, i) => { const dates = day ? `${DAY_ABBR[day.getUTCDay()]} ${dateSpan(day, st.nights)}` : ""; if (day) day = addDays(day, st.nights);
     L.push(`| ${i + 1} | ${st.inn ? label(st.loc) : st.name} · ${kindWord(st)} | ${dates} | ${nightsCell(st)} | ${st.inn ? `[${RYK[st.inn].name}](https://ryokancatalog.com/inn/${slugOf(st.inn)}) (chosen)` : ""} |`);
     if (i < P.stops.length - 1) L.push(`| | ${legCell(P.legs[li++])} | | | |`); });
   if (o.out) L.push(`| | ${legCell(P.legs[li++])} | | | |`);
   /* the Totals line carries what the reader counts (2026-09-13): the travel, the stays, the nights and the
    * one-nighters. Per night and the number of changes are still computed — the Checks may flag them — but they
    * are not printed here. */
-  L.push("", `**Totals:** ${hoursTxt5(t)} total transit · ${t.checkins} separate stay${t.checkins === 1 ? "" : "s"} · ${t.innNights} inn night${t.innNights === 1 ? "" : "s"} / ${t.cityNights} city night${t.cityNights === 1 ? "" : "s"}${t.roomOnlyNights ? ` (${t.roomOnlyNights} room only)` : ""} · ${t.oneNighters} one-nighter${t.oneNighters === 1 ? "" : "s"}.`);
+  L.push("", `**Totals:** ${hoursTxt5(t)} total transit${plusLine(t)} · ${t.checkins} separate stay${t.checkins === 1 ? "" : "s"} · ${t.innNights} inn night${t.innNights === 1 ? "" : "s"} / ${t.cityNights} city night${t.cityNights === 1 ? "" : "s"}${t.roomOnlyNights ? ` (${t.roomOnlyNights} room only)` : ""} · ${t.oneNighters} one-nighter${t.oneNighters === 1 ? "" : "s"}.`);
+  if (start) { const b = busyDays(start, t.nights); if (b.length) L.push("", `**Holidays on this trip:** ${b.join(" · ")}. Trains and inns fill, and some shops and museums change their days.`); }
+  /* an airport time measured from a main station says so: the hotel door is further */
+  const door = P.legs.filter((l) => l.code && !l.estimated && P.stops[l.kind === "in" ? 0 : P.stops.length - 1].loc === "tokyo" && /central hotel/i.test(String(l.text || ""))).map((l) => AIRPORT[l.code].label);
+  if (door.length) L.push("", `*The ${[...new Set(door)].join(" and ")} time is to or from Tokyo Station. Allow 20–30 min more for a hotel elsewhere in the city.*`);
+  if (opt && opt.booked) { P.checks.filter((c) => /^the stops add up to/.test(c.msg)).forEach((c) => L.push("", `**Check the dates:** ${c.msg} A night is missing or counted twice.`)); return L.join("\n"); }
   L.push("", "**Checks**", ""); if (!P.checks.length) L.push("- clean: every stop inside its range, no run over three, no backtrack, under 60 min a night.");
   P.checks.forEach((c) => L.push(`- ${mark(c)} ${c.msg}`));
   const tc = P.legs.filter((l) => l.estimated); if (tc.length) { L.push("", "**To confirm**", ""); tc.forEach((l, i) => L.push(`${i + 1}. ${l.kind === "leg" ? `${label(l.from)} → ${label(l.to)}` : "airport leg " + l.code}: no researched leg, even through a hub.`)); }
@@ -509,7 +552,7 @@ function shapeTable(P, opt, name, stamp) {
 function cmdPlan(spec, opt) { const P = buildPlan(parseStops(spec), opt); if (opt.json) return JSON.stringify(P, null, 1);
   if (opt.before) return `\`plan\` prices one stop string and has no Before: for a before-and-after, run \`compare "${opt.before}" "${spec}"\`${opt.in || opt.out ? ` with the same \`--in\`/\`--out\`` : ""}.\n\n` + cmdPlan(spec, Object.assign({}, opt, { before: undefined }));
   /* a heavy route carries its lighter shape, found by the engine, never by hand (2026-09-13) */
-  const lt = lighterLine(P, opt);
+  const lt = opt.booked ? null : lighterLine(P, opt);
   const ex = `Explorer: \`${EXPLORER_PAGE}#${explorerPlanSection(P)}\` — the page to hand them, drawn as "Your plan": the map, the stops with their kind and night steppers.`;
   return printPlan(P, opt) + (lt ? `\n\n${lt}` : "") + `\n\n${ex}`; }
 const MAX_ORDER_STOPS = 10, MAX_SEQUENCES = 60000;
@@ -597,6 +640,9 @@ function cmdExit(q, opt) { const loc = resolveLoc(q), ranked = airportsRanked(lo
   L.push("", ranked[0].leg.text); return L.join("\n"); }
 function cmdLegs(a, b, opt) {
   if (!a || !b) throw new Error("legs needs two places, e.g. `legs tokyo nikko`");
+  const ap = [a, b].map((x) => AIRPORT[String(x).toUpperCase()] ? String(x).toUpperCase() : null);
+  if (ap[0] && ap[1]) throw new Error("legs prices a journey on the ground; for a flight, give the places at each end");
+  if (ap[0] || ap[1]) { const l = airportLeg(resolveLoc(ap[0] ? b : a), ap[0] || ap[1]); return opt.json ? JSON.stringify(l, null, 1) : `${ap[0] ? AIRPORT[ap[0]].label : label(resolveLoc(a))} → ${ap[1] ? AIRPORT[ap[1]].label : label(resolveLoc(b))}: **${hm(l.h)}** · ${chg(l.x)} · ${l.mode} · ${l.source}`; }
   const A = resolveLoc(a), Bl = resolveLoc(b), l = leg(A, Bl);
   if (opt.json) return JSON.stringify({ from: A, to: Bl, leg: l }, null, 1);
   if (l.estimated) return `${label(A)} → ${label(Bl)}: **to confirm** — no researched leg, even through a hub. Look it up on a timetable and label it estimated.`;
@@ -672,7 +718,7 @@ const DEC = new WeakMap();
 /* `fill: "never"` (2026-09-13, owner): the night filler never switches this one on — a Nikkō night is not what a
  * Kyushu trip does with its spare nights, whatever the length. The traveller can still ask for it by name. */
 const yesNoDecision = (y, owner) => ({ kind: y.kind || "stop", key: y.key, question: y.question, question_rev: y.question_rev, default: y.default == null ? 1 : y.default,
-  on_at: y.on_at, fill: y.fill, owner, options: [
+  on_at: y.on_at, fill: y.fill, keep: y.keep, owner, options: [
     defined({ label: "Yes", desc: y.desc, stops: y.stops || [], requires: y.requires, not_with: y.not_with, or_in: y.or_in, why_not: y.why_not,
       in: y.in, out: y.out, needCity: owner.type === "city" ? owner.city : undefined, needLeg: owner.type === "leg" ? { from: owner.from, to: owner.to } : undefined,
       label_rev: y.desc_rev || y.no_rev ? "Yes" : undefined, desc_rev: y.desc_rev }),
@@ -741,8 +787,8 @@ function groupCell(sp, g, choices, unavailable, rev, opt) {
   const on = shown.findIndex((x) => x.on);
   /* None reads from whichever member is on — "straight through to Kanazawa", not "no Fuji lakes" */
   const noText = (((shown[on] || shown[0] || {}).d || g.members[0]).options.find((o) => !(o.stops || []).length) || {}).desc || NO_DESC;
-  const cells = shown.map((x, i) => `${i === on ? `**${i + 1} ${x.place}**` : `${i + 1} ${x.place}`} — ${x.desc}`);
-  cells.push(`${on < 0 ? `**${shown.length + 1} None**` : `${shown.length + 1} None`} — ${noText}`);
+  const cells = shown.map((x, i) => `${i === on ? `**${x.place}**` : x.place} — ${x.desc}`);
+  cells.push(`${on < 0 ? "**None**" : "None"} — ${noText}`);
   const where = g.anchor ? ` out of ${label(g.anchor)}` : "";
   const kind = g.members.some((d) => d.kind === "inn") ? "inn" : "stop";
   const on_at = g.members.map((d) => d.on_at).filter(Boolean)[0];
@@ -1234,6 +1280,7 @@ function assembleSpine(sp, optIn) {
       let p = probeOf(Object.assign({}, asked, extra), depth);
       for (const d of list) {
         if (!over(p)) break;
+        if (d.keep) continue;   // the stops a route is named for: a short trip loses city nights instead
         const cur = d.options[(p || R).choices[d.key]]; if (!cur || !(cur.stops || []).length) continue;   // already off
         const j = d.options.findIndex((o) => !(o.stops || []).length && !o.reverse);
         if (j < 0 || whyNot(sp, d, d.options[j], (p || R).choices, opt)) continue;
@@ -1280,28 +1327,21 @@ function assembleSpine(sp, optIn) {
 /* the route's shape the way the explorer shows it (owner, 2026-09-12): the cities in order, then every ryokan option
  * and every town option this assembly offers, each marked on or off — so a comparison names Nikkō and Kaga even when
  * they are off, and nothing turns up later as a surprise */
-/* the explorer address carries what the walk has settled (owner, 2026-09-12: the page opened on raw defaults after
- * decisions had been made): `set=<key>:<option index>` for every answer given by name, `n=<loc>[#visit]:<nights>` for
- * every city stay as priced */
-/* `set=` carries EVERY answer that differs from the spine's declared default — the ones given by name, and the ones
- * the engine settled itself: a Kaga night switched on by `on_at`, the Fuji slot the filler took, Nikkō turned off to
- * hold the length, a Kumamoto stop added on a long Kyushu trip. The page applies these first and fills only what is
- * left, so it never has to re-derive an answer from `nights=` and land somewhere else (owner, 2026-09-13). */
+/* the explorer address is the whole trip as priced, so the page draws it and settles nothing itself: `set=<key>:<option
+ * index>` for every decision, `n=<loc>[@visit]:<nights>` for every stop (r after the nights when it is room only).
+ * `mine=` and `held=` name the answers, the airports and the nights the traveller gave, which a new length on the page
+ * leaves alone. */
 function hashSets(sp, opt, P) {
   let s = {}; try { s = parseSets(sp, ((opt && opt.from) || []).concat((opt && opt.set) || [])); } catch (e) { s = {}; }
-  const ch = P && P.choices;
-  const out = [];
-  for (const d of decisionsOf(sp)) {
-    const want = ch && ch[d.key] != null ? ch[d.key] : s[d.key];
-    if (want == null || want === (d.default || 0)) continue;
-    out.push(`${d.key}:${want}`);
-  }
-  /* an answer given by name for a decision this assembly no longer has still rides along, so a re-run keeps it */
-  Object.keys(s).forEach((k) => { if (!out.some((x) => x.split(":")[0] === k)) out.push(`${k}:${s[k]}`); });
-  return out.length ? `&set=${out.join(",")}` : "";
+  const ch = (P && P.choices) || {}, ds = decisionsOf(sp);
+  const mine = ds.map((d) => d.key).filter((k) => s[k] != null).concat(["in", "out"].filter((k) => opt && opt[k]));
+  const all = ds.map((d) => `${d.key}:${ch[d.key] != null ? ch[d.key] : s[d.key] != null ? s[d.key] : d.default || 0}`);
+  return `${all.length ? `&set=${all.join(",")}` : ""}${mine.length ? `&mine=${mine.join(",")}` : ""}`;
 }
-function hashNights(P) { const seen = {}; const out = (P.stops || []).filter((s) => isBaseKind(s.kind)).map((s) => { seen[s.loc] = (seen[s.loc] || 0) + 1; return `${s.loc}${seen[s.loc] > 1 ? `@${seen[s.loc]}` : ""}:${s.nights}`; });
-  return out.length ? `&n=${out.join(",")}` : ""; }
+function hashNights(P, opt) { const seen = {}, stops = (P.stops || []).map((s) => { seen[s.loc] = (seen[s.loc] || 0) + 1; return [`${s.loc}${seen[s.loc] > 1 ? `@${seen[s.loc]}` : ""}`, `${s.nights}${s.roomOnly ? "r" : ""}`]; });
+  const given = new Set(((opt && opt.nightsAt) || []).map((v) => String(v).split("=")[0].trim().toLowerCase().replace(/[@#]1$/, "").replace("#", "@")));
+  const held = stops.map((x) => x[0]).filter((k) => given.has(k));
+  return stops.length ? `&n=${stops.map((x) => x.join(":")).join(",")}${held.length ? `&held=${held.join(",")}` : ""}` : ""; }
 function shapeLines(sp, P) {
   const off = new Set((P.unavailable || []).map((u) => `${u.key}#${u.index}`)), rev = P.reversed;
   /* where an option sits, in trip direction: on the way between two cities, out and back from one, before or after it */
@@ -1442,7 +1482,7 @@ function decisionsTable(sp, choices, unavailable, cities, reversed, opt, locs) {
 function timelineTable(P, name, noBand) {
   const t = P.totals, o = P.opt, L = [];
   const band = P.band && !noBand ? ` · band ${P.band.join("–")}${t.nights < P.band[0] || t.nights > P.band[1] ? " (outside it)" : ""}` : "";
-  L.push(`**${name || (P.spine ? P.spine.name : chain(P.stops))}** · ${t.nights} nights · ${t.checkins} separate stay${t.checkins === 1 ? "" : "s"} · ${hoursTxt5(t)} total transit${P.flights ? ` · ${P.flights} flight${P.flights > 1 ? "s" : ""}` : ""} · in ${apLabel(o.in)}, out ${apLabel(o.out)}${band}`, "");
+  L.push(`**${name || (P.spine ? P.spine.name : chain(P.stops))}** · ${t.nights} nights · ${t.checkins} separate stay${t.checkins === 1 ? "" : "s"} · ${hoursTxt5(t)} total transit${plusLine(t)}${P.flights ? ` · ${P.flights} flight${P.flights > 1 ? "s" : ""}` : ""} · in ${apLabel(o.in)}, out ${apLabel(o.out)}${band}`, "");
   L.push("| Stop | Nights | Onward |", "|---|---|---|");
   let li = 0;
   if (o.in) { const l = P.legs[li++]; L.push(`| in from ${AIRPORT[l.code].label} | — | ${legWord(l)} |`); }
@@ -1526,7 +1566,7 @@ function lighterLine(P, opt) {
   return `No lighter shape at this length; the next is ${shapeLine(pick.P)} · ${perNightTxt(pick.P.totals)} — ${pick.what}.`;
 }
 const COMPARE_HEAD = ["| Route | Stops | Nights | Total transit | Separate stays | Ryokan nights | Flights | In / out |", "|---|---|---|---|---|---|---|---|"];
-const compareRow = (P, name) => { const t = P.totals; return `| ${name} | ${chain(P.stops)} | ${t.nights} | ${hoursTxt5(t)} | ${t.checkins} | ${t.innNights} | ${P.flights != null ? P.flights : P.legs.filter((l) => l.flightH || l.mode === "flight").length} | ${apLabel(P.opt.in)} / ${apLabel(P.opt.out)} |`; };
+const compareRow = (P, name) => { const t = P.totals; return `| ${name} | ${chain(P.stops)} | ${t.nights} | ${hoursTxt5(t)}${plusCell(t)} | ${t.checkins} | ${t.innNights} | ${(P.flights != null ? P.flights : P.legs.filter((l) => l.flightH || l.mode === "flight").length) + t.connectingFlights} | ${apLabel(P.opt.in)} / ${apLabel(P.opt.out)} |`; };
 const legsLine = (P) => P.legs.map((l) => `${l.kind === "in" ? `in from ${AIRPORT[l.code].label}` : l.kind === "out" ? `out to ${AIRPORT[l.code].label}` : `${short(l.from)} → ${short(l.to)}`} ${legWord(l)}`).join(" · ");
 /* ── commands ── */
 /* the menu (level 1): every spine at its default assembly — at --nights N where given — with the engine's figures */
@@ -1584,7 +1624,7 @@ function cmdSpines(opt) {
   rows.forEach(({ sp, P, hit, band, out, at, noTicket }) => { const t = P.totals;
     const forCell = `${sp.for || "—"}${out ? ` Runs ${band[0]}–${band[1]} nights, so it is shown at ${at}.` : ""}${rows.find((x) => x.sp === sp).reversed ? " Runs the other way round for this ticket." : ""}${offSeason(sp) ? ` A ${sp.season.includes(1) ? "winter" : "seasonal"} route, out of season in ${MONTHS[month - 1][0].toUpperCase() + MONTHS[month - 1].slice(1)}.` : ""}`;
     const nt = "not with this ticket";
-    L.push(`| **${sp.name}** · ${sp.band.join("–")} nights | ${forCell} | ${chain(P.stops)} | ${t.nights} | ${noTicket ? nt : `${hoursTxt5(t)}${t.perNight >= DENSITY_MAX && !t.unsourced ? ` (${perNightTxt(t)})` : ""}`} | ${t.innNights} | ${P.flights} | ${apLabel(P.opt.in)} / ${apLabel(P.opt.out)} |`); });
+    L.push(`| **${sp.name}** · ${sp.band.join("–")} nights | ${forCell} | ${chain(P.stops)} | ${t.nights} | ${noTicket ? nt : `${hoursTxt5(t)}${plusCell(t)}${t.perNight >= DENSITY_MAX && !t.unsourced ? ` (${perNightTxt(t)})` : ""}`} | ${t.innNights} | ${P.flights + t.connectingFlights} | ${apLabel(P.opt.in)} / ${apLabel(P.opt.out)} |`); });
   if (rows.some((r) => r.noTicket)) L.push("", `*${rows.filter((r) => r.noTicket).map((r) => r.sp.name).join(", ")} would take ${TICKET_FLIGHT_MAX} domestic flights or more to honour that ticket, so no figure is printed for ${rows.filter((r) => r.noTicket).length === 1 ? "it" : "them"}: ${rows.filter((r) => r.noTicket).length === 1 ? "it is" : "they are"} the wrong trip for this ticket, not a dearer version of it.*`);
   const flagged = rows.filter(({ P }) => P.checks.some((c) => c.level === "flag" || c.level === "violation"));
   flagged.forEach(({ sp, P }) => P.checks.filter((c) => c.level !== "note").forEach((c) => L.push("", `- ${sp.name}: ${mark(c)} ${c.msg}`)));
@@ -1647,24 +1687,37 @@ function cmdSpine(ref, opt) {
   /* a spine that carries a `caveat` says it under its own header, on the menu and on its own walk (2026-09-13,
    * owner): Hokkaido had the least research behind it and the reader is told so rather than left to find out */
   const L = [spineHead(sp, after.band, opt, after), "", lineOf(sp, chosenOpts), ...(sp.caveat ? ["", `**Read this first:** ${sp.caveat}`] : []), ...carLine(after.stops.map((x) => x.loc), decisionsOf(sp).flatMap((d) => d.options.flatMap((o) => o.stops || []))), "",
-    `Explorer: \`${EXPLORER_PAGE}#spine=${slugify(sp.name.replace(/[^a-z0-9 ]/gi, " ").replace(/\s+/g, " ").trim())}&nights=${opt.total || after.totals.nights}${opt.in ? `&in=${opt.in}` : ""}${opt.out ? `&out=${opt.out}` : ""}${opt.repeat ? "&repeat=1" : ""}${opt.reverse ? "&reverse=1" : ""}${hashSets(sp, opt, after)}${hashNights(after)}&routes=${slugify(sp.name.replace(/[^a-z0-9 ]/gi, " ").replace(/\s+/g, " ").trim())}\` — the page to hand them, prefilled with this route, its answers so far and the nights on screen; it pins this route and folds the rest — widen routes= to the other slugs while they are still comparing.`, ""];
+    `Explorer: \`${EXPLORER_PAGE}#spine=${slugify(sp.name.replace(/[^a-z0-9 ]/gi, " ").replace(/\s+/g, " ").trim())}&nights=${opt.total || after.totals.nights}${opt.in ? `&in=${opt.in}` : ""}${opt.out ? `&out=${opt.out}` : ""}${opt.repeat ? "&repeat=1" : ""}${opt.reverse ? "&reverse=1" : ""}${hashSets(sp, opt, after)}${hashNights(after, opt)}&routes=${slugify(sp.name.replace(/[^a-z0-9 ]/gi, " ").replace(/\s+/g, " ").trim())}\` — the page to hand them, prefilled with this route, its answers so far and the nights on screen; it pins this route and folds the rest — widen routes= to the other slugs while they are still comparing.`, ""];
   L.push(...shapeLines(sp, after), "");
   if (autoRev) L.push(`Run the other way round for your ticket — in at ${apLabel(after.opt.in)}, home from ${apLabel(after.opt.out)}. The engine turns it round by itself whenever the ticket is on every run (\`--in\`/\`--out\`); do not add \`--reverse\` on top, that would turn it back.`, "");
   L.push(`**Decisions in trip order** — options as the kit's data prints them; \`spine "${sp.name}" --set <key>=<number or label>\` takes one (an either/or is answered whole, \`--set <group>.choice=<place|none>\`), \`--nights <loc>=N\` moves nights (\`=0\` drops the stop), \`--total N\` sets the length, \`--reverse\` runs it the other way round, \`--before "<stop string>"\` names the route they already have.`, "", decisionsTable(sp, after.choices, after.unavailable, after.cities, after.reversed, exitOpt(after, opt), after.stops.map((s) => s.loc)), "");
   /* one of the two, never both (2026-09-13): a run that asked for a change and moved nothing says so, and
    * the night lines the defaults filled in are not dressed up as a change they made */
   const nothingMoved = changed && !moved;
-  const stepsAll = (after.steps || []).concat((after.droppedSets || []).map((x) => x));
+  /* a stop that came or went is said first, whatever brought it: the length can add one that nobody asked for by name */
+  const tally = (P) => P.stops.reduce((m, st) => (m[st.loc] = (m[st.loc] || 0) + 1, m), {}), was = tally(before), now = tally(after);
+  const cameWent = !moved ? [] : [...new Set(Object.keys(was).concat(Object.keys(now)))].flatMap((l) => (now[l] || 0) > (was[l] || 0) ? [`${label(l)} added${was[l] ? " a second time" : ""}`] : (now[l] || 0) < (was[l] || 0) ? [`${label(l)} ${now[l] ? "visited once, not twice" : "dropped"}`] : []);
+  const stepsAll = cameWent.concat(after.steps || [], after.droppedSets || []);
   if (stepsAll.length && !nothingMoved) { L.push("What moved:", "", ...stepsAll.map((s) => `- ${s}`), ""); }
   if (moved) {
     const what = before.choices ? decisionsOf(sp).filter((d) => before.choices[d.key] !== after.choices[d.key]).map((d) => `${d.key}: ${d.options[before.choices[d.key]].label} → ${d.options[after.choices[d.key]].label}`) : [];
-    L.push(`**Before and after** — ${what.length ? what.join("; ") : "the same decisions, a different shape"}.`, "", "### Before", "", timelineTable(before, `${sp.name} before`, true), "", "### After", "", timelineTable(after, `${sp.name} after`, true), "");
+    L.push(`**Before and after** — ${what.length ? what.join("; ") : cameWent.length ? cameWent.join("; ") : "the same stops, different nights"}.`, "", "### Before", "", timelineTable(before, `${sp.name} before`, true), "", "### After", "", timelineTable(after, `${sp.name} after`, true), "");
     L.push(...COMPARE_HEAD, compareRow(before, "before"), compareRow(after, "after"), "");
   } else { L.push(timelineTable(after, null, true), ""); if (nothingMoved) { const ds = after.droppedSets || []; L.push(ds.length ? `Nothing moved: ${ds.join("; ")} — the route stays as it was.` : "Nothing moved: that is the route it already was.", ""); } }
   L.push("**Checks**", "", ...checksLines(after));
   const lt = lighterLine(after, opt); if (lt) L.push("", lt);
+  const left = after.fitNote && after.fitNote.kind === "unspent" ? spendOptions(sp, after, opt) : [];
+  if (left.length) L.push("", `**Ways to use the ${after.fitNote.n === 1 ? "night" : `${after.fitNote.n} nights`} left:** ${left.join(" · ")}.`);
   return L.join("\n");
 }
+/* which untaken options would use nights the route has nowhere to put: each is assembled at the same length, and only one that holds more nights is offered */
+function spendOptions(sp, P, opt) {
+  const asked = (opt.from || []).concat(opt.set || []), out = [];
+  for (const d of decisionsOf(sp)) d.options.forEach((o, i) => { if (i === P.choices[d.key] || !(o.stops || []).length) return;
+    let Q; try { Q = assembleSpine(sp, Object.assign({}, opt, { set: asked.filter((x) => !x.startsWith(`${d.key}=`)).concat(`${d.key}=${i + 1}`) })); } catch (e) { return; }
+    const more = Q.totals.nights - P.totals.nights;
+    if (Q.choices[d.key] === i && more > 0) out.push({ more, text: `${/^(yes|no)$/i.test(o.label) ? label(o.stops[0].loc || o.stops[0]) : o.label} (+${more}, \`--set ${d.key}=${i + 1}\`)` }); });
+  return out.sort((a, b) => b.more - a.more).slice(0, 4).map((x) => x.text); }
 /* two or three full assemblies side by side (level 3): the same columns as the menu, then each route's legs.
  * An argument is either a stop string or a SPINE (its name or its id, 2026-09-13, owner): a spine is assembled at
  * its own DEFAULTS for the `--total`/`--in`/`--out`/`--repeat` given — never with every optional night switched on —
@@ -1681,7 +1734,7 @@ function cmdCompare(specs, opt) {
       /* the ticket is read exactly as `spine` reads it, this route's own way round included (round 11, h05: a
        * KIX-in / HND-home Kanazawa Loop was compared Tokyo-first at 13h while its own walk ran it Kyoto-first at
        * 9h25). A comparison that prices a different trip from the walk is not a comparison. */
-      const o = { total: opt.total, in: opt.in, out: opt.out, repeat: opt.repeat || undefined, set: opt.set || [], lenientNights: true };
+      const o = { total: opt.total || opt.nights, in: opt.in, out: opt.out, repeat: opt.repeat || undefined, set: opt.set || [], nightsAt: opt.nightsAt, lenientNights: true };
       if (opt.reverse || betterReversed(sp, o)) o.reverse = true;
       const P = assembleSpine(sp, o);
       P.spineSlug = spineSlug(sp); P.spineName = sp.name; P.spineRef = sp; P.spineRev = !!o.reverse; return P; }
@@ -1699,7 +1752,7 @@ function cmdCompare(specs, opt) {
    * Yudanaka · Kanazawa 3 · Kyoto 5 where the engine had Yamashiro and the Fuji night on. The address must reproduce
    * the assembly that was just priced, stop for stop. */
   const section = (P) => (P.spineSlug
-    ? `spine=${P.spineSlug}&nights=${opt.total || P.totals.nights}${P.opt.in ? `&in=${P.opt.in}` : ""}${P.opt.out ? `&out=${P.opt.out}` : ""}${opt.repeat ? "&repeat=1" : ""}${P.spineRev ? "&reverse=1" : ""}${hashSets(P.spineRef, opt, P)}${hashNights(P)}`
+    ? `spine=${P.spineSlug}&nights=${opt.total || P.totals.nights}${P.opt.in ? `&in=${P.opt.in}` : ""}${P.opt.out ? `&out=${P.opt.out}` : ""}${opt.repeat ? "&repeat=1" : ""}${P.spineRev ? "&reverse=1" : ""}${hashSets(P.spineRef, opt, P)}${hashNights(P, opt)}`
     : explorerPlanSection(P));
   L.push(allSpines
     ? `Explorer: \`${EXPLORER_PAGE}#${Ps.map(section).join("|")}&routes=${Ps.map((P) => P.spineSlug).join(",")}\` — one tab per route, the first active, each still carrying its own decisions.`
@@ -1774,13 +1827,15 @@ function cmdStays(q, opt) {
   const bathOk = (b) => !opt.bath || /^(yes|some)/i.test(String(b || ""));
   /* a place that names a group (Izu, the Kaga towns, the snow valleys, the Tōhoku inn towns) answers for every loc in it */
   const group = G ? G.locs : Object.values(ALIAS).find((g) => g[0] === loc) || [loc], inLoc = (l) => group.includes(l);
-  let inns = (SHORTLIST.inns || []).filter((i) => inLoc(i.loc)).map((i) => Object.assign({ kind: "inn" }, i));
+  /* with children: an inn that refuses them never prints, one known to take them comes first, and the rest say nothing either way */
+  const tagged = (i, t) => (i.fits || []).includes(t), turned = opt.children ? (SHORTLIST.inns || []).filter((i) => inLoc(i.loc) && tagged(i, "no-children")) : [];
+  let inns = (SHORTLIST.inns || []).filter((i) => inLoc(i.loc) && !turned.includes(i)).map((i) => Object.assign({ kind: "inn" }, i));
   const hotels = (SHORTLIST.hotels || []).filter((h) => inLoc(h.city)).map((h) => Object.assign({ kind: h.kind || "hotel" }, h));
   /* an editor's pick priced above the budget is still shown, last, as the reach (owner, 2026-09-12: "isn't Asaba a
    * required rec for Hakone / Fuji / Izu?"); the bath filter still applies to it */
   const reach = inns.filter((i) => i.pinned && !fits("inn", i.band) && bathOk(i.bath));
   const droppedInns = inns.filter((i) => (!fits("inn", i.band) || !bathOk(i.bath)) && !reach.includes(i)), droppedHotels = hotels.filter((h) => !fits("hotel", h.rate));
-  inns = inns.filter((i) => fits("inn", i.band) && bathOk(i.bath)).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.score || 0) - (a.score || 0) || a.name.localeCompare(b.name, "en"));
+  inns = inns.filter((i) => fits("inn", i.band) && bathOk(i.bath)).sort((a, b) => (opt.children ? tagged(b, "family-ok") - tagged(a, "family-ok") : 0) || (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.score || 0) - (a.score || 0) || a.name.localeCompare(b.name, "en"));
   const shownHotels = hotels.filter((h) => fits("hotel", h.rate)).map((h, i) => ({ h, i })).sort((a, b) => hotelTier(budget, a.h.rate) - hotelTier(budget, b.h.rate) || a.i - b.i).map((x) => x.h);
   /* inns cap at five (eight across a town group); a city's hotels at six, so the table shows variety (owner, 2026-09-12) */
   const cap = opt.all ? Infinity : G ? 8 : 5;
@@ -1833,11 +1888,13 @@ function cmdStays(q, opt) {
     const stay = `${h.name}${isInn ? " · inn" : ""}${h.area ? ` · ${h.area}` : ""} · ${links}`;
     L.push(`| ${stay} | ${G ? `${label(h.city)} | ` : ""}${h.rate}${h.points ? ` · or ${h.points}` : ""} | ${h.why} |`); });
   reachRows.forEach((i) => L.push(innRow(i, townOf(i))));
+  if (opt.children && rowsI.length) { const yes = rowsI.filter((i) => tagged(i, "family-ok"));
+    L.push("", `*With children: ${yes.length ? `${yes.map((i) => i.name).join(" and ")} ${yes.length > 1 ? "are" : "is"} known to take them; ` : "no inn here is known to take them; "}ask ${yes.length ? "the others" : "each"} for the youngest age and a room for all of you.${turned.length ? ` Left out for turning children away: ${turned.map((i) => i.name).join(", ")}.` : ""}*`); }
   /* where one inn is plainly the pick, say so rather than leaving four rows that read as equals (owner, 2026-09-13:
    * Myōken against Isshin). A clear gap is a full point of score, or two tiers. */
   const TIERS = ["S", "A", "B", "C", "D"], tierIx = (t) => { const m = /^([SABCD])\b/.exec(String(t || "").trim()); return m ? TIERS.indexOf(m[1]) : -1; };
   const scoreOf = (i) => { if (typeof i.score === "number") return i.score; const m = /^[SABCD]\s+([\d.]+)$/.exec(String(i.tier || "").trim()); return m ? +m[1] : null; };
-  if (rowsI.length >= 2) { const a = rowsI[0], b = rowsI[1], sa = scoreOf(a), sb = scoreOf(b), ta = tierIx(a.tier), tb = tierIx(b.tier);
+  if (!opt.children && rowsI.length >= 2) { const a = rowsI[0], b = rowsI[1], sa = scoreOf(a), sb = scoreOf(b), ta = tierIx(a.tier), tb = tierIx(b.tier);
     if ((sa != null && sb != null && sa - sb >= 1.0) || (ta >= 0 && tb >= 0 && tb - ta >= 2))
       L.push("", `*One clear choice here: ${a.name}. The rest are fallbacks if it is full.*`); }
   /* the stop keys behind the names (2026-09-13): a group table's rows span towns, and the stop string is written in
@@ -1854,7 +1911,7 @@ function cmdStays(q, opt) {
     /* a city with no inn IN it is rarely a city with no inn to sleep at: every shortlist row carries its own
      * researched reach, so the inns within a couple of hours are listed here exactly as `stays/<city>.md` lists
      * them, best first (QA round 8: Sapporo said "no shortlist stay here" with six inns within reach of it) */
-    const near = (SHORTLIST.inns || []).filter((i) => !inLoc(i.loc) && bathOk(i.bath) && fits("inn", i.band))
+    const near = (SHORTLIST.inns || []).filter((i) => !inLoc(i.loc) && bathOk(i.bath) && fits("inn", i.band) && !(opt.children && tagged(i, "no-children")))
       .map((i) => Object.assign({ r: innReach(loc, i) }, i)).filter((x) => x.r && x.r.h != null && x.r.h <= NEAR_REACH_H)
       .sort((a, b) => a.r.h - b.r.h || (b.score || 0) - (a.score || 0) || a.name.localeCompare(b.name, "en"));
     if (near.length) {
@@ -1870,28 +1927,44 @@ function cmdStays(q, opt) {
     }
   }
   if (droppedInns.length || droppedHotels.length) L.push("", `Left out by the filter: ${droppedInns.map((i) => i.name).concat(droppedHotels.map((h) => h.name)).join(", ")}.`);
-  /* the catalogue link names the town the rows are actually in, not the group's first loc (QA round 8: a
-   * Jōzankei table closed by pointing at Noboribetsu) */
-  const linkLoc = (G && rowsI.length ? rowsI[0].loc : null) || loc;
-  if (rowsI.length && rowsI.length < 3) L.push("", `Only ${rowsI.length} inn${rowsI.length === 1 ? "" : "s"} here on the shortlist — say so rather than padding; the alternative is a hotel in the nearest city, or the live catalogue at https://ryokancatalog.com/place/${linkLoc}.`);
+  if (rowsI.length && rowsI.length < 3) L.push("", `Only ${rowsI.length} inn${rowsI.length === 1 ? "" : "s"} here on the shortlist — say so rather than padding; the alternative is a hotel in the nearest city, or the live catalogue at https://ryokancatalog.com.`);
   /* every table with an inn in it closes with the place to explore more of them (owner, 2026-09-13). A hotel-only
    * table prints nothing — a city's hotel list is not what the ryokan catalogue is for. */
   if (L.some((l) => /ryokancatalog\.com\/inn\//.test(String(l)))) L.push("", "*More inns for this area, and the long read on each, at https://ryokancatalog.com.*");
   return L.join("\n");
 }
 
+/* `--page <file>.html` on spine, plan or compare: the route page as ONE file with its data and this route inside it, so
+ * it opens as an artifact, on a phone, or by double-click, with no server */
+function writePage(text, file) {
+  if (!/\.html$/i.test(file)) throw new Error("--page takes a file name ending in .html, e.g. --page route.html");
+  const m = /^Explorer: `[^`#]*#([^`]*)`/m.exec(text); if (!m) throw new Error("--page works with spine, plan and compare");
+  const dir = path.join(__dirname, "..", "guides"), tag = '<script src="route-explorer-data.js"></script>';
+  const html = fs.readFileSync(path.join(dir, "route-explorer.html"), "utf8"), data = fs.readFileSync(path.join(dir, "route-explorer-data.js"), "utf8");
+  if (!html.includes(tag)) throw new Error("guides/route-explorer.html is not the page this command knows");
+  const safe = (s) => s.replace(/<\/(script)/gi, "<\\/$1");
+  fs.writeFileSync(file, html.replace(tag, () => `<script>const KIT_ROUTE=${JSON.stringify(m[1]).replace(/</g, "\\u003c")};</script>\n<script>\n${safe(data)}\n</script>`));
+  return `${text}\n\nPage: \`${path.resolve(file)}\` — the same routes as one file. Show it as an artifact, or send them the file.`;
+}
+
 /* ───────────── 9. main ───────────── */
 function main(argv) {
+  const text = run(argv), i = argv.indexOf("--page");
+  return i < 0 ? text : writePage(String(text), String(argv[i + 1] || ""));
+}
+const OPTIONS = ["--in", "--out", "--nights", "--total", "--set", "--from", "--before", "--start", "--booked", "--repeat", "--reverse", "--draws", "--budget", "--bath", "--children", "--month", "--all", "--page", "--json"];
+function run(argv) {
   const opt = { json: false, repeat: false, all: false, bath: false, set: [], from: [], nightsAt: [], draws: [] }, pos = [];
   for (let i = 0; i < argv.length; i++) { const a = argv[i];
-    if (a === "--json") opt.json = true; else if (a === "--md") opt.json = false; else if (a === "--repeat") opt.repeat = true; else if (a === "--all") opt.all = true; else if (a === "--bath") opt.bath = true;
+    if (a === "--json") opt.json = true; else if (a === "--md") opt.json = false; else if (a === "--repeat") opt.repeat = true; else if (a === "--all") opt.all = true; else if (a === "--booked") opt.booked = true; else if (a === "--children") opt.children = true; else if (a === "--bath") opt.bath = true;
     else if (a === "--in") opt.in = String(argv[++i] || "").toUpperCase(); else if (a === "--out") opt.out = String(argv[++i] || "").toUpperCase();
     else if (a === "--nights") { const v = String(argv[++i] || ""); if (/=/.test(v)) opt.nightsAt.push(...v.split(/,(?=[a-z]+(?:[@#]\d)?=)/i)); else { opt.nights = +v; if (!opt.nights || opt.nights < 1) throw new Error("--nights takes a whole number of nights, or loc=N on a spine"); } }
     else if (a === "--total") { opt.total = +argv[++i]; if (!opt.total || opt.total < 1) throw new Error("--total takes a whole number of nights"); }
-    else if (a === "--reverse") opt.reverse = true; else if (a === "--before") opt.before = String(argv[++i] || "");
+    else if (a === "--page") opt.page = String(argv[++i] || ""); else if (a === "--reverse") opt.reverse = true; else if (a === "--before") opt.before = String(argv[++i] || "");
     else if (a === "--start") opt.start = parseStart(argv[++i]);
     else if (a === "--set") opt.set.push(String(argv[++i] || "")); else if (a === "--from") opt.from.push(String(argv[++i] || ""));
     else if (a === "--budget") opt.budget = String(argv[++i] || ""); else if (a === "--draws") opt.draws.push(...String(argv[++i] || "").split(",")); else if (a === "--month") opt.month = String(argv[++i] || "");
+    else if (/^--/.test(a)) throw new Error(`unknown option ${a} (${OPTIONS.join(" ")})`);
     else pos.push(a); }
   ["in", "out"].forEach((k) => { if (opt[k] && !AIRPORT[opt[k]]) throw new Error(`unknown airport ${opt[k]} (${AP_CODES.join(", ")})`); });
   const cmd = pos[0];
@@ -1910,12 +1983,13 @@ function main(argv) {
     "  spines [--nights N] [--draws food,onsen,…] [--repeat] [--in X --out Y]   the menu: the nine spines at their default assembly, with figures",
     "  spine <id> [--set key=option …] [--nights loc=N …] [--total N] [--in X --out Y] [--repeat] [--reverse] [--before \"<stops>\"]   one spine: decisions, timeline, stop string, checks",
     "  compare <spine|\"<stops>\"> <spine|\"<stops>\"> [third] [--total N] [--in X --out Y]   two or three full routes side by side; a spine is assembled at its defaults",
-    "  stays <place|fuji|fujilakes|snow|kaga|east|sapporo-onsen> [--budget modest|comfortable|splurge] [--bath] [--all]   the shortlist for one place, or for a whole ryokan option across its towns, write-ups verbatim",
-    "  plan \"tokyo:4,nikko:2r,tokyo:2,kyoto:4\" --in HND --out KIX [--repeat] [--nights N] [--start YYYY-MM-DD]   (2r = two room-only nights; --start fills Dates)",
+    "  stays <place|fuji|fujilakes|snow|kaga|east|sapporo-onsen> [--budget modest|comfortable|splurge] [--bath] [--children] [--all]   the shortlist for one place, or for a whole ryokan option across its towns, write-ups verbatim",
+    "  plan \"tokyo:4,nikko:2r,tokyo:2,kyoto:4\" --in HND --out KIX [--repeat] [--nights N] [--start YYYY-MM-DD] [--booked]   (2r = two room-only nights; --start fills Dates and names holidays; --booked leaves out advice on changing the route)",
+    "  add --page route.html to spine, plan or compare: the same routes as one page file, to publish or send",
     "  connectors <cityA> <cityB> [--all]   (inn:<slug> works for either)", "  exit <lastStop>", "  legs <a> <b>", "  places",
     `places read from ${PLACES_SRC || "nothing (no places.json, no ../stages/2-orientation.md)"}; spines ${SPINES ? SPINES.length : "not found"}; shortlist ${SHORTLIST ? `${(SHORTLIST.inns || []).length} inns, ${(SHORTLIST.hotels || []).length} hotels` : "not found"}; airports: ${AP_CODES.join(" ")}`].join("\n");
 }
-if (require.main === module) { try { console.log(main(process.argv.slice(2))); } catch (e) { console.error("route.js: " + e.message); process.exit(1); } }
-module.exports = { buildPlan, parseStops, stopOf, stopString, leg, airportLeg, airportsRanked, defaultIn, defaultOut, resolveLoc, placeOf, label, short, coord, km, hm, hm5, modeWord,
+if (require.main === module) { try { console.log(main(process.argv.slice(2))); } catch (e) { console.error("route.js: " + e.message + (e.name === "Error" ? "" : ` (a fault in the program: ${String(e.stack).split("\n")[1].trim()})`)); process.exit(1); } }
+module.exports = { holidays, connects, buildPlan, parseStops, stopOf, stopString, leg, airportLeg, airportsRanked, defaultIn, defaultOut, resolveLoc, placeOf, label, short, coord, km, hm, hm5, modeWord,
   printPlan, shapeTable, orderRow, lighterLine, lighterPick, lighterCandidates, ORDER_HEAD, chain, isClean, runId, AIRPORT, AP_CODES, HUBS, PLACES, PLACES_SRC, DENSITY_MAX, FLIGHT_CAP_H, regionOfLoc: (l) => B.regionOfLoc(l),
   SPINES, SHORTLIST, STAY_GROUPS, DRAWS, exclGroups, groupOfDecision, normDraw, spineOf, decisionsOf, decisionOf, spineLocs, groupsOf, orderedCities, choicesOf, parseSets, assembleLocs, assembleSpine, bandOf, timelineTable, decisionsTable, compareRow, COMPARE_HEAD, legsLine, cmdSpines, cmdSpine, cmdCompare, isInnKind, isBaseKind };

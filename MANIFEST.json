@@ -68,15 +68,15 @@
    }
   },
   "explorer": {
-   "places": 38,
-   "legs": 1154,
-   "airport_legs": 452
+   "places": 104,
+   "legs": 3917,
+   "airport_legs": 1036
   },
   "defaults": {
    "s1": {
     "stops": "tokyo:3,nikko:1,tokyo:3,hakone:1,kyoto:4",
     "nights": 12,
-    "hours": 11.05,
+    "hours": 11,
     "perNight": 55,
     "in": "HND",
     "out": "KIX"
@@ -84,15 +84,15 @@
    "s2": {
     "stops": "tokyo:4,yudanaka:1,kanazawa:3,kyoto:4",
     "nights": 12,
-    "hours": 9.15,
-    "perNight": 46,
+    "hours": 9.0833,
+    "perNight": 45,
     "in": "HND",
     "out": "KIX"
    },
    "s3": {
     "stops": "tokyo:5,hakone:1,kyoto:4,hiroshima:2",
     "nights": 12,
-    "hours": 8.55,
+    "hours": 8.5,
     "perNight": 43,
     "in": "HND",
     "out": "HIJ"
@@ -100,7 +100,7 @@
    "s4": {
     "stops": "tokyo:4,tanigawa:1,echigoyuzawa:1,kanazawa:3,kyoto:4",
     "nights": 13,
-    "hours": 10.92,
+    "hours": 10.9167,
     "perNight": 50,
     "in": "HND",
     "out": "KIX"
@@ -108,23 +108,23 @@
    "s5": {
     "stops": "tokyo:4,kirishima:1,kagoshima:2,fukuoka:3,takeo:1,nagasaki:2",
     "nights": 13,
-    "hours": 9.35,
-    "perNight": 39,
+    "hours": 10.6667,
+    "perNight": 40,
     "in": "HND",
     "out": "NGS"
    },
    "s6": {
     "stops": "tokyo:5,kirishima:1,kagoshima:2,yufuin:1",
     "nights": 9,
-    "hours": 9.7,
-    "perNight": 58,
+    "hours": 11.25,
+    "perNight": 62,
     "in": "HND",
     "out": "OIT"
    },
    "s7": {
     "stops": "tokyo:4,nagasaki:2,takeo:1,fukuoka:3,kurokawa:1,takachiho:1,kumamoto:1",
     "nights": 13,
-    "hours": 13.1,
+    "hours": 13.0833,
     "perNight": 55,
     "in": "HND",
     "out": "KMJ"
@@ -132,7 +132,7 @@
    "s8": {
     "stops": "tokyo:4,hakone:1,kyoto:4,hiroshima:2,fukuoka:3",
     "nights": 14,
-    "hours": 9.1,
+    "hours": 9.0833,
     "perNight": 39,
     "in": "HND",
     "out": "FUK"
@@ -140,7 +140,7 @@
    "s9": {
     "stops": "tokyo:4,sapporo:2,niseko:1,sapporo:2",
     "nights": 9,
-    "hours": 11.35,
+    "hours": 11.3333,
     "perNight": 69,
     "in": "HND",
     "out": "CTS"
@@ -280,11 +280,11 @@
    "yunoyama"
   ]
  },
- "version": "2026.12.06",
- "built": "2026-12-06",
- "repository": "not yet published",
+ "version": "2026.12.26",
+ "built": "2026-12-26",
+ "repository": "https://github.com/lucasvanhouten/japan-explorer",
  "generated_by": "trip-kit/build-kit.js — GENERATED, never hand-edit anything under kit/",
- "catalog_as_of": "2026-12-04",
+ "catalog_as_of": "2026-12-21",
  "place_labels": {
   "tokyo": "Tokyo",
   "sendai": "Sendai",
@@ -395,7 +395,6 @@
   "Sanso Tensui": "hita",
   "Tayuta": "amakusa",
   "Nakanobo Zuien": "arima",
-  "Atamiso": "bandaiatami",
   "Auberge Suzukane": "bandaiatami",
   "Bettei Oborozukiyo": "dogo",
   "Kanshuku-en Eshikoto": "eiheiji",
@@ -437,28 +436,25 @@
   "Fufu Nara": "nara",
   "Hotel Ridge": "naruto",
   "Yunohanaso": "nasushiobara",
+  "Miyakowasure": "kakunodate",
   "Fufu Nikko": "nikko",
   "Shiguchi": "niseko",
   "Zaborin": "niseko",
   "Okuyugawara Yui": "yugawara",
   "Ryokan Nishiyama": "onomichi",
   "Kuramure": "otaru",
-  "Iwanoyu": "suwa",
+  "Iwanoyu": "yamadaonsen",
   "Shiki no Yado Michinokuan": "shiroishi",
   "Asaba": "izu",
   "Otogi no Yado Yoneya": "sukagawa",
-  "Lamp no Yado": "suzu",
   "Shinsen": "takachiho",
   "Wanosato": "takayama",
   "Machiyado Ichiryu": "takayama",
   "Onyado Chikurintei": "takeo",
-  "Miyakowasure": "kakunodate",
   "Tokachigawa Moor Onsen Seijyakubo": "tokachigawa",
   "Migiwatei Ochi Kochi": "tomonoura",
-  "Yunotani Senkei": "totsukawa",
   "Tsuchiyu Bettei Satonoyu": "tsuchiyu",
   "Mt.Resort Unzen Kyushu Hotel": "unzen",
-  "Kagaya Bettei Matsunomidori": "wakura",
   "Sankara Hotel & Spa Yakushima": "yakushima",
   "Fujiiso": "yamadaonsen",
   "Hanamurasaki": "yamanaka",
@@ -473,14 +469,17 @@
   "Arcana Izu": "yugashima"
  },
  "counts": {
-  "catalog_inns": 202,
-  "shortlist_inns": 82,
+  "catalog_inns": 203,
+  "shortlist_inns": 78,
   "shortlist_hotels": 51,
   "corridors": 176,
-  "legs": 790,
+  "legs": 822,
   "region_cards": 13,
-  "front_door_words": 49465,
-  "start_here_words": 4129,
+  "dining_venues": 1372,
+  "shops": 246,
+  "arcades": 17,
+  "front_door_words": 48774,
+  "start_here_words": 4318,
   "stage_files": 6,
   "stays_files": 12
  },
@@ -527,7 +526,7 @@
      "tokyo-splitter",
      "snow-country"
     ],
-    "inns": 27,
+    "inns": 26,
     "hotels": 8
    },
    {
@@ -537,7 +536,7 @@
      "nikko"
     ],
     "fits": [],
-    "inns": 9,
+    "inns": 8,
     "hotels": 2
    },
    {
@@ -549,7 +548,7 @@
     "fits": [
      "kansai-side-trip"
     ],
-    "inns": 23,
+    "inns": 22,
     "hotels": 7
    },
    {
@@ -594,7 +593,7 @@
     "fits": [
      "kanazawa-loop"
     ],
-    "inns": 14,
+    "inns": 12,
     "hotels": 3
    },
    {
@@ -618,7 +617,7 @@
     "fits": [
      "tohoku"
     ],
-    "inns": 16,
+    "inns": 15,
     "hotels": 3
    },
    {
@@ -686,12 +685,12 @@
   {
    "tag": "kansai-side-trip",
    "means": "Kyoto, Nara and Osaka and the country around them — reached from a Kansai base",
-   "inns": 12
+   "inns": 11
   },
   {
    "tag": "kanazawa-loop",
    "means": "Ishikawa, Toyama and Fukui: the Kaga onsen towns and the Japan Sea coast around Kanazawa",
-   "inns": 6
+   "inns": 4
   },
   {
    "tag": "alps",
@@ -706,7 +705,7 @@
   {
    "tag": "tohoku",
    "means": "the northern third of the main island above the snow country — Fukushima to Aomori",
-   "inns": 12
+   "inns": 11
   },
   {
    "tag": "hokkaido",
@@ -750,8 +749,13 @@
   },
   {
    "tag": "family-ok",
-   "means": "the inn's own write-up says it takes children — most here do not",
-   "inns": 1
+   "means": "the inn's own write-up says it takes children, or that guests stayed happily with theirs — most here do not",
+   "inns": 2
+  },
+  {
+   "tag": "no-children",
+   "means": "the inn turns children away below the age its write-up gives",
+   "inns": 5
   },
   {
    "tag": "bed-not-futon",
@@ -770,7 +774,12 @@
    "yama-no-chaya": "recent traveller reports run poor enough that the catalogue's score no longer describes the stay a first-timer would get",
    "seryo": "a low B with no distinguishing asset — the right inn for somebody who wants Ohara specifically, and the wrong one to hand a stranger choosing between five options",
    "iki-retreat-kairi-murakami": "the catalogue's own summary says the author would not send a visitor there",
-   "gora-kadan": "recent reviews turned; the owner recommends Gora Kadan Fuji instead (2026-09-13)"
+   "gora-kadan": "recent reviews turned; the owner recommends Gora Kadan Fuji instead (2026-09-13)",
+   "atamiso": "Closed for renovation since February 2025. Check that it has reopened.",
+   "kagaya-bettei-matsunomidori": "Closed for good: torn down after the 2024 Noto earthquake.",
+   "lamp-no-yado": "Last reported closed after the 2024 Noto earthquake. Check that it has reopened.",
+   "uoshizu": "Google Maps lists it as permanently closed.",
+   "yunotani-senkei": "Closed since January 2026. Check that it has reopened."
   },
   "negative_verdict_screen": "\\bwould(?:\\s+not|n[’']t)\\s+send\\b|\\bnot\\s+somewhere\\s+(?:\\w+\\s+){0,3}send\\b|\\bwould(?:\\s+not|n[’']t)\\s+recommend\\b|\\bnot\\s+for\\s+a\\s+first[- ]time",
   "dropped": {
@@ -781,6 +790,7 @@
     "ryokan-suiranrou",
     "takayamaso-hanano",
     "tokachigawa-onsen-sanyoan",
+    "tsuruko",
     "amane-resort-gahama",
     "fufu-kyoto",
     "fukudaya",
@@ -790,6 +800,7 @@
     "bourou-noguchi-toya",
     "goto-retreat-ray",
     "tawaraya",
+    "gekkoju-yufuin",
     "ryotei-kuki",
     "taketoritei-maruyama",
     "bettei-itsuki",
@@ -836,15 +847,19 @@
     "okutsuso",
     "hoshino-resorts-kai-tsugaru",
     "satoyama-no-auberge-maki-no-oto",
-    "uoshizu",
     "gora-karaku"
    ],
    "by_exclusion": [
     "ryotei-hanzuiryo",
+    "atamiso",
     "iki-retreat-kairi-murakami",
     "yama-no-chaya",
+    "kagaya-bettei-matsunomidori",
+    "lamp-no-yado",
+    "yunotani-senkei",
     "gora-kadan",
-    "seryo"
+    "seryo",
+    "uoshizu"
    ],
    "by_screen": [],
    "by_ceiling": [
@@ -853,7 +868,7 @@
     "the-yukawa-ichijoh-branch",
     "momoyama-onsen-tsukimikan"
    ],
-   "unscored_not_allowlisted": 48
+   "unscored_not_allowlisted": 47
   }
  },
  "pinned_inns": [
@@ -1006,7 +1021,7 @@
    ],
    "inns_in_catalog": 3,
    "stays_file": "stays/kyoto.md",
-   "shortlisted": 12,
+   "shortlisted": 11,
    "hotels": 7
   },
   {
@@ -1024,7 +1039,7 @@
    ],
    "inns_in_catalog": 2,
    "stays_file": "stays/osaka.md",
-   "shortlisted": 12,
+   "shortlisted": 11,
    "hotels": 6
   },
   {
@@ -1041,9 +1056,9 @@
    "fits": [
     "kansai-side-trip"
    ],
-   "inns_in_catalog": 7,
+   "inns_in_catalog": 6,
    "stays_file": "stays/nara.md",
-   "shortlisted": 12,
+   "shortlisted": 11,
    "hotels": 0
   },
   {
@@ -1081,9 +1096,9 @@
    "fits": [
     "kanazawa-loop"
    ],
-   "inns_in_catalog": 6,
+   "inns_in_catalog": 4,
    "stays_file": "stays/kanazawa.md",
-   "shortlisted": 6,
+   "shortlisted": 4,
    "hotels": 3
   },
   {
@@ -1125,9 +1140,9 @@
     "snow-country",
     "tohoku"
    ],
-   "inns_in_catalog": 16,
+   "inns_in_catalog": 15,
    "stays_file": "stays/sendai.md",
-   "shortlisted": 17,
+   "shortlisted": 16,
    "hotels": 3
   },
   {
@@ -1332,7 +1347,6 @@
    "sanso-tensui": "hita",
    "tayuta": "amakusa",
    "nakanobo-zuien": "arima",
-   "atamiso": "bandaiatami",
    "auberge-suzukane": "bandaiatami",
    "bettei-oborozukiyo": "dogo",
    "kanshuku-en-eshikoto": "eiheiji",
@@ -1374,28 +1388,25 @@
    "fufu-nara": "nara",
    "hotel-ridge": "naruto",
    "yunohanaso": "nasushiobara",
+   "miyakowasure": "kakunodate",
    "fufu-nikko": "nikko",
    "shiguchi": "niseko",
    "zaborin": "niseko",
    "okuyugawara-yui": "yugawara",
    "ryokan-nishiyama": "onomichi",
    "kuramure": "otaru",
-   "iwanoyu": "suwa",
+   "iwanoyu": "yamadaonsen",
    "shiki-no-yado-michinokuan": "shiroishi",
    "asaba": "izu",
    "otogi-no-yado-yoneya": "sukagawa",
-   "lamp-no-yado": "suzu",
    "shinsen": "takachiho",
    "wanosato": "takayama",
    "machiyado-ichiryu": "takayama",
    "onyado-chikurintei": "takeo",
-   "miyakowasure": "kakunodate",
    "tokachigawa-moor-onsen-seijyakubo": "tokachigawa",
    "migiwatei-ochi-kochi": "tomonoura",
-   "yunotani-senkei": "totsukawa",
    "tsuchiyu-bettei-satonoyu": "tsuchiyu",
    "mt-resort-unzen-kyushu-hotel": "unzen",
-   "kagaya-bettei-matsunomidori": "wakura",
    "sankara-hotel-spa-yakushima": "yakushima",
    "fujiiso": "yamadaonsen",
    "hanamurasaki": "yamanaka",
@@ -1411,161 +1422,186 @@
   }
  },
  "sources": {
-  "engine/trip-data.js": "93f11588d92d08af52a1ef87ce27b4312a0a242b31c6f2e6c5d64686cb798c3e",
-  "engine/route-data.js": "dfb0a5bbba541b38d9d263fa4d35668e0b362d5189766abaf09def395959d8c7",
-  "engine/route-builder-logic.js": "52b5752ec8932f7aa2470bc1fd5b529323ca0b455abb63a3f21396f49d5d43fa",
-  "trip-kit/build-kit.js": "6bc53de337e7af87c682f3d941d70a20f13375bdb316dfccfb9a1747bc0c82c4",
-  "trip-kit/kit-src/kit-hotels.json": "a2c4fbe268cc025682df08572c2aa408bea68f999234a362f6ae68f627db3363",
-  "trip-kit/kit-src/pinned-inns.json": "99c1ae16255151dec1307363fa51e139fb521daf657a58887e100ccca8615023",
+  "engine/trip-data.js": "2deefc8261233f087920bf34c0659a11c1966f4965008ddbda21278923f7ef3e",
+  "engine/route-data.js": "a94f8dcf5e0f62b04ab3bd282d00438d8eeb472fee58633e0e900927b0ea49dc",
+  "engine/route-builder-logic.js": "6d487f388989701b56043fd1767826001080a19460bdf1d3ad9018ece8d7a450",
+  "trip-kit/build-kit.js": "de717e405c27abf2e02c08f3f53c4ef14f0872a9cbfc7d0af49d2db4e228c179",
+  "trip-kit/kit-src/kit-hotels.json": "e505bf92a38ae5c4006cbc8362c18203c4f1d9decea0ba272a42dda6803827d7",
+  "trip-kit/kit-src/pinned-inns.json": "cfa66f446e1dd8263ebf407ccccfb0b573030cb4a019c820be11b9fddf8cc464",
   "trip-kit/kit-src/places.json": "796adac051945f848be48385349e9130b305b3801a5734d03277101742835dd8",
-  "trip-kit/kit-src/tools/spines.json": "c1c9c24d739bae44656d6b43fa21b3269d0af17b459ee323abb5be5f0db39296",
-  "trip-kit/kit-src/tools/build-spines.js": "f6a525674d3e6aff00caf3fedce961bd2a6c64a2d078ad727232ddb0f99b4243",
-  "trip-kit/kit-src/companions/explorer/route-explorer.template.html": "e3865422fc94990ba1fbbc7e3471b0cbdca1dc1f3b8940b4ef533043ccf4753c",
-  "trip-kit/kit-src/companions/route-engine/route.js": "72a2a444e1a326f3d7f4f5c6923a74db7b373b29c6c8ddc39c4a486c5cb528d2",
-  "trip-kit/kit-src/companions/route-engine/README.md": "a904b5ef8c94f746078ab1227204cc81d40fbd8ab57a0b43bccfcad2b731b451",
-  "catalog/site/catalog.json": "91ca7a5f662bd406eb9c63004aea277f8195fd576e4481184b279128f066cab0",
-  "catalog/site/catalog.md": "f44876dd25d81a2a823f1b97efa717b45b5a20f67585bb7b746fa30bc7790255",
-  "catalog/site/llms.txt": "3fc6ba59b43a1d06280f63f9d9b30e65786d10b92b1e99155e002d08b86916b7",
-  "catalog/synthesis/jp-scores.json": "d0843c9712226fc3f67e4affed75432b1457ef95325c60f3cb6152a723ceefd8",
-  "trip/dining-notes.md": "8182ac779a309ebee83fc073fd338241e45e8e474f7c6a80ffd4000d360d0a74",
-  "trip/dining-notes-process.md": "8cd85ab5887e473b163c676407a77f46004a98b1f170f71105ae59a81bd40817",
-  "catalog/ryokan_data.json": "9a2a4a59c937d28b2694f4779ff80d8936ca54d8bcec5498eb373aaf59097d70",
-  "trip-kit/kit-src/kit/00-traveler.md": "57e5f8c6ad14b80a784dde85b1ffbed445e35cd96a2a46c45f03ccd63f4b16cb",
-  "trip-kit/kit-src/kit/01-agent.md": "4f77b0f58f86002fc2101068edfc63e586f52424ae2df72569cb86db9a4fa8f2",
-  "trip-kit/kit-src/kit/02-interview.md": "58e6f714aa31a59e15b0bde863dbe866ed12ce986e595b5e6a572bf29c870966",
-  "trip-kit/kit-src/kit/03-orientation.md": "b45a778dc954317188f58c2469745112ce386fe1c71df91b0cd2f47a3e756343",
-  "trip-kit/kit-src/kit/04-where-to-go.md": "2ec8604a93231501556e25da6d6e7f5914f0388e7edc2a99765bef01d7fbd076",
-  "trip-kit/kit-src/kit/05-where-to-stay.md": "8218ac81b21806adc7e1bd999d2db3ec2e27b939f18cb44b7210a15788a250e8",
-  "trip-kit/kit-src/kit/06-route.md": "ee3c560cd26f2d4d51603ec8a058db849a027cc034445943b0cc8fc1ac69bf3e",
-  "trip-kit/kit-src/kit/07-optional-depth.md": "728242cbdfd981bf3020f763a33e91a90d8092c8f6e18ba06252c1449b8aa432",
-  "trip-kit/kit-src/kit/08-appendix.md": "38252c48545fe6830e321f05aabbbcb37d30ad294ec60aa8902f7604bff8e1d6",
-  "trip-kit/kit-src/companions/LICENSE": "07ec166fe93c4e3dbf967df7418469abc0eb908f650a264fce26b019bdf3319c",
-  "trip-kit/kit-src/companions/README.md": "f88352378937d78a915dbe7998492b32c35feb51abc57d577433b1928f501f90",
-  "trip-kit/kit-src/companions/builder-README.md": "3e7321b664fbf2f90ce8fc3e0f11ebe9b7a7a3bc3c53713b35d531625e20b976",
-  "trip-kit/kit-src/companions/design-language.md": "289b9bdaf773fc23b14951335cd54adc64ab6ab6312b0937396b5590ca6d59af",
-  "trip-kit/kit-src/companions/design-principles.md": "1ba0605e7de720f7b5f0282ef730d2b3cf6dd7d444aeec8eba77d465c24e0cc9",
-  "trip-kit/kit-src/companions/launch.json": "70113710f15fae492a195a3963614a672c0c980009ae0d752b1c405f403f0db8",
+  "trip-kit/kit-src/tools/spines.json": "1baf278f6ac8d5e794b03da9ba77d1dd12bd1fa6410a740fc944a7e09ca49be5",
+  "trip-kit/kit-src/tools/build-spines.js": "1cf34aeae4799217c8e8e4788a9a4c123824abf7059d5931bbe44e7bf096c49b",
+  "trip-kit/kit-src/companions/explorer/route-explorer.template.html": "68083e9f89e87119304346085fb64750f8b497290d57cabf63d08d9bbb82c4f6",
+  "trip-kit/kit-src/companions/route-engine/route.js": "b77d501956f624954a121e967f2c76d2f9ad98f87c1edc39f1bc21431dc323c8",
+  "trip-kit/kit-src/companions/route-engine/serve.js": "57b006ba49ca79762b29f35f88d14b2f918403b184138200cc2c1e807295cee4",
+  "trip-kit/kit-src/companions/route-engine/check.js": "487ed33108dacc6f85a7ef5ccb0846bd37f27253d7eacaad13a8e29832d9d3eb",
+  "trip-kit/kit-src/companions/route-engine/trip-page.js": "f2556a7e539a5db475cc9a6eb82f9ec8c23c3f844f376659653ac1e40dc9c566",
+  "trip-kit/kit-src/companions/route-engine/README.md": "8b0a7173d6a9b8602418a0ce46ecabf49aeca4a13fef80151f78d41978fd3441",
+  "catalog/site/catalog.json": "823a170cf9e24eb5e5b002c968ed3e55a23ce34123efec73a16f3e187da0929d",
+  "catalog/site/catalog.md": "25187bbbbc44187f2610c70f54ea287cb279d7bcd3741f6777b2ea4a7265e704",
+  "catalog/site/llms.txt": "5ce6367bf5180c2345bb7edcd6662b564b08a9864c3a531b5f496a138b57e93b",
+  "catalog/synthesis/jp-scores.json": "a73804adfc96d4e287a3a7852ce3a9ac19e09df9d490b43ea7650ec8bc58536e",
+  "venue-records": "1525c0456444962a0a6f42a203ec037c6b274a4267716a52eec9dbd64c9ccecc",
+  "trip-kit/kit-src/eat-and-shop.js": "59c25f95255cc10953798a219e96edbe6765206c38aece1785302d3b6c866bff",
+  "trip-kit/kit-src/dining-lines.tsv": "378c311741454130b65348b123cde7e33b7aa1068b69faff575590ec0677e071",
+  "trip-kit/kit-src/dining-elsewhere.md": "4d971445a2b862e8eb5b0503009c71d99f86153e2794836ca0f862de76856800",
+  "catalog/public_text.py": "407337cc8135a60bdd0319ba2056c4db06189b2556497f16df88e1edb5d7df69",
+  "trip-kit/kit-src/place-read.json": "98444dfdf2bee376448c3766c0a35a6af5161ac0f0b97fc4ce7ca631b9c99f40",
+  "trip-kit/kit-src/place-pins.tsv": "cbf5fa2d9159e63491ad87689ca68471d85440e3a9e5a5abbab60da8c64651f1",
+  "trip-kit/kit-src/closed-places.tsv": "f4b4896d68986a87e0bcbe5f9df708d1cf3c67aefa2b373c35d3c251587239c0",
+  "trip-kit/kit-src/districts.json": "238e6deeff60ef17628bacbaa4f90649b8a77f1252261fbe5382bed54311f73b",
+  "trip-kit/kit-src/eat-overrides.json": "4e2fefb29e864de2487bc3e57226fee176c4286c8e854c1d1e0a09373af23f1d",
+  "trip-kit/kit-src/plain-say.js": "b79176ddd89920b140d4c7c9c24570b68ab905d80eac272eb8b82b59d7649e6a",
+  "trip-kit/kit-src/companions/route-engine/places.js": "30a1f906fac07ee0e6a24c8414605b468f80041b5b1422ecfa5c398a815cdc11",
+  "catalog/ryokan_data.json": "4ce2f250c054d1699501f534be09e03baa8a26ce5ebc6a24c88b75d4ea142c1d",
+  "trip-kit/kit-src/kit/00-traveler.md": "1268b41fb3953a176498bb5b89c3311080e35abf20c8a7c71669173bc26a2e2a",
+  "trip-kit/kit-src/kit/01-agent.md": "9c2516a79334163742f982ef5f6a62359b0099487083a5c6aad5927fc47205b7",
+  "trip-kit/kit-src/kit/02-interview.md": "5b51313d680087441d2e03099ad55f0e8d834144205055e0a69b5b2505533ab8",
+  "trip-kit/kit-src/kit/03-orientation.md": "5ae21095313b010a6042b87118f334cb5bb5ec6a47c510c3c9212dd841304fda",
+  "trip-kit/kit-src/kit/04-where-to-go.md": "38904e1ac6bbe25306fa25a15bcc224591efd8d8517f4896cb4a5ace86e83986",
+  "trip-kit/kit-src/kit/05-where-to-stay.md": "4ae49d53b0438ae9f1f771eccbdcc9d70b1d6cab7b37f943d533424ff618974d",
+  "trip-kit/kit-src/kit/06-route.md": "949e377fe57232ad89b03b4ac7f5c571c65740b57fbc70d41c94f28bb66c3c2e",
+  "trip-kit/kit-src/kit/07-optional-depth.md": "50a5418c7198f91dc7836e64e4bd108cba186e4ae84fdff2681b2b22a9eeea87",
+  "trip-kit/kit-src/kit/08-appendix.md": "a652a29be78131b526f1ae4a940ceec48e31293a59394a72de158a2f7fc43735",
+  "trip-kit/kit-src/companions/LICENSE": "4c7c3a41c5b8c08409879cc6d17e068ec0d36b61c2ca1ab56ae9cc1816686c41",
+  "trip-kit/kit-src/companions/README.md": "33660e1b3c981fb8d40a30686709be1e11f44096d53045321c7f269aeec3aaef",
+  "trip-kit/kit-src/companions/design-language.md": "6911339b89f190ac179e6494a6f890819d962f5feaa9149388163da36e99cad5",
+  "trip-kit/kit-src/companions/design-principles.md": "110b6dbb6afe97e7597ad5658b6f1a09946ad471d1de1ea5d94ca9be35602835",
+  "trip-kit/kit-src/companions/if-something-breaks.md": "5dfb8069ee0197b9e79b8280a7499258f267e61dc0ebcd572b143eecd99bea23",
+  "trip-kit/kit-src/companions/launch.json": "611dfb0f9e5646c82d53c28735057262460fdf556ab1a2b207bc4f49e2a1a157",
   "trip-kit/kit-src/companions/research-method.md": "0d8c7f7c23d834be49a69f6b29e2755d1c1de410e801db2831463d1bdd76133b",
-  "trip-kit/kit-src/companions/sample-plan.md": "c8c7b5a560fe6a93df00e124f390c0277e815c16a89312083704dc7e4a40606d",
-  "trip-kit/kit-src/companions/token-guide.md": "6dc63f2330778ffdb1c72dab66797f0b06ed95e3e13a439492a07f108bb294a5",
-  "trip-kit/kit-src/companions/transit-know-how.md": "1d07bf712e7328bbcdaf7ec90b53746a2d2ff1b5e369049be41c013a88ab95b3",
-  "trip-kit/kit-src/companions/trip-visual-stops.json": "2b5e735bafd9323bdba08dc72af177b81375dfcc68a6b3e41315653ef97099a5",
-  "trip-kit/kit-src/companions/trip-visual-template.html": "e412558bc56bc929c887691fbece9b4977e32367e1aebc93498755300204c3ba",
-  "trip-kit/kit-src/companions/visualizing-the-trip.md": "0564f5c1a32f4ae39947ad5ba43bed135b314fc219dec36a979cb679531637c4",
-  "trip-kit/kit-src/scrub.js": "cd75552fb564caf5799961e16cf6b3505a0fbc5953ba33a5714d56e0ab825b24"
+  "trip-kit/kit-src/companions/sample-plan.md": "eb69871bfc5df27696133bc3f3ea5d13df0c9954a77a2681087159d4d6b30363",
+  "trip-kit/kit-src/companions/token-guide.md": "afe547b88a86a119810cd0c9c05ed55c09c5a62c52b146e5d5b5a0b10fbd17e8",
+  "trip-kit/kit-src/companions/transit-know-how.md": "45b39773579ec36c483dbbf438f1b541065ca68e746667bc4dff9253c886b4db",
+  "trip-kit/kit-src/companions/trip-visual-stops.json": "d73d9ea2959f7b6dbb669472221fe01669358ad21fc9a9e5352b6c9954f9222f",
+  "trip-kit/kit-src/companions/trip-visual-template.html": "c789aa176d8301e9925418a8caf492091cac4b4b36617c4f59294a203e24fdf4",
+  "trip-kit/kit-src/companions/visualizing-the-trip.md": "5696bceeb3f793865ac3d2a1b7ce471013b6a42dc6a112bcd0dfaf930434e2f9",
+  "trip-kit/kit-src/scrub.js": "b4bac8fab7b4c96a2870edc687d1d0cc40446913d43facdab2f95d8cb24e4d48"
  },
  "outputs": {
   ".claude/launch.json": {
-   "sha256": "70113710f15fae492a195a3963614a672c0c980009ae0d752b1c405f403f0db8",
-   "bytes": 188
+   "sha256": "611dfb0f9e5646c82d53c28735057262460fdf556ab1a2b207bc4f49e2a1a157",
+   "bytes": 172
   },
   ".gitignore": {
-   "sha256": "ce3a5cb721803ec7797e0d620a5e6865eeda4f62593ba393f8e724ced8ec1d9e",
-   "bytes": 518
+   "sha256": "2a6ec39986e93afcc0e7ac2ab9f2639908ec88145add8def488a9f09fa168025",
+   "bytes": 527
   },
   "AGENTS.md": {
-   "sha256": "b6c0a0671b42a2b64cc2a1e7ac300972ff73751a850dd02de02997b12f7ada21",
-   "bytes": 24852
+   "sha256": "b6089ec6e1d26693216c6b783dad9447887c8367afb0d1d9b6f39c2b9e0cdaf9",
+   "bytes": 139
   },
   "CLAUDE.md": {
-   "sha256": "b6c0a0671b42a2b64cc2a1e7ac300972ff73751a850dd02de02997b12f7ada21",
-   "bytes": 24852
+   "sha256": "b6089ec6e1d26693216c6b783dad9447887c8367afb0d1d9b6f39c2b9e0cdaf9",
+   "bytes": 139
   },
   "JAPAN-TRIP-KIT.md": {
-   "sha256": "1f0a76794904c9fd41e0522efbe7e52bc204f9e920e9d2fe9e83782788f54ecb",
-   "bytes": 293804
+   "sha256": "63ebbb68d56249d07ae7774a653001b9d62af6f7983155f311709be0d50cf1d9",
+   "bytes": 289681
   },
   "LICENSE": {
-   "sha256": "07ec166fe93c4e3dbf967df7418469abc0eb908f650a264fce26b019bdf3319c",
-   "bytes": 3418
+   "sha256": "4c7c3a41c5b8c08409879cc6d17e068ec0d36b61c2ca1ab56ae9cc1816686c41",
+   "bytes": 3495
   },
   "README.md": {
-   "sha256": "f88352378937d78a915dbe7998492b32c35feb51abc57d577433b1928f501f90",
-   "bytes": 9163
+   "sha256": "ad2bf4c66c66fcbbbec134a4c790c498e420b51fda8434997e93256786bcff88",
+   "bytes": 4285
   },
   "START-HERE.md": {
-   "sha256": "9bed890de533988be19d845118a26ee45f0b2e4c9140c9a527837da22a7997b6",
-   "bytes": 24434
+   "sha256": "1dfc4b603c1cbb1689bf1b05bfb64752d6ae39d3b9645bb6f4cde8a31970bc94",
+   "bytes": 25387
   },
-  "builder/README.md": {
-   "sha256": "3e7321b664fbf2f90ce8fc3e0f11ebe9b7a7a3bc3c53713b35d531625e20b976",
-   "bytes": 2898
+  "builder/check.js": {
+   "sha256": "487ed33108dacc6f85a7ef5ccb0846bd37f27253d7eacaad13a8e29832d9d3eb",
+   "bytes": 4484
   },
-  "builder/index.html": {
-   "sha256": "7df0c26a114256d5efbb10534439b56b52f27ce387a4286d678ab6d735c698fa",
-   "bytes": 37433
+  "builder/eat-and-shop.json": {
+   "sha256": "1a1514c0eaaa4777613ab481d691471f41fdac97f8e6b722b066ffd224baeed8",
+   "bytes": 1327774
+  },
+  "builder/places.js": {
+   "sha256": "30a1f906fac07ee0e6a24c8414605b468f80041b5b1422ecfa5c398a815cdc11",
+   "bytes": 65718
   },
   "builder/places.json": {
    "sha256": "8d0db644b21f7700aa6dce8979f8643493bbe2b5ff0e80d9d427779cdc9e19e9",
    "bytes": 34224
   },
   "builder/route-builder-logic.js": {
-   "sha256": "b7e824d626d03a1f9da8e004ca8c70a1b0650be6dec941d2dd944e17a303a4b9",
-   "bytes": 352749
+   "sha256": "4f6c964f06456e6f699be3ec47755e834643cac4996f065cc2770232595f72c5",
+   "bytes": 354446
   },
   "builder/route-data.js": {
-   "sha256": "e18c69e38d44f48d0889ac2e5e723f5534a3314c8b8d49cbaef0ca0de165b202",
-   "bytes": 543334
+   "sha256": "7d2fbab57793286fb08c15b36e5939f2d5e6348b05bb4340f978db3733f690f7",
+   "bytes": 543352
   },
   "builder/route-engine.md": {
-   "sha256": "a904b5ef8c94f746078ab1227204cc81d40fbd8ab57a0b43bccfcad2b731b451",
-   "bytes": 9240
+   "sha256": "8b0a7173d6a9b8602418a0ce46ecabf49aeca4a13fef80151f78d41978fd3441",
+   "bytes": 9969
   },
   "builder/route.js": {
-   "sha256": "72a2a444e1a326f3d7f4f5c6923a74db7b373b29c6c8ddc39c4a486c5cb528d2",
-   "bytes": 191512
+   "sha256": "b77d501956f624954a121e967f2c76d2f9ad98f87c1edc39f1bc21431dc323c8",
+   "bytes": 201930
   },
   "builder/serve.js": {
-   "sha256": "0f786be59b01a2f76778b940fff0b260357c268a190d9fea3fbfbf7abb549fc9",
-   "bytes": 1209
+   "sha256": "57b006ba49ca79762b29f35f88d14b2f918403b184138200cc2c1e807295cee4",
+   "bytes": 2223
   },
   "builder/shortlist.json": {
-   "sha256": "96b6c50ee3ec0d0954c5ac3e0175d664f3df9385a8f96ba92f4f68b70986bde0",
-   "bytes": 143970
+   "sha256": "7c24f41ef4106e6bea905b561e8bac18c07ee03f59e09d660ed015066fbe4fd8",
+   "bytes": 139462
   },
   "builder/spines.json": {
-   "sha256": "c1c9c24d739bae44656d6b43fa21b3269d0af17b459ee323abb5be5f0db39296",
-   "bytes": 63799
+   "sha256": "1baf278f6ac8d5e794b03da9ba77d1dd12bd1fa6410a740fc944a7e09ca49be5",
+   "bytes": 63192
+  },
+  "builder/stay-places.json": {
+   "sha256": "e10588af2734ce54001e052fbcb9443d68385c868cea7163015b0a88efbc5a96",
+   "bytes": 69784
+  },
+  "builder/trip-page.js": {
+   "sha256": "f2556a7e539a5db475cc9a6eb82f9ec8c23c3f844f376659653ac1e40dc9c566",
+   "bytes": 52825
   },
   "catalog/by-region/alps.md": {
-   "sha256": "d0f354bd4ce38232d3158ab78ae6760200bcad313ad9f19bdc47ee235eb2f6c8",
-   "bytes": 2972
+   "sha256": "35bad8a39f7ab17944a6f6d624b9a74d2812424228a5d63aeda3d26453cb72fa",
+   "bytes": 2984
   },
   "catalog/by-region/hakone.md": {
-   "sha256": "4390bdd4a2fb8cf8dd5fb51c522dcaa1aeeacafe2a5c8479fe7e44bfdb05060a",
-   "bytes": 5280
+   "sha256": "c6b4ef7f4eafe0856fb67339a6854d933928b82fa57bf1c05ebc09c9aaf95b04",
+   "bytes": 5288
   },
   "catalog/by-region/hokkaido.md": {
    "sha256": "b3f61ea1af75b033e9071a11ee8aa1d4871e6b8833b285cb5724c0f7bcbdd206",
    "bytes": 2749
   },
   "catalog/by-region/hokuriku.md": {
-   "sha256": "f98f0ddd3e5202c0ece0a1999472e38889bbc5a4dc8a9995e4242fe74f295a1e",
-   "bytes": 2616
+   "sha256": "9b2fdd77fad06bba3f64a28847c8d2f3ef563dfb665ef4d733e65e2eb5a45f58",
+   "bytes": 2597
   },
   "catalog/by-region/index.md": {
-   "sha256": "e63e1e01cf145915b8fb5c1762cac87e881536584fc7fd18cba42f3656ff84bd",
+   "sha256": "f11dbadde505265178d10a4bb90ca38275d521730c512c59d650fa98f11d9ed9",
    "bytes": 2069
   },
   "catalog/by-region/inlandsea.md": {
-   "sha256": "f1b815a19c3c5809ddb6254f359cb071158115d0daefdc4974e12db7019a0ed5",
-   "bytes": 3827
+   "sha256": "52fe0145a083948054a62248e290ef65266c78f10bfc8db4b08d17b83b79222a",
+   "bytes": 3837
   },
   "catalog/by-region/kyoto.md": {
    "sha256": "c64dbca5d8d9103c92c8310cb2fdb62a590736d7d483d622de108a3938b72d80",
    "bytes": 2079
   },
   "catalog/by-region/kyushu.md": {
-   "sha256": "9a3d6662d8c68e847bcf0514018bc260b76624bb39a78370fe28f9f0421ea6e8",
-   "bytes": 4674
+   "sha256": "e0395797edcd7d07a67e6b439b6b62b346231994b04b625e0622ea89624a5fe9",
+   "bytes": 4792
   },
   "catalog/by-region/nara.md": {
-   "sha256": "e55075f62dc267aa516e978c8b8acabcd14dc8deddb0c0b8fa280e4765444fe2",
-   "bytes": 2127
+   "sha256": "d5074ebf529f2158a10eaf8384a78a847da08ffc77b9e3428ef5e624799aa7e5",
+   "bytes": 2143
   },
   "catalog/by-region/nikko.md": {
-   "sha256": "76204bc9c2734974542b34f6df020b2cf30bc8fd6b8fe5973e6e997c5099d8a1",
-   "bytes": 1190
+   "sha256": "959e2dd2bd402eca6476397b60508576a8761421a0cfefefac3c15a9e6e020d3",
+   "bytes": 1185
   },
   "catalog/by-region/okinawa.md": {
    "sha256": "41cb0b2c2acffe8d4b0412e0f8701baefffc354d1ad9204caca9c865e4714f16",
@@ -1576,212 +1612,428 @@
    "bytes": 1577
   },
   "catalog/by-region/tohoku.md": {
-   "sha256": "eafd79f93a1549cca50519092c6c9459cb8133c6e120c7102233efe4859f2cd5",
-   "bytes": 4905
+   "sha256": "15f84bbb93a6f62b887da01102791c047404d24b5939610577cb5c1ceb3e888a",
+   "bytes": 4940
   },
   "catalog/by-region/tokyo.md": {
-   "sha256": "940adbf2dafee96f603a76f86598f1d9b79b58fbc57169b5faeac13c1c0679e3",
-   "bytes": 1078
+   "sha256": "27d5eb547eff8f1ee5173a784f8f99e36bdffc40474307771cd6d003fc1409b8",
+   "bytes": 1088
   },
   "catalog/catalog.json": {
-   "sha256": "91ca7a5f662bd406eb9c63004aea277f8195fd576e4481184b279128f066cab0",
-   "bytes": 1179849
+   "sha256": "823a170cf9e24eb5e5b002c968ed3e55a23ce34123efec73a16f3e187da0929d",
+   "bytes": 1203188
   },
   "catalog/catalog.md": {
-   "sha256": "f44876dd25d81a2a823f1b97efa717b45b5a20f67585bb7b746fa30bc7790255",
-   "bytes": 30392
+   "sha256": "25187bbbbc44187f2610c70f54ea287cb279d7bcd3741f6777b2ea4a7265e704",
+   "bytes": 30632
   },
   "catalog/llms.txt": {
-   "sha256": "3fc6ba59b43a1d06280f63f9d9b30e65786d10b92b1e99155e002d08b86916b7",
-   "bytes": 4822
+   "sha256": "5ce6367bf5180c2345bb7edcd6662b564b08a9864c3a531b5f496a138b57e93b",
+   "bytes": 4887
   },
   "data/connectors.md": {
-   "sha256": "9051a25b9fdb04a326a60b7fad7f0873dd7a9f3ecf9ee3bd8573924de8ad7899",
-   "bytes": 22065
+   "sha256": "1cf077c0a0b531b1b9a686f75ab8d5e1bfeb8d17d0c241b24f05c263a8d13e5a",
+   "bytes": 21035
   },
   "data/corridors.md": {
-   "sha256": "c8182bf870f36b6cf5948aa26ce28d208647dbdb593493fcfc11c8191abb5e96",
-   "bytes": 47070
+   "sha256": "59fe57726e39110183637bec06d1190e6d4f457b6cdbd177bbfe4536175b3300",
+   "bytes": 47736
   },
   "data/hotels.json": {
-   "sha256": "eb071f5a5f80168b1ffb4453b6b6ca3c2e0b42434d84e6e03deb9b8a0304cf5b",
-   "bytes": 25538
+   "sha256": "5b58d559f1dbbafe174807479d9abd2aedee90757a239060ca87409b3d7d0b27",
+   "bytes": 25445
   },
   "data/hotels.md": {
-   "sha256": "1aa87ea4f18980ca462788cd64d8ca192f65088c0f33d5b1220e297b790b8bad",
-   "bytes": 20604
+   "sha256": "ec404ff572785a62ad8836a43933f32cc7d72625e522ddac602df308a447f0f0",
+   "bytes": 20511
+  },
+  "data/inns.md": {
+   "sha256": "4026807b774a84b2e77b0da94f6f1caf8f490b03252aa9232ef03998c3319b85",
+   "bytes": 43040
+  },
+  "data/spines.md": {
+   "sha256": "2552f3659602d75f6d0eeda782e2597d5c73049d33428a7c8e088c2480438b87",
+   "bytes": 26537
   },
   "data/transit-legs.json": {
-   "sha256": "91f47d2521e17c4a8a0f4cfc203b064e425bac1d913aeec31974d26b3184b43f",
-   "bytes": 318652
+   "sha256": "84414a2beef64d9c7921ea168e13edae63497e7ee843f35dc4dea4f156a41c90",
+   "bytes": 328966
   },
   "data/transit-legs.md": {
-   "sha256": "2f314dc6fd8fb160ae2cd725d8aadcbf5b4d343567ece1d7824813e0cf347960",
-   "bytes": 206451
+   "sha256": "c8af43a6e7c5614be4ce13deb2293eec2e0362fd6981697c224e588e6f2aa10c",
+   "bytes": 212109
   },
   "examples/sample-plan.md": {
-   "sha256": "c8c7b5a560fe6a93df00e124f390c0277e815c16a89312083704dc7e4a40606d",
-   "bytes": 9188
+   "sha256": "eb69871bfc5df27696133bc3f3ea5d13df0c9954a77a2681087159d4d6b30363",
+   "bytes": 9125
   },
   "guides/design-language.md": {
-   "sha256": "289b9bdaf773fc23b14951335cd54adc64ab6ab6312b0937396b5590ca6d59af",
-   "bytes": 12367
+   "sha256": "6911339b89f190ac179e6494a6f890819d962f5feaa9149388163da36e99cad5",
+   "bytes": 3825
   },
   "guides/design-principles.md": {
-   "sha256": "1ba0605e7de720f7b5f0282ef730d2b3cf6dd7d444aeec8eba77d465c24e0cc9",
-   "bytes": 5083
+   "sha256": "110b6dbb6afe97e7597ad5658b6f1a09946ad471d1de1ea5d94ca9be35602835",
+   "bytes": 6728
   },
   "guides/dining.md": {
-   "sha256": "55aa7643eab77a765e7b6403d6b5b673e40710a02c8607391539773b3fcceb81",
-   "bytes": 464093
+   "sha256": "046d18277a3371b8abccb9464c95f21e7ccf5c90a96d67002ec229a9508bb0d2",
+   "bytes": 626694
   },
-  "guides/dining/day-trip-regional.md": {
-   "sha256": "17bf1ab30a7b68af90449d2fe7efcdd46de5a5af6b322fd85d99bd20996f6ed1",
+  "guides/dining/day-trips.md": {
+   "sha256": "4325161dfea07e38c7b38872a25641f8721eb00f60352d54ea45d76761e777cc",
    "bytes": 7229
   },
   "guides/dining/fukuoka.md": {
-   "sha256": "62a1d143554171fe3dc1bb595f74b3e87330a3f175c57d9c30bb7421189bcc52",
-   "bytes": 112924
+   "sha256": "c44a6a9ef093bcda94508f673cff7398680b2627b136494f4c009bd74d2a3a4d",
+   "bytes": 1986
+  },
+  "guides/dining/fukuoka/bars.md": {
+   "sha256": "e65a7fbe329bd6bc885456d8f7340f8a909ce2c31c0440d800972ac272539715",
+   "bytes": 7729
+  },
+  "guides/dining/fukuoka/coffee-and-tea.md": {
+   "sha256": "3887f25469d4b35f6fdfac747dee11dc5769741501d06a10e5cf6d4c958596d1",
+   "bytes": 23795
+  },
+  "guides/dining/fukuoka/french-italian-and-western.md": {
+   "sha256": "41b8c4a141783d9a411669572cdb8e62ffbac5a5d8c3f4f64c533afefe32e495",
+   "bytes": 11581
+  },
+  "guides/dining/fukuoka/hakata-classics.md": {
+   "sha256": "4bccc5e3deddcd27336d5fe92b3820217516362e0b6beb657df7b0203677e71d",
+   "bytes": 12400
+  },
+  "guides/dining/fukuoka/izakaya-and-natural-wine.md": {
+   "sha256": "25b0a700340a4e326d0c6cd05d9df93041ada20dad3ab8150ec1f0723c87698f",
+   "bytes": 10656
+  },
+  "guides/dining/fukuoka/kitakyushu.md": {
+   "sha256": "b946a92895771685b7e381a0cba1b50f449cf17c6d402f72a9a22e70399f42ba",
+   "bytes": 13253
+  },
+  "guides/dining/fukuoka/modern-japanese-and-creative-kappo.md": {
+   "sha256": "ee2aed8f62763e491924c05f1a9afcd3e0df4db9b757d0283d09ab4db4d4427f",
+   "bytes": 7988
+  },
+  "guides/dining/fukuoka/new-and-rising.md": {
+   "sha256": "08afaf58bf767c8b2da7b8e954bedbefd9af9d00479d8da18a9653163ff6c20f",
+   "bytes": 1712
+  },
+  "guides/dining/fukuoka/ramen.md": {
+   "sha256": "ea57480ec39ef1e6836435bfdadf2b3cf3250eda65bfc90d57a691469b11fe69",
+   "bytes": 10401
+  },
+  "guides/dining/fukuoka/seafood-izakaya-and-robata.md": {
+   "sha256": "adced8d206be7cb9f2810cc1907813fa093987c5a8d719190de4e4c0bf689eef",
+   "bytes": 4814
+  },
+  "guides/dining/fukuoka/standing-bars-and-liquor-shop-counters.md": {
+   "sha256": "932bbd9f4640d5159b57dce936946e859e3107100c3addcde09f9a2631b9b2b9",
+   "bytes": 4684
+  },
+  "guides/dining/fukuoka/sushi-and-omakase.md": {
+   "sha256": "59bd3dfe8b2b03f3c851f9709d1abc666623edba5fb760f209d6ef47e378ee7f",
+   "bytes": 10691
+  },
+  "guides/dining/fukuoka/tempura.md": {
+   "sha256": "8ed9b9afbc1921ec06a19289928c9fbfa39df15223c6cd255738e6eba79f7a63",
+   "bytes": 4065
+  },
+  "guides/dining/fukuoka/udon-soba-gyoza-chinese-and-curry.md": {
+   "sha256": "762673ac2373ede3c653f1cc05e50ee42596014c7bb86b7372f4a9fa03062187",
+   "bytes": 21093
+  },
+  "guides/dining/fukuoka/yakitori-and-yakiniku.md": {
+   "sha256": "59067bd7116d005f3f7bf122fe0e41759fd6833fe83d26ca12bb5e8b484bfcfd",
+   "bytes": 13175
+  },
+  "guides/dining/fukuoka/yatai-the-street-stalls.md": {
+   "sha256": "d610e0b18741897dc5d611ec238561352d6b6667233e4376046cb4b1b6fe921c",
+   "bytes": 7915
   },
   "guides/dining/index.md": {
-   "sha256": "919e1e45202475fee5354a91c5c9c583dd720751d9deffed9a8568f86f219c18",
-   "bytes": 3039
+   "sha256": "08dab58abf834a8b91685870630fdf2b813f661496a1567027a0064760a5ac9b",
+   "bytes": 6702
   },
   "guides/dining/kagoshima.md": {
-   "sha256": "d7324b56139a7d4b4982132939fc9fbed5e84089e101a9a387e3556ce2b2139c",
-   "bytes": 39177
+   "sha256": "cadaf36a15a769729fc117d391464b3e40ce28661e05fc499df3f75fadbe0cbc",
+   "bytes": 53825
   },
   "guides/dining/kanazawa.md": {
-   "sha256": "a603084cc6962b5d8af712a120972988a2f6cd679a6efb3ae8e313ca331faefc",
-   "bytes": 11358
+   "sha256": "da837124394a7e8470d84375f0e113b6e185f60e50f7ce3bb0f98d333722ec8d",
+   "bytes": 10491
   },
   "guides/dining/kobe.md": {
-   "sha256": "e45fce02c7271b30a0dfb6ec3e39473082afe6bfd3440349f25f0a761cf7e0df",
-   "bytes": 1652
+   "sha256": "496a583c974b99237c7d67004bfa935746c413c82d12a580695d737a87ff9219",
+   "bytes": 1179
+  },
+  "guides/dining/kumamoto.md": {
+   "sha256": "6d8b91089260f23e9be291c3f9eb1b9c3663e64f254d2ce4603e1cc8728ab2f7",
+   "bytes": 7941
   },
   "guides/dining/kyoto.md": {
-   "sha256": "a19a62c46a3beb6e275ccc113c2fc9dc3f9801e8cea4e3d75c77f4c51d6cc333",
-   "bytes": 51621
-  },
-  "guides/dining/off-route-archive.md": {
-   "sha256": "46548e2fe2bfcd4e945c2f4f1fe032a309efba1a17ff3c857348fed9397a4d78",
-   "bytes": 6196
+   "sha256": "ac24bf863f0ab22f36c9bafed19fc95f6fdd8d341f1e7bcc3350b6de206180c0",
+   "bytes": 38144
   },
   "guides/dining/osaka.md": {
-   "sha256": "5fbf141f34023b12013fc7c3200f9f82d2608e765037bda9b1c9e0491b9432cc",
-   "bytes": 36218
+   "sha256": "e0d3101ee904c6fb111d04032aa1bdd5551f5b3d7a9af322a4adb7abbde80561",
+   "bytes": 30395
+  },
+  "guides/dining/short-lists.md": {
+   "sha256": "e90141560df76d683589056a2efd1c4cf0100c67553b486d036cd4928a9f255a",
+   "bytes": 3025
   },
   "guides/dining/tokyo.md": {
-   "sha256": "059e797cbca9215fda63181c50159f709123bd5773eba427f2d2fcd3e66769db",
-   "bytes": 183480
+   "sha256": "9b76c440669ec6b04050681b69ea97a1ccfe16843e4c14e91a0887eeefcda388",
+   "bytes": 1478
+  },
+  "guides/dining/tokyo/bars.md": {
+   "sha256": "f3af42494a99fcda40e25f3ef452dbd847b3953bdeb848d5d685119c419db1f7",
+   "bytes": 32610
+  },
+  "guides/dining/tokyo/clubs-music-and-late-night.md": {
+   "sha256": "438ccd78320df5a486da0ab38ad6a01fd9a7f4baf4da6d0149231a208e928467",
+   "bytes": 10245
+  },
+  "guides/dining/tokyo/coffee-and-tea.md": {
+   "sha256": "38132e7d5e25469d24927efc462554853672a30317ebc612126d8bd9011353a6",
+   "bytes": 56570
+  },
+  "guides/dining/tokyo/french-italian-and-western.md": {
+   "sha256": "c70d6c6e4e6046ae01f5fdd31ba3fb2c865831d15181bac6bcd9d22bb0162e45",
+   "bytes": 35742
+  },
+  "guides/dining/tokyo/izakaya-and-natural-wine.md": {
+   "sha256": "68e9fefa1414bf8328c97eefd0d9ce93a2cc5a0e6ce33c5d6f77db74cfab3464",
+   "bytes": 23527
+  },
+  "guides/dining/tokyo/modern-japanese-and-creative-kappo.md": {
+   "sha256": "e1f09cb7f130caff9db5316e1ca71056ed18ef19f64e10fed1aed679c3170b64",
+   "bytes": 10801
+  },
+  "guides/dining/tokyo/new-and-rising.md": {
+   "sha256": "ab57c2dcd1b20d7e65f1f61cfe2e9ff6f11560a2c9a50051b2a00eda3d130c0d",
+   "bytes": 5286
+  },
+  "guides/dining/tokyo/ramen.md": {
+   "sha256": "7daa12828ab5f44bf690199dcb3c09f8ccaab2226a5861c26ed151f8abb1e4b3",
+   "bytes": 27881
+  },
+  "guides/dining/tokyo/sushi-and-omakase.md": {
+   "sha256": "50117c84830f5eec5789a339f01cf7c0ee7ffa80546c31c51e28ed0710b33c5d",
+   "bytes": 23238
+  },
+  "guides/dining/tokyo/tempura.md": {
+   "sha256": "0637bb6b0e0bb3c495dfcee24234878a245a5bfed793b78f63b7f047996e98f0",
+   "bytes": 5326
+  },
+  "guides/dining/tokyo/tonkatsu-eel-soba-udon-gyoza-chinese-and-curry.md": {
+   "sha256": "a05da0eb2d63ba218993ef9a9f2aa33eb602edae72324e6f43ef29e14206ba71",
+   "bytes": 48720
+  },
+  "guides/dining/tokyo/yakitori-and-yakiniku.md": {
+   "sha256": "b1f4904adc665f327c8e38ac81e8a24c71469a937a5ffbbc3204ac32b9857821",
+   "bytes": 17663
+  },
+  "guides/dining/yufuin.md": {
+   "sha256": "a09f660ae5e89fc78ff82e732f4e9d5e36e2d7e82c0cc495e10981d898ed37e1",
+   "bytes": 9937
+  },
+  "guides/if-something-breaks.md": {
+   "sha256": "5dfb8069ee0197b9e79b8280a7499258f267e61dc0ebcd572b143eecd99bea23",
+   "bytes": 5260
   },
   "guides/research-method.md": {
    "sha256": "0d8c7f7c23d834be49a69f6b29e2755d1c1de410e801db2831463d1bdd76133b",
    "bytes": 9168
   },
   "guides/route-explorer-data.js": {
-   "sha256": "c629ff464025b9929f46aa6703dcd95e70fa825e6bff7d64e78d9fcbc50fc622",
-   "bytes": 107627
+   "sha256": "2bc042a94dbcbcdaea707ba39ad695b9faa9b130b1f017e3ee89a624361a0b69",
+   "bytes": 272765
   },
   "guides/route-explorer.html": {
-   "sha256": "a00ddecdf4e22700310bbcf5491523211da54292db0d2af2bef465be2080ac42",
-   "bytes": 120684
+   "sha256": "889f58833951b28498d5630783ee58cc62d4794daa9c9b6dc60527384342a7c4",
+   "bytes": 144006
+  },
+  "guides/shops-and-arcades.md": {
+   "sha256": "27af39a22c9656e3f9c7f9fd705ed0ce41b68283fc6c7ad7779d44ec8ecab181",
+   "bytes": 1961
+  },
+  "guides/shops-and-arcades/fukuoka.md": {
+   "sha256": "19d219e5febaca1ecc0f1e263d5291ea9390404cb788aa4483e692b95ad59984",
+   "bytes": 17920
+  },
+  "guides/shops-and-arcades/kagoshima.md": {
+   "sha256": "5258d334b1518b7c9255ba2348b6db53d8746c6f5e4a32900efeb3bd60dc8ceb",
+   "bytes": 4999
+  },
+  "guides/shops-and-arcades/tokyo/arcades.md": {
+   "sha256": "5da9f32d5c00d5a757716c9a8593fb2eeeb1ac3a7da01e19f3b5b2ed297ec2c3",
+   "bytes": 4767
+  },
+  "guides/shops-and-arcades/tokyo/books-and-stationery.md": {
+   "sha256": "100f481e1cc6a8b4b39095840d912a349b603aeb6cf5d93d926b436d6dfd3700",
+   "bytes": 8685
+  },
+  "guides/shops-and-arcades/tokyo/cameras.md": {
+   "sha256": "e1437fae28c5617c19f27ef03553454e05401a5a6b6508b9ede5afba856d2e0c",
+   "bytes": 2023
+  },
+  "guides/shops-and-arcades/tokyo/ceramics-and-craft.md": {
+   "sha256": "6466e706f2aaeeb0bd715c3e1802b24af587c54161d5ca4bef8c0f99f3dceb04",
+   "bytes": 16279
+  },
+  "guides/shops-and-arcades/tokyo/clothing.md": {
+   "sha256": "75996ccec69dcc97a344512a526eb21b43a09df571d026a99f8223bb391bd677",
+   "bytes": 30868
+  },
+  "guides/shops-and-arcades/tokyo/food-to-take-home.md": {
+   "sha256": "c3edf330f6d6927efd155461c0690a8c0f563f827e7c2e35a9cb14ce642a9dff",
+   "bytes": 1465
+  },
+  "guides/shops-and-arcades/tokyo/galleries-and-museums.md": {
+   "sha256": "e2bbe5e4707fed2cf0ebc293421a6c3b024c85eb9d1b9997c1ea77a994ff9f40",
+   "bytes": 8312
+  },
+  "guides/shops-and-arcades/tokyo/home-and-design.md": {
+   "sha256": "14ffb0794f0b852785f82e826ea8f1750368602e21f703262ce6dcb3ef94eb4f",
+   "bytes": 1584
+  },
+  "guides/shops-and-arcades/tokyo/knives-and-kitchen.md": {
+   "sha256": "a2a27debea96f87ab4a382d956056afdb060fcc6ec94c7d19995d33eb2fccd63",
+   "bytes": 6354
+  },
+  "guides/shops-and-arcades/tokyo/manga-and-anime.md": {
+   "sha256": "ce608a4ad2dc18265e9fcd129c5944529bc52b919a704d413dc3365a6a7fa823",
+   "bytes": 4803
+  },
+  "guides/shops-and-arcades/tokyo/records-and-hi-fi.md": {
+   "sha256": "fc5f8511bd5898fdfd3b90359039185bdd94d977c900d028103f7ac3f7b43a7f",
+   "bytes": 8295
+  },
+  "guides/shops-and-arcades/tokyo/toys-games-and-collecting.md": {
+   "sha256": "954551a237d953cb0c2ce9eec6062c0b3691ae79671668bf8b470e77a7327338",
+   "bytes": 12985
+  },
+  "guides/shops-and-arcades/yufuin.md": {
+   "sha256": "755acec6a7c088a0772ac64b6cbbb2079adc57de696939e5f8b348be7d13319a",
+   "bytes": 1750
   },
   "guides/token-guide.md": {
-   "sha256": "50e98dcfc53a642f9b5a478cb26784167f164f61dda2057d4d1b53b9b74a8b44",
-   "bytes": 4209
+   "sha256": "fa52a3c759dfbae996f116fdb0ef0d8e17993d2a73c384e7af23620be8428a91",
+   "bytes": 4042
   },
   "guides/transit-know-how.md": {
-   "sha256": "1d07bf712e7328bbcdaf7ec90b53746a2d2ff1b5e369049be41c013a88ab95b3",
-   "bytes": 14452
+   "sha256": "45b39773579ec36c483dbbf438f1b541065ca68e746667bc4dff9253c886b4db",
+   "bytes": 14772
   },
   "guides/trip-visual-photos.json": {
-   "sha256": "305cc1a46fbaf12fe087af2a4a317aa5f2972b214998c81339a51d9b7576f2c2",
-   "bytes": 43683
+   "sha256": "d2c4db514ee84bac9a5caf9f47d8aef4c8b6cc95d5c9a2b16378403b629e3313",
+   "bytes": 45042
   },
   "guides/trip-visual-stops.json": {
-   "sha256": "2b5e735bafd9323bdba08dc72af177b81375dfcc68a6b3e41315653ef97099a5",
-   "bytes": 4289
+   "sha256": "d73d9ea2959f7b6dbb669472221fe01669358ad21fc9a9e5352b6c9954f9222f",
+   "bytes": 4926
   },
   "guides/trip-visual-template.html": {
-   "sha256": "e412558bc56bc929c887691fbece9b4977e32367e1aebc93498755300204c3ba",
-   "bytes": 49831
+   "sha256": "c789aa176d8301e9925418a8caf492091cac4b4b36617c4f59294a203e24fdf4",
+   "bytes": 37745
   },
   "guides/visualizing-the-trip.md": {
-   "sha256": "0564f5c1a32f4ae39947ad5ba43bed135b314fc219dec36a979cb679531637c4",
-   "bytes": 21593
+   "sha256": "5696bceeb3f793865ac3d2a1b7ce471013b6a42dc6a112bcd0dfaf930434e2f9",
+   "bytes": 5967
+  },
+  "images/route-explorer-dark.png": {
+   "sha256": "93004e5ef0f0471df0ae1d7d06fc9ac6ba7bf997ef39237433da55902a22f467",
+   "bytes": 82172
+  },
+  "images/route-explorer.png": {
+   "sha256": "74f6ef221eacdd49b33d2987b24ac1641137eb4c7610fe141c60bc331c563c19",
+   "bytes": 82753
+  },
+  "images/route-map.png": {
+   "sha256": "0083722520868b1992cd55915de456d9ce09b17078fd4b130385309290f8fd43",
+   "bytes": 66563
+  },
+  "images/trip-page-dark.jpg": {
+   "sha256": "ac1d672c846966be01cb16cb45f9858151c61055652af166edcd8e1719c62a64",
+   "bytes": 256682
+  },
+  "images/trip-page.jpg": {
+   "sha256": "bf18bbea8a0b8572da56b7426c3e01d3e0c1d7fa885c3eab8c3c3aa8f2ccab81",
+   "bytes": 261205
   },
   "stages/2-orientation.md": {
-   "sha256": "be6a530f33805ed5e76692dd436b0ca073def92792b15b3456fb93bcdc759a2b",
-   "bytes": 43154
+   "sha256": "75bf0b1367f268282fd8a227b333b0abc01e88cf01d29b6da4faf847c5345ae2",
+   "bytes": 42899
   },
   "stages/3-where-to-go.md": {
-   "sha256": "7abedccd28a70ca779c46145f18db1e7e1100ec08fc0bddef447af435e001b58",
-   "bytes": 90710
+   "sha256": "52698b86f7269d3675e7abf81f0ab316321eb739fb4b0de41e7f62cd2fd0f802",
+   "bytes": 18031
   },
   "stages/4-where-to-stay.md": {
-   "sha256": "d8d9eed1c8190a27f6ac162557dde6b6ee764bf9d23402279c9950f571630b73",
-   "bytes": 67789
+   "sha256": "301c2b58663f98eec6607b0fe327ef4831e099273311850054b49e553e700537",
+   "bytes": 24198
   },
   "stages/5-route.md": {
-   "sha256": "55834574d92010624234da07ae54106ab7b1b10fa8b4c640eefc7268c1cffcbc",
-   "bytes": 81752
+   "sha256": "b89f15103c0591edb9f9c2bb4c5e2c387556dc8addc067bc762a75ac32ed6fba",
+   "bytes": 13728
   },
   "stages/6-optional-depth.md": {
-   "sha256": "1f3f15cbe111a16dd2d9d1faa96fd8c7f2ba29d0cde91e424640e3a6faf89824",
-   "bytes": 12474
+   "sha256": "b5a0cb18b8c4cd84b6a5b10086629d4bb3f87140d8d986286b62d27a53e79b56",
+   "bytes": 12908
   },
   "stages/7-appendix.md": {
-   "sha256": "5a370986ec86ae5fdbc78d099db7be450bc709e3768821bd138fa10b63561b0f",
-   "bytes": 10412
+   "sha256": "0d214345ca26d3c32df4689413d6a8e1cbb865cfc6c2b13d402aba7c49ddcb44",
+   "bytes": 10414
   },
   "stays/hakone-izu-fuji.md": {
-   "sha256": "cadc9b3deded55f18029e6eaf6290c091eaf4d7c202c1247aa7d01e3ad8cb6b3",
-   "bytes": 4388
+   "sha256": "c7bf919a9ff852bfa7805121235ee05fc8d493a32f99925624b5c4b159d4ece6",
+   "bytes": 4414
   },
   "stays/hiroshima.md": {
-   "sha256": "4ae7971e8ffd457c39037f684160db5e9781df418c06b16a9e2ebb5bb414065d",
-   "bytes": 6556
+   "sha256": "92278a771c5509d167f0011fcb692bd15964aaec89952b4ddef958d40edf5d5b",
+   "bytes": 6579
   },
   "stays/kanazawa.md": {
-   "sha256": "32dba6992cc20b63dda1e268297f51dc74376ecb066a565a2d1a8344a476b8f6",
-   "bytes": 6947
+   "sha256": "9d2f324c5b65bfce26f842434a86b775a639bea267ae7ffca7113a07e9260089",
+   "bytes": 7001
   },
   "stays/kyoto.md": {
-   "sha256": "6bec0c40c4e4878415e401e00ba54119d7dd63c65c17a5e8643c0bd00c3a4a58",
-   "bytes": 10627
+   "sha256": "4c1a5f815a0f982385d644d894c48c55b0d5c81970e843dccb765baa7a9b4afc",
+   "bytes": 10661
   },
   "stays/kyushu.md": {
-   "sha256": "c67b86cd9f5f36aa9174591f1a3476537541dd07542a61350e5fca22773d8f5e",
-   "bytes": 15108
+   "sha256": "2857ae20f915ba109d9e0b25ccbb43d3032e6ea7361e4c6eeb63d75eb0860b1b",
+   "bytes": 15296
   },
   "stays/nara.md": {
-   "sha256": "13e268a11d1880fb2793aebed2fded5f348f801758a605122575ebcd61a75327",
-   "bytes": 3490
+   "sha256": "2bff2ca786b325410409f0dc4f65fb6a4284ddc07af9a9ac929ec860843e031f",
+   "bytes": 3506
   },
   "stays/nikko.md": {
-   "sha256": "1dff2df988dd564cfd452e05cfbef1d48ffc0e82f9c091849978b61bba57fc32",
-   "bytes": 6470
+   "sha256": "74be8c88e64cdddf31134bbafce768df7c73bdb1bc6104897c61051818a71acb",
+   "bytes": 6303
   },
   "stays/osaka.md": {
-   "sha256": "2180bebddfe6e928259ca68f431f7a3996d4920674b7d562e71971f7205262a6",
-   "bytes": 8264
+   "sha256": "93c178a9a7fb65a412b0e129bc67c843222f4b90829a0f713a1a06b50e1617c5",
+   "bytes": 8259
   },
   "stays/sapporo.md": {
-   "sha256": "3d989fa7b9af507bc2a671f3e43261eef9b5273dc69d13832aa7ec73af2bcc3b",
-   "bytes": 3722
+   "sha256": "0b6dbc65a9d037100cd75c8a6101f7ac7be3e0b6a6821550cfd2a12b8262f738",
+   "bytes": 3750
   },
   "stays/sendai.md": {
-   "sha256": "c1da8b2a8711f5e9933666a2c69b995599895bccc10a9ad53aac18964fae69a8",
-   "bytes": 7609
+   "sha256": "d1c477b072a2c2d81bf3fd4626cf37a41774d5102e8799e1fb949bdd844efcb8",
+   "bytes": 7515
   },
   "stays/takayama.md": {
-   "sha256": "affe1dbeb0421ea7a261984c81db30ffc3893f180e493638110b3124cb8cda0f",
-   "bytes": 6450
+   "sha256": "ea59ea24e56dce244d70413c5469cacf2f37a477afe1600d0dae63c342c52570",
+   "bytes": 6582
   },
   "stays/tokyo.md": {
-   "sha256": "4021c0fa89e3f712c4c33614c6dde31ca5091c6f9e26fbe0c5233a31c8300265",
-   "bytes": 13566
+   "sha256": "1f60b533a38bb398d9a969fa62a6a6b2a7278f0d62d317c1c77b08963f9b5a9b",
+   "bytes": 13610
   }
  }
 }

@@ -5,13 +5,13 @@
 | Inn | Where | Region | Tier | Score | Food | Bath | Svc | Room | Place | Rooms | In-room onsen | Ikyu /5 | slug |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Sanso Amanosato | Katsuragi, Wakayama | Kansai | A | 8.6 | 5 | 4 | 4.5 | 4 | 3.5 | 8 | No (3 rentable private onsen) | 4.83 | sanso-amanosato |
-| Tsukihitei | Nara, Nara | Kansai | A | 8.1 | 4.5 | 3 | 3.5 | 4.5 | 4.5 |  |  | 4.77 | tsukihitei |
+| Tsukihitei | Nara, Nara | Kansai | A | 8.1 | 4.5 | 3 | 3.5 | 4.5 | 4.5 |  | No | 4.77 | tsukihitei |
 | Fufu Nara | Nara, Nara | Kansai | B | 7.7 | 4 | 4 | 4.5 | 4 | 4 |  | Yes | 4.68 | fufu-nara |
-| NEOLD Private House | Yoshino, Nara | Kansai | B | 7.7 | 4 | 3 | 4 | 3.5 | 4.5 |  |  |  | neold-private-house |
-| Auberge Yusura | Ise area, Mie |  | B | 7.6 | 3.5 | 4 | 4.5 | 3 | 4 | 5 | Yes | 4.81 | auberge-yusura |
+| NEOLD Private House | Yoshino, Nara | Kansai | B | 7.7 | 4 | 3 | 4 | 3.5 | 4.5 |  | No |  | neold-private-house |
+| Auberge Yusura | Ise area, Mie | Kansai | B | 7.6 | 3.5 | 4 | 4.5 | 3 | 4 | 5 | Yes | 4.81 | auberge-yusura |
 | Yunotani Senkei | Totsukawa, Yoshino, Nara | Kansai | B | 7.6 | 3.5 | 4.5 | 4 | 4 | 3.5 | 9 | No (private open-air available) |  | yunotani-senkei |
 | Kumano Bettei Nakanoshima | Katsuura, Wakayama | Kansai | B | 7.5 | 4 | 4.5 | 4.5 | 3 | 4 | 44 | Top room (Kihinshitsu) only |  | kumano-bettei-nakanoshima |
 | Ekoin | Koyasan, Wakayama | Kansai | C | 6.5 | 3 | 1.5 | 4 | 4 | 4 |  | No |  | ekoin |
-| Shiojitei | Toba, Mie |  | — | unscored | 3.5 |  |  |  | 4 |  | No |  | shiojitei |
+| Shiojitei | Toba, Mie | Kansai | — | unscored | 3.5 |  |  |  | 4 |  | No |  | shiojitei |
 | Sosuikyo | Yunoyama Onsen, Mie | Kansai | — | unscored |  |  |  |  |  |  |  | 4.67 | sosuikyo |
 | The Hiramatsu Kashikojima | Ise-Shima (Ago Bay), Mie | Kansai | — | unscored |  |  |  |  |  |  |  | 4.77 | the-hiramatsu-kashikojima |

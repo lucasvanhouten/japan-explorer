@@ -12,9 +12,9 @@
    "https://ryokancatalog.com/img/asaba-2-3e4faaca.jpg"
   ],
   "tayuta": [
-   "https://ryokancatalog.com/img/tayuta-0-6ece3525.jpg",
-   "https://ryokancatalog.com/img/tayuta-1-ff4ec604.jpg",
-   "https://ryokancatalog.com/img/tayuta-2-63ae295b.jpg"
+   "https://ryokancatalog.com/img/tayuta-0-4b9ba63b.jpg",
+   "https://ryokancatalog.com/img/tayuta-1-d6dbdc5c.jpg",
+   "https://ryokancatalog.com/img/tayuta-2-7117cdf0.jpg"
   ],
   "takefue": [
    "https://ryokancatalog.com/img/takefue-0-144f0096.jpg",
@@ -111,11 +111,6 @@
    "https://ryokancatalog.com/img/migiwatei-1-c2947c98.jpg",
    "https://ryokancatalog.com/img/migiwatei-2-5ad515e1.jpg"
   ],
-  "bouyourou": [
-   "https://ryokancatalog.com/img/bouyourou-0-ff4ea05b.jpg",
-   "https://ryokancatalog.com/img/bouyourou-1-457191d2.jpg",
-   "https://ryokancatalog.com/img/bouyourou-2-22da45e9.jpg"
-  ],
   "kansuiro": [
    "https://ryokancatalog.com/img/nc_kansuiro-0-85c85a14.jpg",
    "https://ryokancatalog.com/img/nc_kansuiro-1-c1b31e7f.jpg",
@@ -130,6 +125,11 @@
    "https://ryokancatalog.com/img/beniya-0-c80c3b5e.jpg",
    "https://ryokancatalog.com/img/beniya-1-566b63dc.jpg",
    "https://ryokancatalog.com/img/beniya-2-8af3eedc.jpg"
+  ],
+  "bouyourou": [
+   "https://ryokancatalog.com/img/bouyourou-0-ff4ea05b.jpg",
+   "https://ryokancatalog.com/img/bouyourou-1-457191d2.jpg",
+   "https://ryokancatalog.com/img/bouyourou-2-22da45e9.jpg"
   ],
   "enowa-yufuin": [
    "https://ryokancatalog.com/img/enowa-0-7823457e.jpg",
@@ -167,9 +167,9 @@
    "https://ryokancatalog.com/img/ikikairi-2-556d1aa2.jpg"
   ],
   "iwanoyu": [
-   "https://ryokancatalog.com/img/iwanoyu-0-8ab4c704.jpg",
-   "https://ryokancatalog.com/img/iwanoyu-1-9c1fdc11.jpg",
-   "https://ryokancatalog.com/img/iwanoyu-2-3efe0fd1.jpg"
+   "https://ryokancatalog.com/img/iwanoyu-0-f64f5a95.jpg",
+   "https://ryokancatalog.com/img/iwanoyu-1-db00d769.jpg",
+   "https://ryokancatalog.com/img/iwanoyu-2-69be0db9.jpg"
   ],
   "kohanyu": [
    "https://ryokancatalog.com/img/kohanyu-0-c5a9343c.jpg",
@@ -349,7 +349,7 @@
   "fufu-nara": [
    "https://ryokancatalog.com/img/fufunara-0-89f9f648.jpg",
    "https://ryokancatalog.com/img/fufunara-1-0f358dac.jpg",
-   "https://ryokancatalog.com/img/fufunara-2-9dcd62f0.jpg"
+   "https://ryokancatalog.com/img/fufunara-3-ae46da6d.jpg"
   ],
   "fujiiso": [
    "https://ryokancatalog.com/img/fujiiso-0-ff2ab9ad.jpg",
@@ -461,6 +461,11 @@
    "https://ryokancatalog.com/img/nc_tokachigawaonsensanyoan-1-1ab8a720.jpg",
    "https://ryokancatalog.com/img/nc_tokachigawaonsensanyoan-2-7e52ee73.jpg"
   ],
+  "tsuruko": [
+   "https://ryokancatalog.com/img/tsuruko-0-3de185ae.jpg",
+   "https://ryokancatalog.com/img/tsuruko-1-e94e7088.jpg",
+   "https://ryokancatalog.com/img/tsuruko-2-4679ba12.jpg"
+  ],
   "amane-resort-gahama": [
    "https://ryokancatalog.com/img/nc_amaneresortgahama-0-95b0579c.jpg",
    "https://ryokancatalog.com/img/nc_amaneresortgahama-1-a19b553d.jpg",
@@ -491,6 +496,11 @@
    "https://ryokancatalog.com/img/nc_takinoya-1-f1e6d855.jpg",
    "https://ryokancatalog.com/img/nc_takinoya-2-433605c2.jpg"
   ],
+  "bourou-noguchi-toya": [
+   "https://ryokancatalog.com/img/nc_bourounoguchitoya-0-3eb72797.jpg",
+   "https://ryokancatalog.com/img/nc_bourounoguchitoya-1-9199b65e.jpg",
+   "https://ryokancatalog.com/img/nc_bourounoguchitoya-2-014a0371.jpg"
+  ],
   "goto-retreat-ray": [
    "https://ryokancatalog.com/img/nc_gotoretreatray-0-d3b51c81.jpg",
    "https://ryokancatalog.com/img/nc_gotoretreatray-1-e2d7552e.jpg",
@@ -503,6 +513,11 @@
   ],
   "tawaraya": [
    "https://ryokancatalog.com/img/nc_tawaraya-0-5bb93a37.jpg"
+  ],
+  "gekkoju-yufuin": [
+   "https://ryokancatalog.com/img/gekkojuyufuin-0-5c4746e5.jpg",
+   "https://ryokancatalog.com/img/gekkojuyufuin-1-0ac8981d.jpg",
+   "https://ryokancatalog.com/img/gekkojuyufuin-2-76a125ed.jpg"
   ],
   "ryotei-kuki": [
    "https://ryokancatalog.com/img/nc_ryoteikuki-0-7b16c50e.jpg",
@@ -584,6 +599,11 @@
    "https://ryokancatalog.com/img/nc_kapporyokanwakamatsu-1-97caa550.jpg",
    "https://ryokancatalog.com/img/nc_kapporyokanwakamatsu-2-a8234e3c.jpg"
   ],
+  "ryokusone": [
+   "https://ryokancatalog.com/img/nc_ryokusone-0-72c7928e.jpg",
+   "https://ryokancatalog.com/img/nc_ryokusone-1-5e12d234.jpg",
+   "https://ryokancatalog.com/img/nc_ryokusone-2-2a2e16ce.jpg"
+  ],
   "tsuruga-besso-ao-no-za": [
    "https://ryokancatalog.com/img/nc_tsurugabessoaonoza-0-d3da72cb.jpg",
    "https://ryokancatalog.com/img/nc_tsurugabessoaonoza-1-5616124d.jpg",
@@ -593,6 +613,11 @@
    "https://ryokancatalog.com/img/nc_yamamizukibettei-0-f2bba0e5.jpg",
    "https://ryokancatalog.com/img/nc_yamamizukibettei-1-3d56c16c.jpg",
    "https://ryokancatalog.com/img/nc_yamamizukibettei-2-f6d3f18e.jpg"
+  ],
+  "ekoin": [
+   "https://ryokancatalog.com/img/nc_ekoin-0-486d4274.jpg",
+   "https://ryokancatalog.com/img/nc_ekoin-1-a1365a72.jpg",
+   "https://ryokancatalog.com/img/nc_ekoin-2-55b78035.jpg"
   ],
   "honjin-hiranoya-kachoan": [
    "https://ryokancatalog.com/img/nc_honjinhiranoyakachoan-0-2b746bec.jpg",
@@ -628,6 +653,11 @@
    "https://ryokancatalog.com/img/sekitei-0-f08d5d01.jpg",
    "https://ryokancatalog.com/img/sekitei-1-83efc5db.jpg",
    "https://ryokancatalog.com/img/sekitei-2-e7010515.jpg"
+  ],
+  "shoraiso": [
+   "https://ryokancatalog.com/img/shoraiso-0-53b85c98.jpg",
+   "https://ryokancatalog.com/img/shoraiso-1-c37e1aaa.jpg",
+   "https://ryokancatalog.com/img/shoraiso-2-462aa2ad.jpg"
   ],
   "teisui": [
    "https://ryokancatalog.com/img/nc_teisui-0-52783c65.jpg",
@@ -714,10 +744,20 @@
    "https://ryokancatalog.com/img/nc_okutsuso-1-809e37de.jpg",
    "https://ryokancatalog.com/img/nc_okutsuso-2-fe990797.jpg"
   ],
+  "hoshino-resorts-kai-tsugaru": [
+   "https://ryokancatalog.com/img/nc_hoshinoresortskaitsugaru-0-4ac2077b.jpg",
+   "https://ryokancatalog.com/img/nc_hoshinoresortskaitsugaru-1-eea989b1.jpg",
+   "https://ryokancatalog.com/img/nc_hoshinoresortskaitsugaru-2-cc0b215d.jpg"
+  ],
   "satoyama-no-auberge-maki-no-oto": [
    "https://ryokancatalog.com/img/nc_satoyamanoaubergemakinooto-0-ec578338.jpg",
    "https://ryokancatalog.com/img/nc_satoyamanoaubergemakinooto-1-eaf0c245.jpg",
    "https://ryokancatalog.com/img/nc_satoyamanoaubergemakinooto-2-d4307b4b.jpg"
+  ],
+  "uoshizu": [
+   "https://ryokancatalog.com/img/nc_uoshizu-0-9dba9fa9.jpg",
+   "https://ryokancatalog.com/img/nc_uoshizu-1-2a911a23.jpg",
+   "https://ryokancatalog.com/img/nc_uoshizu-2-4871ec08.jpg"
   ],
   "gora-karaku": [
    "https://ryokancatalog.com/img/nc_gorakaraku-0-de3b8092.jpg",
@@ -797,7 +837,7 @@
   "guntu": [
    "https://ryokancatalog.com/img/guntu-0-1a6d4eb5.jpg",
    "https://ryokancatalog.com/img/guntu-1-c419c1c6.jpg",
-   "https://ryokancatalog.com/img/guntu-2-9f564f10.jpg"
+   "https://ryokancatalog.com/img/guntu-2-14c540e6.jpg"
   ],
   "hakone-retreat-fore-villa-1-f": [
    "https://ryokancatalog.com/img/hakoneretreat-0-f07a42dd.jpg",
@@ -914,11 +954,6 @@
    "https://ryokancatalog.com/img/nc_shiojitei-1-e34f426c.jpg",
    "https://ryokancatalog.com/img/nc_shiojitei-2-d30dc341.jpg"
   ],
-  "shoraiso": [
-   "https://ryokancatalog.com/img/shoraiso-0-53b85c98.jpg",
-   "https://ryokancatalog.com/img/shoraiso-1-c37e1aaa.jpg",
-   "https://ryokancatalog.com/img/shoraiso-2-462aa2ad.jpg"
-  ],
   "sosuikyo": [
    "https://ryokancatalog.com/img/sosuikyo-0-f48f96db.jpg",
    "https://ryokancatalog.com/img/sosuikyo-1-0057fabe.jpg",
@@ -953,11 +988,6 @@
    "https://ryokancatalog.com/img/myojinkan-0-ceff003c.jpg",
    "https://ryokancatalog.com/img/myojinkan-1-de280023.jpg",
    "https://ryokancatalog.com/img/myojinkan-2-4a9ae818.jpg"
-  ],
-  "tsuruko": [
-   "https://ryokancatalog.com/img/tsuruko-0-3de185ae.jpg",
-   "https://ryokancatalog.com/img/tsuruko-1-e94e7088.jpg",
-   "https://ryokancatalog.com/img/tsuruko-2-4679ba12.jpg"
   ],
   "ubuya": [
    "https://ryokancatalog.com/img/ubuya-0-180f5297.jpg",

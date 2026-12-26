@@ -1,20 +1,15 @@
-# Where to eat — Kobe
+# Where to eat: Kobe
 
-*Japan Trip Kit · the **Kobe** section of `guides/dining.md`, lifted whole so you can read one city instead of the whole guide (half a megabyte). 2 venues. How to read the rows, what the marks mean and how the guide was built are in `guides/dining.md`; the city index is `guides/dining/index.md`.*
+*What the marks, scores and booking colours mean: [how to read it](index.md#how-to-read-it).*
 
----
+## Modern Japanese & creative kappo
 
-## Kobe
-*(strong incidental picks if Kobe is on your route — yokoyama + erre are the on-vibe pair)*
+| Place | Area | What it is | Awards | Tabelog | Book | Per head | Hours | Links |
+|---|---|---|---|---|---|---|---|---|
+| **yokoyama / ヨコヤマ** ⭐ | Motomachi/Kencho-mae | Omakase counter crossing modern French and Chinese with Kansai produce. | — | 3.83 (91) | 🟢 [TableCheck](https://www.tablecheck.com/en/yokoyama) · phone 078-331-6698 | lunch ¥12–13k · dinner ¥15k | ~12:00–14:00, 18:30–21:00 | [map](https://www.google.com/maps?cid=13868796559703916088) · [Tabelog](https://tabelog.com/hyogo/A2801/A280102/28062434/) |
 
-### Modern Japanese & creative kappo
-| Venue | Area | Genre / why | Tabelog | Book | ¥ | Links |
-|---|---|---|---|---|---|---|
-| **yokoyama / ヨコヤマ** ⭐ | Motomachi/Kencho-mae | イノベーティブ, no-genre fusion (modern French × Chinese), omakase counter, Kansai produce | 3.83 (91) | 🟢 **[TableCheck](https://www.tablecheck.com/en/yokoyama)** / phone (online!) | lunch 12–13k / din 15k | [TL](https://tabelog.com/hyogo/A2801/A280102/28062434/) · [Map](https://www.google.com/maps?cid=13868796559703916088) |
+## French, Italian & other Western
 
-### Bistro · Italian · French · Western
-| Venue | Area | Genre / why | Tabelog | Book | ¥ | Links |
-|---|---|---|---|---|---|---|
-| **erre / エッレ** ⭐ | Kitano, Sannomiya | イノベーティブ・イタリアン・創作; **wood-fire** cooking, "respect the roots", fire/water/soil/air theme · 創作・イノベ百名店2025 | 3.72 (158) | 🟡 online (phone unreliable) | 10–20k | [TL](https://tabelog.com/hyogo/A2801/A280101/28050489/) · [Map](https://www.google.com/maps?cid=11250032383246772702) |
-
-Other Kobe 居酒屋WEST百名店 / イノベ: 食堂きふね (Ashiya), 季節一品料理 藤原 (Sannomiya), Fusible, カセント, アカリ — mostly more formal.
+| Place | Area | What it is | Awards | Tabelog | Book | Per head | Hours | Links |
+|---|---|---|---|---|---|---|---|---|
+| **erre / エッレ** ⭐ | Kitano, Sannomiya | Creative Italian cooked over a wood fire. | Tabelog Top 100 | 3.72 (158) | 🟡 phone | ¥10–20k | ~12:00–14:30, 18:00–23:00; closed Tue | [map](https://www.google.com/maps?cid=11250032383246772702) · [Tabelog](https://tabelog.com/hyogo/A2801/A280101/28050489/) |
