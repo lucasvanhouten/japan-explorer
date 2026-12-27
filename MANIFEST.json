@@ -1464,7 +1464,7 @@
   "trip-kit/kit-src/kit/07-optional-depth.md": "50a5418c7198f91dc7836e64e4bd108cba186e4ae84fdff2681b2b22a9eeea87",
   "trip-kit/kit-src/kit/08-appendix.md": "a652a29be78131b526f1ae4a940ceec48e31293a59394a72de158a2f7fc43735",
   "trip-kit/kit-src/companions/LICENSE": "4c7c3a41c5b8c08409879cc6d17e068ec0d36b61c2ca1ab56ae9cc1816686c41",
-  "trip-kit/kit-src/companions/README.md": "33660e1b3c981fb8d40a30686709be1e11f44096d53045321c7f269aeec3aaef",
+  "trip-kit/kit-src/companions/README.md": "4de54a36484b8fd9410b9d03083adf396fced740fd43b4e9654bb0546d51616a",
   "trip-kit/kit-src/companions/design-language.md": "6911339b89f190ac179e6494a6f890819d962f5feaa9149388163da36e99cad5",
   "trip-kit/kit-src/companions/design-principles.md": "110b6dbb6afe97e7597ad5658b6f1a09946ad471d1de1ea5d94ca9be35602835",
   "trip-kit/kit-src/companions/if-something-breaks.md": "5dfb8069ee0197b9e79b8280a7499258f267e61dc0ebcd572b143eecd99bea23",
@@ -1504,8 +1504,8 @@
    "bytes": 3495
   },
   "README.md": {
-   "sha256": "ad2bf4c66c66fcbbbec134a4c790c498e420b51fda8434997e93256786bcff88",
-   "bytes": 4285
+   "sha256": "e5619f83866ac669bd01b590b8400b23d1c4b1a48dfa75cb58bbed0e80d3a104",
+   "bytes": 4871
   },
   "START-HERE.md": {
    "sha256": "1dfc4b603c1cbb1689bf1b05bfb64752d6ae39d3b9645bb6f4cde8a31970bc94",
@@ -1943,25 +1943,37 @@
    "sha256": "5696bceeb3f793865ac3d2a1b7ce471013b6a42dc6a112bcd0dfaf930434e2f9",
    "bytes": 5967
   },
-  "images/route-explorer-dark.png": {
-   "sha256": "93004e5ef0f0471df0ae1d7d06fc9ac6ba7bf997ef39237433da55902a22f467",
-   "bytes": 82172
+  "images/route-explorer-dark.jpg": {
+   "sha256": "233c2e1957eaf36c7b93cab26f23d6ee514317eeec30b319ad50098fefc0ede8",
+   "bytes": 264966
   },
-  "images/route-explorer.png": {
-   "sha256": "74f6ef221eacdd49b33d2987b24ac1641137eb4c7610fe141c60bc331c563c19",
-   "bytes": 82753
+  "images/route-explorer-phone-dark.jpg": {
+   "sha256": "e58a6a44d67f78084b0d2ef9a289c5eaba637dda52a1d9f491b344d928c339fa",
+   "bytes": 253293
   },
-  "images/route-map.png": {
-   "sha256": "0083722520868b1992cd55915de456d9ce09b17078fd4b130385309290f8fd43",
-   "bytes": 66563
+  "images/route-explorer-phone.jpg": {
+   "sha256": "966e564ff0c51b8d958d3b5564b0add4c467f99bdddee275965dea92c282e618",
+   "bytes": 265729
+  },
+  "images/route-explorer.jpg": {
+   "sha256": "014d138ed8556ba4846b899b39e99d175474cc92c2f486028c51f8fd3d923d35",
+   "bytes": 276952
   },
   "images/trip-page-dark.jpg": {
-   "sha256": "ac1d672c846966be01cb16cb45f9858151c61055652af166edcd8e1719c62a64",
-   "bytes": 256682
+   "sha256": "b7598b10286b45dae12fc9e8f95982ef82f6b3900e193e7795c380ab9f9837d6",
+   "bytes": 408181
+  },
+  "images/trip-page-phone-dark.jpg": {
+   "sha256": "c74d32f97e67f18d2e7c92a2450e8d754fab7ff43c880ef44467d963aa664d8a",
+   "bytes": 452605
+  },
+  "images/trip-page-phone.jpg": {
+   "sha256": "8194d16f473d17c68b335d2402ae09c2879eb505831002e929f0b778dacb62c4",
+   "bytes": 468995
   },
   "images/trip-page.jpg": {
-   "sha256": "bf18bbea8a0b8572da56b7426c3e01d3e0c1d7fa885c3eab8c3c3aa8f2ccab81",
-   "bytes": 261205
+   "sha256": "492919e8968a2dbab1f50fad46961ca8e3d537ed31938988109d405ae1979f4f",
+   "bytes": 415523
   },
   "stages/2-orientation.md": {
    "sha256": "75bf0b1367f268282fd8a227b333b0abc01e88cf01d29b6da4faf847c5345ae2",
