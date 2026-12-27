@@ -36,6 +36,8 @@ Only after the plan exists. **Don't deliver all of it unasked.**
 
 **When the plan is settled, offer it for their phone.** Copy `node builder/places.js save --example` into a file, fill it in, and `save` that file: a map, a calendar and an offline page with Japanese addresses. Publish the page first: it works on any phone. The map and calendar files import on a computer. Fix whatever it lists under `Check:` first.
 
+**Then make them Out and about,** from the same file (or only this, if it is all they asked for): `node builder/out-and-about.js my-trip.json --out phone`. It gives a page for the street, with what is open near them, a walking map and their days, and an iPhone Home Screen widget with the nearest open places. Follow `guides/out-and-about.md` to check both and put them on the phone.
+
 **Without Node.js, start at `guides/dining/index.md` and open one city at a time**; Tokyo and Fukuoka are split again by kind of food. **Never open `guides/dining.md` whole** — it is the same text in one very long file.
 
 Say that what follows is a small subset chosen against their answers, and that they can **ask for more in any category, neighbourhood or price at any time.**

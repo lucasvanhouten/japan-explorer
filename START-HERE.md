@@ -2,7 +2,7 @@
 
 *The whole brief in one file: how to run the conversation, the two opening stages, and where the rest of the kit lives. Read it once, then start talking to them.*
 
-*Kit built 2026-12-26; a newer one may be at https://github.com/lucasvanhouten/japan-explorer.*
+*Kit built 2026-12-27; a newer one may be at https://github.com/lucasvanhouten/japan-explorer.*
 
 ## How to run this
 
@@ -164,7 +164,8 @@ Optional depth, all from the **`japan-explorer`** repository on GitHub (clone it
 | `catalog/catalog.md` | The whole inn catalogue as one table, with scores and links — `catalog/by-region/<region>.md` is the same table for one region |
 | `builder/trip-page.js` | Draws the finished plan as a page; options in `guides/visualizing-the-trip.md` |
 | `guides/shops-and-arcades.md` | Shops, galleries and arcades by city and kind |
-| `builder/check.js` | Tests this copy; `guides/if-something-breaks.md` says how to repair it |
+| `builder/out-and-about.js` | Street page, widget: `guides/out-and-about.md` |
+| `builder/check.js` | Self-test; `guides/if-something-breaks.md` |
 | `builder/route.js` | The route figures, in the full kit: `spines` is the menu, `spine <id>` walks one, `plan` prices any stop string, `stays <place>` prints a stop's shortlist |
 | `guides/route-explorer.html` | The nine routes as a clickable page; hands back a stop string for `plan`. |
 | `examples/sample-plan.md` | A finished plan, so they can see the shape of the output |

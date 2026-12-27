@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title>
+<!-- Made by builder/out-and-about.js, which puts the trip into DATA. One file, nothing loaded from anywhere.
+     Icons: Phosphor (MIT). Streets: OpenStreetMap contributors (ODbL). -->
+<style>
+:root{--page:#fff;--band:#5b1a2b;--panel:#f3f4f6;--rule:#e1e4e8;--edge:#c4c9d0;--ink:#14181f;--body:#2c323b;--soft:#4d535e;--red:#8f2a45;
+ --open:#1c7a3e;--soon:#e2a400;--soont:#7d5600;--shut:#8a909b;--on:#fff;--land:#f3f4f6;--street:#fff;--road:#d5d9df;--rail:#b9bec7;--wet:#cfd6dc;--park:#dbe8dc;--lit:#fbf1f3;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--page:#15161a;--band:#3d101c;--panel:#24262c;--rule:#2f323a;--edge:#4b505a;--ink:#f0f0f2;--body:#d6d8dd;--soft:#b3b7c0;--red:#e08aa0;
+ --open:#6fcf8d;--soon:#f0bd45;--soont:#f0bd45;--shut:#8a909b;--on:#15161a;--land:#1d1f24;--street:#2c2f36;--road:#434751;--rail:#565b66;--wet:#10131a;--park:#22302a;--lit:#2a1a20}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{--side:16px;margin:0;background:var(--page);color:var(--body);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit;border-radius:2px}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}h1,h2,h3,p{margin:0}h1,h2,h3{color:var(--ink);line-height:1.2}
+svg{display:block;fill:currentColor}
+header{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;padding:env(safe-area-inset-top) var(--side) 0}
+#spot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;width:100%;min-height:60px;padding:8px 0}
+#spot b{display:block;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#spot span{display:block;font-size:14px;color:#ffffffd9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spot b.two{font-size:17px;white-space:normal}#spot u{font-size:15px;text-underline-offset:3px}
+#kinds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:8px var(--side);border-bottom:1px solid var(--rule);background:var(--page)}
+#kinds button{display:grid;justify-items:center;gap:3px;padding:6px 0 5px;font-size:14px;line-height:1.2;color:var(--soft);min-height:52px}
+#kinds svg{width:22px;height:22px}#kinds [aria-pressed=true]{background:var(--ink);color:var(--page);font-weight:700}
+main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.view{display:none}[data-view=list] #list,[data-view=map] #mapv,[data-view=days] #days{display:block}[data-view=days] #kinds{display:none}
+/* the list: a walking line, the minutes on its left, the nearest open place lit */
+.row{position:relative;display:grid;grid-template-columns:48px 30px minmax(0,1fr);width:100%;padding:11px var(--side) 11px 0}
+.row::before{content:"";position:absolute;left:61px;top:0;bottom:0;width:4px;background:var(--rule)}.row.first::before{top:22px}.row.last::before{bottom:calc(100% - 22px)}
+.min{text-align:right;padding-right:8px;color:var(--ink);font-size:22px;font-weight:700;line-height:26px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.min small{display:block;font-size:13px;font-weight:400;letter-spacing:0;line-height:1.1;color:var(--soft)}
+.min.long{font-size:18px}.dot{position:relative;width:26px;height:26px;border-radius:50%;margin-left:2px;display:grid;place-items:center;border:2px solid var(--open);background:var(--open);color:var(--on);box-shadow:0 0 0 3px var(--page)}.dot svg{width:15px;height:15px}
+.dot.usual{background:var(--page);color:var(--open)}.dot.soon{background:var(--soon);border-color:var(--soon);color:#14181f}.dot.opens{background:var(--page);border-color:var(--soon);color:var(--soont)}.dot.shut{background:var(--page);border-color:var(--shut);color:var(--shut)}.dot.unknown{background:var(--page);border:2px dashed var(--shut);color:var(--shut)}
+.txt{padding-left:12px}.txt h3{font-size:17px;line-height:26px}.txt h3 svg{display:inline-block;width:15px;height:15px;vertical-align:-1px;margin-left:6px;color:var(--red)}.txt p{font-size:15px;line-height:1.35}
+.st{font-size:15px;font-weight:700;margin-top:2px!important}.st.open,.st.usual{color:var(--open)}.st.soon,.st.opens{color:var(--soont)}.st.shut,.st.unknown{color:var(--soft);font-weight:400}.row .txt>.st{display:flex;flex-wrap:wrap;column-gap:12px}.st i{font-style:normal;font-weight:400;color:var(--soft)}.st i.tab{color:var(--red);font-weight:700}
+.keep{white-space:nowrap}.row.shutrow h3,.row.shutrow .min{color:var(--soft)}
+.row.lit{padding-top:16px;padding-bottom:16px}.row.lit.first::before{top:40px}.lit .min,.lit .dot{margin-top:9px}.lit .txt{margin-left:12px;padding:0;background:var(--lit);border:1px solid var(--red)}.lit .txt .head{display:block;background:var(--band);color:#fff;padding:9px 12px}.lit h3{color:#fff;font-size:20px;line-height:26px}.lit h3 svg{color:#fff}
+.lit .also{color:var(--soft);margin-top:3px}.lit .in{display:block;padding:10px 12px 0}.lit .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;padding:0 12px}.lit .foot .st{margin:0!important;padding:8px 0}.lit .head,.lit .in{width:100%;border-radius:0}.lit a{flex:none;display:flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;white-space:nowrap;text-underline-offset:3px}
+.grp{font-size:17px;padding:20px var(--side) 6px 90px}
+.none{padding:28px var(--side);color:var(--soft)}.none b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.more{display:block;margin:10px var(--side) 18px 90px;border:1px solid var(--edge);min-height:44px;padding:0 16px;color:var(--ink);font-size:15px}
+.find{padding:10px var(--side) 4px}.find input,.ask input,.ask select{width:100%;min-height:44px;border:1px solid var(--edge);background:var(--page);color:var(--ink);padding:0 12px;font-size:16px;-webkit-appearance:none;appearance:none}input::placeholder{color:var(--soft);opacity:1}input::-webkit-search-cancel-button{filter:grayscale(1)}
+/* the map */
+#mapv{position:relative}canvas{display:block;width:100%;height:calc(100dvh - var(--top,136px) - 58px - env(safe-area-inset-bottom));background:var(--land);touch-action:none;cursor:grab}
+.zoom{position:absolute;right:var(--side);top:12px;display:grid;border:1px solid var(--edge);background:var(--page)}.zoom button{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}.zoom button+button{border-top:1px solid var(--rule)}.zoom svg{width:20px;height:20px}
+.key{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:2px 12px;padding:7px var(--side);background:var(--page);border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}.key span{display:flex;align-items:center;gap:5px;white-space:nowrap}.key .dot{width:12px;height:12px;border-width:3px;flex:none;margin:0;box-shadow:none}
+.card{position:absolute;left:0;right:0;bottom:0;background:var(--page);border-top:2px solid var(--ink)}.card .row{padding:14px var(--side) 14px 0}.card .row::before{display:none}.card .x{position:absolute;right:6px;top:6px}.card .x{z-index:2;color:#fff;right:var(--side);top:16px}.card .head{padding-right:46px}.card .x.dark{color:var(--ink);right:6px;top:12px}.card .here{padding:14px 60px 14px var(--side)}
+.x{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);z-index:1}.x svg{width:20px;height:20px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid var(--edge);border-radius:2px;color:var(--ink);text-decoration:none;font-size:16px;text-align:center}.btn.go{background:var(--band);border-color:var(--band);color:#fff;font-weight:700}
+/* the days */
+.day{padding:22px var(--side) 4px}.day h2{font-size:21px}.day h2 small{font-size:16px;font-weight:400;color:var(--soft);margin-left:6px}.day h2 em{font-style:normal;font-size:15px;color:var(--red);margin-left:8px}.day .bed{font-size:15px;color:var(--soft);margin-top:2px}
+.step{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 12px;width:100%;padding:11px 0;border-top:1px solid var(--rule);color:var(--body);text-decoration:none;min-height:44px}.day h2+.step,.bed+.step{margin-top:10px}.step time{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;font-size:16px;line-height:1.35}.step time small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.step b{display:block;color:var(--ink);font-size:16px;line-height:1.35}.step p{font-size:15px;color:var(--soft)}.step .tag{color:var(--red);font-weight:700}
+.day.gone{opacity:.62}.free{border-top:1px solid var(--rule);padding:11px 0;font-size:15px;color:var(--soft);margin-top:10px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--page);border-top:1px solid var(--edge);padding-bottom:env(safe-area-inset-bottom)}
+nav button{min-height:57px;text-align:center;font-size:16px;color:var(--soft);border-top:3px solid transparent}nav [aria-current=true]{color:var(--ink);font-weight:700;border-top-color:var(--red)}
+/* one place, and where and when you start */
+.sheet{position:fixed;inset:0;z-index:20;background:#0009;display:grid;align-items:end;justify-items:center}.sheet>div{position:relative;width:100%;max-width:640px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--page);padding:20px var(--side) calc(20px + env(safe-area-inset-bottom))}
+.sheet .x{position:absolute;right:6px;top:8px}.sheet h2{font-size:24px;padding-right:44px}.sheet .ja{font-size:17px;color:var(--soft);margin-top:3px}.sheet .lead{font-size:17px;line-height:1.45;margin-top:12px}.sheet .mine{margin-top:12px;border-left:4px solid var(--red);padding-left:12px;color:var(--ink)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:16px}.acts .go{grid-column:1/-1}
+dl{display:grid;grid-template-columns:88px minmax(0,1fr);margin:16px 0 0;font-size:15.5px}dt,dd{margin:0;padding:9px 0;border-top:1px solid var(--rule)}dt{color:var(--soft)}dd{color:var(--ink)}dd a{color:var(--ink);text-underline-offset:3px}dd div+div{margin-top:3px}dd .st{margin:0!important}
+.ask h3{font-size:16px;margin:20px 0 8px}.ask h2+h3{margin-top:14px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opts{display:grid;margin-top:8px}.opts button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--rule);color:var(--ink);font-size:16px;padding:6px 0}.opts small{font-size:14px;color:var(--soft);text-align:right;flex:none}.opts button{position:relative}.opts [aria-pressed=true]{font-weight:700}.opts [aria-pressed=true]::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:4px;background:var(--red)}.say{font-size:15px;color:var(--soft);margin-top:8px}
+.ask .btn{width:100%}.ask select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a909b' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+/* a laptop or a tablet: the list and the map side by side */
+@media(min-width:860px){body{--side:20px}[data-view=list] main,[data-view=map] main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:auto 1fr;padding:0}#kinds{grid-column:1}[data-view=list] #list,[data-view=map] #list{display:block;grid-column:1;padding-bottom:20px}[data-view=list] #mapv,[data-view=map] #mapv{display:block;grid-column:2;grid-row:1/3;position:sticky;top:var(--head,60px);height:calc(100dvh - var(--head,60px))}canvas{height:100%}
+ #spot{padding-right:190px;grid-template-columns:auto auto;justify-content:start;gap:0 28px}nav{top:0;bottom:auto;left:auto;right:var(--side);height:var(--head,60px);width:180px;grid-template-columns:repeat(2,minmax(0,1fr));background:none;border:0;padding:0;z-index:6}nav button{color:#ffffffd9;min-height:0;border-top:0;border-bottom:4px solid transparent;padding-top:4px}nav [aria-current=true],[data-view=map] nav button[data-to=list]{color:#fff;font-weight:700;border-bottom-color:#fff}nav button[data-to=map]{display:none}nav :focus-visible,header :focus-visible{outline-color:#fff}
+ #mapv{border-left:1px solid var(--rule)}#list .row{grid-template-columns:54px 30px minmax(0,1fr)}#list .row::before{left:67px}.grp{padding-left:96px}.more{margin-left:96px}.sheet{align-items:center}.sheet>div{padding:24px}#days{max-width:720px;margin:0 auto}}
+@media(max-width:350px){#kinds button{font-size:13px}.txt p,.st{font-size:14.5px}}
+@media(prefers-reduced-motion:no-preference){.sheet>div{animation:up .16s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.4}}}
+</style>
+</head>
+<body data-view="list">
+<header><button id="spot" aria-haspopup="dialog"></button></header>
+<main>
+ <div id="kinds" role="group" aria-label="Kind of place"></div>
+ <section class="view" id="list" aria-label="Places near you"></section>
+ <section class="view" id="mapv" aria-label="Map"><canvas id="map" role="img" aria-label="Street map of the places. The list holds the same places."></canvas><div class="zoom"><button id="zin" aria-label="Zoom in"></button><button id="zout" aria-label="Zoom out"></button><button id="zme" aria-label="Back to where you start"></button></div><div id="under"></div></section>
+ <section class="view" id="days" aria-label="Days"></section>
+</main>
+<nav><button data-to="list">List</button><button data-to="map">Map</button><button data-to="days">Days</button></nav>
+<div id="over"></div>
+<script>
+"use strict";
+const T = /*DATA*/null;
+const $ = (s) => document.querySelector(s), esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const I = { all: "M128,24A104,104,0,1,0,232,128,104.13,104.13,0,0,0,128,24Zm51.58,57.78-32,64a4.08,4.08,0,0,1-1.79,1.79l-64,32A4,4,0,0,1,80,180a4.05,4.05,0,0,1-2.83-1.17,4,4,0,0,1-.75-4.62l32-64a4.08,4.08,0,0,1,1.79-1.79l64-32a4,4,0,0,1,5.37,5.37Z",
+ f: "M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z",
+ c: "M208,80H32a8,8,0,0,0-8,8v48a96.3,96.3,0,0,0,32.54,72H32a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16H183.46a96.59,96.59,0,0,0,27-40.09A40,40,0,0,0,248,128v-8A40,40,0,0,0,208,80Zm24,48a24,24,0,0,1-17.2,23,95.78,95.78,0,0,0,1.2-15V97.38A24,24,0,0,1,232,120ZM112,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm32,0V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0ZM80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Z",
+ b: "M237.66,45.66A8,8,0,0,0,232,32H24a8,8,0,0,0-5.66,13.66L120,147.31V208H88a8,8,0,0,0,0,16h80a8,8,0,0,0,0-16H136V147.31Zm-25,2.34-16,16H59.31l-16-16Z",
+ s: "M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z",
+ star: "M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z",
+ o: "M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0-48a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Z",
+ x: "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z",
+ plus: "M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z", minus: "M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z",
+ aim: "M232,120h-8.34A96.14,96.14,0,0,0,136,32.34V24a8,8,0,0,0-16,0v8.34A96.14,96.14,0,0,0,32.34,120H24a8,8,0,0,0,0,16h8.34A96.14,96.14,0,0,0,120,223.66V232a8,8,0,0,0,16,0v-8.34A96.14,96.14,0,0,0,223.66,136H232a8,8,0,0,0,0-16Zm-104,88a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,208Zm40-80a40,40,0,1,1-40-40A40,40,0,0,1,168,128Z" };
+const icon = (k) => `<svg viewBox="0 0 256 256" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const KINDS = [["all", "All", "places"], ["f", "Food", "places to eat"], ["c", "Coffee", "coffee and tea shops"], ["b", "Bars", "bars"], ["s", "Shops", "shops"], ["star", "Saved", "saved places"]];
+
+/* ── what is kept on this phone: stars and the last starting point. A page shown inside a chat may not be allowed to keep anything ── */
+const box = "out-and-about:" + T.trip, kept = (() => { try { return JSON.parse(localStorage.getItem(box)) || {}; } catch (e) { return {}; } })(), stars = kept.stars || {};
+const keep = () => { try { localStorage.setItem(box, JSON.stringify({ stars })); } catch (e) { /* not here */ } };
+const saved = (p) => (p.i in stars ? stars[p.i] : !!p.s);
+
+/* ── time, always Japan's ── */
+const DAY = 86400000, WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const iso = (ms) => new Date(ms).toISOString().slice(0, 10), utc = (d) => Date.parse(d + "T00:00:00Z"), plus = (d, n) => iso(utc(d) + n * DAY), wd = (d) => (new Date(utc(d)).getUTCDay() + 6) % 7, pretty = (d) => `${WD[wd(d)]} ${new Date(utc(d)).getUTCDate()} ${MO[new Date(utc(d)).getUTCMonth()]}`;
+const mins = (t) => { const [h, m] = t.split(":"); return h * 60 + +m; }, H12 = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hour12 === true,
+  clock = (m) => { const h = Math.floor(m / 60) % 24, q = String(m % 60).padStart(2, "0"); return H12 ? `${h % 12 || 12}${m % 60 ? ":" + q : ""} ${h < 12 ? "AM" : "PM"}` : `${String(h).padStart(2, "0")}:${q}`; };
+const end = (m) => (m % 1440 === 0 ? "midnight" : clock(m));
+const jst = () => { const n = Date.now() + 9 * 3600000; return { d: iso(n), m: Math.floor((n % DAY) / 60000) }; };
+const during = () => { const n = jst(); return n.d >= T.start && n.d <= T.end; };
+/* during the trip the clock runs; before it the page opens on the first evening */
+const st = { view: "list", kind: "all", pick: null, live: null, from: null, find: "", showing: 25, when: null };
+const when = () => st.when || (during() ? jst() : { d: T.start, m: 1080 });
+/* until 11 in the morning you are still where you slept */
+const stayOn = (d) => T.stays.find((s) => s.from <= d && s.to > d) || (d >= T.end ? T.stays[T.stays.length - 1] : T.stays.filter((s) => s.from <= d).pop() || T.stays[0]);
+const from = () => { const h = st.live && !st.when ? st.live : st.from; if (h) return h; const w = when(), s = stayOn(w.m < 660 ? plus(w.d, -1) : w.d); return { n: s.n, y: s.y, x: s.x, hotel: true }; };
+
+/* ── open or not. A week is Monday first; "17:30-26:00" and "17:30-02:00" both run past midnight ── */
+const spans = (t) => (t ? t.split(" ").map((s) => { const [a, b] = s.split("-").map(mins); return [a, b <= a ? b + 1440 : b]; }) : []);
+const hoursOn = (p, d) => (!p.o ? null : (p.off || []).includes(d) ? [] : spans(p.o[wd(d)]));
+/* t: open, usual, soon, opens, shut, unknown; say: the words; end: minutes until it shuts */
+function status(p, w = when()) {
+  const h = hoursOn(p, w.d); if (!h) return { t: "unknown", say: "Check hours" };
+  const sure = !p.u && !T.odd[w.d], us = sure ? "" : "Usually ";
+  const y = plus(w.d, -1), late = (hoursOn(p, y) || []).find(([, b]) => b > 1440 && w.m < b - 1440); let now = late ? [late[0], late[1] - 1440] : h.find(([a, b]) => w.m >= a && w.m < b);
+  /* open past midnight as the next day's first hours */
+  if (now) { const on = now[1] === 1440 && (hoursOn(p, plus(w.d, 1))[0] || [1])[0] === 0 ? hoursOn(p, plus(w.d, 1))[0][1] : 0; if (on && !(now[0] === 0 && on >= 1440)) now = [now[0], 1440 + on]; const left = now[1] - w.m, all = now[0] === 0 && now[1] === 1440; if (left <= 60 && !all) return { t: "soon", say: sure ? `Closes at ${end(now[1])}` : `Usually till ${end(now[1])}`, end: left }; return { t: sure ? "open" : "usual", say: all ? us + (us ? "open all day" : "Open all day") : us ? `Usually till ${end(now[1])}` : `Open till ${end(now[1])}`, end: left }; }
+  const next = h.find(([a]) => a > w.m); if (next) return { t: next[0] - w.m <= 60 ? "opens" : "shut", say: `${sure ? "Opens" : "Usually opens"} at ${clock(next[0])}`, at: next[0] - w.m };
+  for (let i = 1; i < 8; i++) { const d = plus(w.d, i), n = hoursOn(p, d); if (n.length) return { t: "shut", say: i === 1 ? `Closed. Opens tomorrow at ${clock(n[0][0])}` : `Closed. Opens ${WD[wd(d)]} at ${clock(n[0][0])}` }; }
+  return { t: "shut", say: "Closed" };
+}
+const km = (a, b) => Math.hypot((a.y - b.y) * 111.2, (a.x - b.x) * 111.32 * Math.cos((a.y * Math.PI) / 180));
+const walk = (d) => Math.max(1, Math.ceil((d * 1300) / 80 - 0.05));            // streets add about 30%; 80 m a minute
+const far = (d) => (d < 2.5 ? [walk(d), "min"] : [d < 10 ? d.toFixed(1) : Math.round(d), "km"]);
+const plain = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const isLit = (r) => ["open", "usual", "soon", "opens"].includes(r.s.t);
+/* it shuts before you could walk there and get anything */
+const tooLate = (r) => r.s.end != null && r.s.end < Math.min(45, walk(r.d)) + 10;
+/* words people type for things the guide calls something else */
+const ALIKE = ["stationery stationer pens notebook", "ceramics pottery porcelain", "vinyl records", "whisky whiskey", "sweets dessert cake", "vintage second-hand", "souvenir gift", "knife knives", "arcade game", "dumpling gyoza", "noodles noodle ramen soba udon", "beer brewery", "bakery bread"].map((g) => g.split(" "));
+const alike = (w) => [w, ...(w.length > 3 ? ALIKE.filter((g) => g[0].startsWith(w) || w === g[1] || w === `${g[0]}s`).flat() : [])];
+function rows() {
+  const o = from(), q = plain(st.find).split(/\s+/).filter(Boolean);
+  const L = T.places.filter((p) => (st.kind === "all" || (st.kind === "star" ? saved(p) : p.k.includes(st.kind))) && q.every((w) => (p.hay = p.hay || plain([p.n, p.j, p.w, p.h, p.l, p.d, p.t].join(" "))) && (p.hay.includes(w) || alike(w).some((x) => p.hay.includes(` ${x}`))))).map((p) => ({ p, d: km(o, p), s: status(p) }));
+  const reach = Math.max(30, ...L.length ? [Math.min(...L.map((r) => r.d)) + 5] : []), N = L.filter((r) => r.d < reach || q.length || st.kind === "star");
+  const rank = (r) => (r.s.t === "opens" ? (r.s.at <= walk(r.d) + 10 ? 0 : 1) : isLit(r) && !tooLate(r) ? (r.p.g === 0 && !(r.p.q || []).some((q) => q.booked) ? 0.5 : 0) : r.s.t === "unknown" ? 2 : r.s.at != null ? 1 : 3); N.forEach((r) => { r.g = rank(r); if (st.kind === "star" && r.d > 30) r.g = 4; else if (r.g === 3 && tooLate(r)) r.s = { ...r.s, t: "shut", say: `${r.s.say.replace(/^Usually till/, "Usually closes at").replace(/^Closes/, "Closes")}, too soon to walk there` }; }); if (N.some((r) => r.g === 0.5)) N.forEach((r) => { if (r.g === 0 && r.d > 2.5) r.g = 0.7; });
+  const found = (r) => (q.length ? (plain(r.p.n) === q.join(" ") ? -1 : q.every((w) => plain(r.p.n + " " + (r.p.j || "")).split(/[\s-]+/).some((n) => n.startsWith(w))) ? 0 : 1) : 0); N.forEach((r) => { r.f = found(r); }); if (N.filter((r) => r.f === 0).length > 3) N.forEach((r) => { if (r.f === 0) r.f = 1; });   /* a word in many names is a kind of place, not a name: the nearest open one leads */
+  return N.sort((a, b) => (q.length ? (a.d > 30) - (b.d > 30) : 0) || a.f - b.f || a.g - b.g || a.d - b.d);
+}
+
+/* ── the list ── */
+const dot = (p, s) => `<span class="dot ${s.t}">${icon(p.k === "o" ? "o" : p.k[0])}</span>`;
+const minutes = (d) => { const [n, u] = far(d); return `<span class="min${String(n).length > 2 ? " long" : ""}">${n}<small>${u}</small></span>`; };
+const fare = (t) => { if (!/^lunch/.test(t || "")) return t; const [l, d] = t.split(" · "); return when().m < 900 ? l.slice(6) : (d || "").replace(/^dinner /, ""); };
+const yen = (t) => (t ? t.replace(/¥([\d.]+)(?:–([\d.]+))?k/g, (_, a, b) => { const y = (v) => Math.round(v < 100 ? v * 1000 : +v).toLocaleString("en-US"); return `¥${y(a)}${b ? `–${y(b)}` : ""}`; }) : "");
+function rowHTML(r, cls, bare) {
+  const { p, s } = r, star = saved(p) ? icon("star") : "", name = star ? esc(p.n).replace(/ ?[^ ]+$/, (w) => `${w[0] === " " ? " " : ""}<span class="keep">${w.trim()}${star}</span>`) : esc(p.n), seats = (p.q || []).filter((q) => q.booked), seat = seats.find((q) => q.date >= when().d) || seats[0], ahead = !seat && p.g === 0, lit = cls.includes("lit"), booked = seat ? `<i class="tab">Booked ${seat.date === when().d ? "today" : pretty(seat.date).slice(4)}${seat.time ? `, ${clock(mins(seat.time))}` : ""}</i>` : "", more = [ahead && (r.g !== 0.5 || lit || st.find) ? "Book ahead" : "", yen(fare(p.p))].filter(Boolean), said = !bare ? s.say : s.t === "unknown" ? "" : s.say.replace(/^Closed\. /, ""), state = booked ? `<p class="st">${booked}</p>` : `<p class="st ${s.t}">${esc(said)}${!lit && more.length ? more.map((x) => `<i class="keep">${esc(x)}</i>`).join(" ") : ""}</p>`;
+  if (lit) return `<div class="row ${cls}">${minutes(r.d)}${dot(p, s)}<div class="txt"><button class="head" data-p="${esc(p.i)}"><h3>${name}</h3></button><button class="in" data-p="${esc(p.i)}" tabindex="-1"><p>${esc(p.h)}</p>${more.length ? `<p class="also">${esc(more.join(" · "))}</p>` : ""}</button><div class="foot">${state}<a href="${esc(p.m)}" target="_blank" rel="noopener">Google Maps</a></div></div></div>`;
+  return `<button class="row ${cls}${s.t === "shut" ? " shutrow" : ""}" data-p="${esc(p.i)}">${minutes(r.d)}${dot(p, s)}<span class="txt"><h3>${name}</h3>${p.h === "On your list" ? "" : `<p>${esc(p.h)}</p>`}${state}</span></button>`;
+}
+/* open to walk into, open with a booking, and so on */
+const GROUP = { 0: "", 0.5: "Open, but book ahead", 0.7: "Open, further away", ...["", "Later today", "Check hours", "Closed", "In another town"].slice(1).reduce((o, t, i) => ({ ...o, [i + 1]: t }), {}) };
+function drawList() {
+  const L = rows(), show = L.slice(0, st.showing), k = KINDS.find((x) => x[0] === st.kind); let g = 0, html = `<div class="find"><input id="q" type="search" placeholder="Search all ${T.places.length} places" aria-label="Search places" autocomplete="off" value="${esc(st.find)}"></div>`;
+  if (!L.length) html += `<div class="none"><b>${st.find ? "Nothing found" : st.kind === "star" ? "No saved places yet" : `No ${k[2]} here`}</b>${st.find ? "Try a dish, a district or part of a name." : st.kind === "star" ? "Open a place and press Save." : "The guide covers the bigger cities. Change where you start, or ask your assistant to add places."}</div>`;
+  show.forEach((r, i) => { const unit = (x) => far(x.d)[1], start = r.g !== g && !st.find || i === 0 || unit(show[i - 1]) !== unit(r), end = i === show.length - 1 || show[i + 1].g !== r.g && !st.find || unit(show[i + 1]) !== unit(r); if (r.g !== g && !st.find) { g = r.g; html += GROUP[g] && !(i === 0 && g === 0.5 && !st.find) ? `<h2 class="grp">${GROUP[g]}</h2>` : ""; }
+    html += rowHTML(r, [start ? "first" : "", end ? "last" : "", i === 0 && (r.g < 1 || r.g === 2) && !st.find ? "lit" : ""].join(" "), (r.g === 2 || r.g === 3) && !st.find && !(i === 0 && r.g === 2)); });
+  if (L.length > show.length) html += `<button class="more" id="more">Show ${Math.min(25, L.length - show.length)} more</button>`;
+  const q = $("#q"), had = q && document.activeElement === q, at = had ? q.selectionStart : 0; $("#list").innerHTML = html;
+  if (had) { const n = $("#q"); n.focus({ preventScroll: true }); try { n.setSelectionRange(at, at); } catch (e) { /* fine */ } }
+}
+
+/* ── the head: where you start, and when ── */
+function drawHead() {
+  const o = from(), w = when(), live = st.live && !st.when, now = !st.when && during();
+  $("#spot").innerHTML = `<span><b${!o.here && o.n.length > 23 ? " class=\"two\"" : ""}>${esc(o.here ? "Where you are" : `Near ${o.n}`)}</b><span>${now ? `Now, ${clock(w.m)} on ${pretty(w.d)}` : `${pretty(w.d)}, ${clock(w.m)}`}</span></span><u>Change</u>`;
+  $("#spot").setAttribute("aria-label", `${o.here ? "Where you are" : "Near " + o.n}, ${pretty(w.d)}, ${clock(w.m)}. Change`);
+  document.documentElement.style.setProperty("--head", $("header").offsetHeight + "px"); document.documentElement.style.setProperty("--top", $("header").offsetHeight + $("#kinds").offsetHeight + "px");
+}
+$("#kinds").innerHTML = KINDS.map(([k, n]) => `<button data-k="${k}">${icon(k)}${n}</button>`).join("");
+function drawKinds() { document.querySelectorAll("#kinds button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === st.kind)); }
+
+/* ── sheets ── */
+let back = null;
+function sheet(html, cls = "") { if (!$(".sheet")) back = document.activeElement; $("#over").innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="${cls}"><button class="x" data-close aria-label="Close">${icon("x")}</button>${html}</div></div>`; document.body.style.overflow = "hidden"; $(".sheet .x").focus({ preventScroll: true }); }
+function close() { $("#over").innerHTML = ""; document.body.style.overflow = ""; if (back && back.isConnected) back.focus({ preventScroll: true }); }
+const out = (u, t, c = "") => `<a class="btn ${c}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const weekLines = (p) => { const L = []; for (let i = 0; i < 7; i++) { const t = spans(p.o[i]).map(([a, b]) => (a === 0 && b >= 1440 ? "all day" : `${clock(a)}–${clock(b)}`)).join(", ") || "closed", l = L[L.length - 1]; if (l && l[2] === t) l[1] = i; else L.push([i, i, t]); } return L.map(([a, b, t]) => (a === 0 && b === 6 ? `Every day ${t}` : `${WD[a]}${b > a ? `–${WD[b]}` : ""} ${t}`)); };
+function openPlace(id) {
+  const p = T.places.find((x) => x.i === id); if (!p) return; const s = status(p), d = km(from(), p), [n, u] = far(d), odd = T.odd[when().d], extra = /; (also closed [^;]*)|; (some irregular days off)/g, more = [...String(p.hr || "").matchAll(extra)].map((m) => { const t = (m[1] || m[2]).replace(/^s/, "S").replace(/^a/, "A"); return `${t}.`; });
+  const seats = (p.q || []).map((q) => `${q.booked ? "Booked" : "Planned"} for ${pretty(q.date)}${q.time ? `, ${clock(mins(q.time))}` : ""}`), mine = (p.q || []).some((q) => q.booked);
+  const books = (p.b || []).map(([t, l]) => (l ? `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t))).join(", ");
+  const fact = (k, v) => (v ? `<dt>${k}</dt><dd>${v}</dd>` : "");
+  sheet(`<h2>${esc(p.n)}</h2>${p.j ? `<p class="ja" lang="ja">${esc(p.j)}</p>` : ""}${seats.length ? `<p class="mine"><b>${esc(seats.join(". "))}.</b></p>` : ""}${p.r && p.r !== p.h ? `<p class="mine">${esc(p.r)}</p>` : ""}<p class="lead">${esc(p.l || p.h)}</p>
+  <div class="acts">${out(p.m, "Open in Google Maps", "go")}<button class="btn" data-star="${esc(p.i)}">${saved(p) ? "Remove from Saved" : "Save"}</button>${p.c ? `<a class="btn" href="tel:${esc(p.c.replace(/[^+\d]/g, ""))}">Call</a>` : ""}${p.z ? out(p.z, "Website") : ""}</div>
+  <dl>${fact("Now", `<div class="st ${s.t}">${esc(s.say)}</div>`)}${fact("Hours", p.o ? [...weekLines(p), ...more].map((t) => `<div>${esc(t)}</div>`).join("") + (p.u ? `<div class="say" style="margin-top:3px">Check before a long trip.</div>` : "") + (odd ? `<div class="say" style="margin-top:3px">${esc(odd)}: many places keep other hours.</div>` : "") : "")}
+  ${fact(u === "min" ? "Walk" : "Distance", `${n} ${u === "min" ? "min" : "km"} from ${o_(from())}`)}${fact("Price", p.p ? `${esc(yen(p.p))} a head` : "")}${fact("Table", mine ? "Booked" : p.g === 1 ? `Walk in${books ? `, or book: ${books}` : ""}` : p.g === 0 ? `Book ahead${books ? `: ${books}` : p.c ? " by phone" : ""}` : "")}${fact("Address", p.a ? `<span lang="ja">${esc(p.a)}</span>` : "")}</dl>`);
+}
+const o_ = (o) => (o.here ? "where you are" : esc(o.n));
+/* where and when */
+let near = "", told = "";
+function openAsk() {
+  const w = when(), days = []; for (let d = T.start; d <= T.end; d = plus(d, 1)) days.push(d); if (!days.includes(w.d)) days.unshift(w.d);
+  const o = from(), q = plain(near).split(/\s+/).filter(Boolean), stays = T.stays.filter((s, i) => T.stays.findIndex((z) => z.n === s.n) === i);
+  const hits = q.length ? [...T.spots.map((s) => ({ n: s[0], y: s[1], x: s[2], alt: s[3], r: s[4] })), ...T.places.map((p) => ({ n: p.n, y: p.y, x: p.x, alt: p.j, r: 2 }))].filter((s) => q.every((z) => plain(s.n + " " + s.alt).includes(z))).map((s) => ({ ...s, hit: q.every((z) => plain(s.n).split(/[\s-]+/).some((w) => w.startsWith(z))) ? 0 : q.every((z) => plain(s.n).includes(z)) ? 1 : 2 })).sort((a, b) => a.hit - b.hit || a.r - b.r || a.n.length - b.n.length).slice(0, 7) : [];
+  const opt = (s, small) => `<button data-from='${esc(JSON.stringify({ n: s.n, y: s.y, x: s.x }))}' aria-pressed="${o.n === s.n && !o.here}">${esc(s.n)}<small>${esc(small)}</small></button>`, town = (s) => { const c = T.stays.slice().sort((a, b) => km(a, s) - km(b, s))[0]; return c && km(c, s) < 14 ? c.t : ""; };
+  sheet(`<h2>Start from</h2><h3>Where</h3>${st.nogps ? "" : `<button class="btn" id="gps" style="border:2px solid var(--ink);font-weight:700">Use my location</button>`}<p class="say" id="told"${told ? "" : " hidden"}>${esc(told)}</p>
+  <input id="near" type="search" placeholder="Station, district, sight or place" aria-label="Station, district, sight or place" autocomplete="off" value="${esc(near)}" style="margin-top:8px">
+  <div class="opts">${q.length ? hits.map((s) => opt(s, town(s))).join("") || `<p class="say">Not found. On the map you can press any street and start from there.</p>` : stays.map((s) => opt(s, `${pretty(s.from)} to ${pretty(s.to)}`)).join("")}</div>
+  <h3>When</h3><div class="two"><select id="aday" aria-label="Day">${days.map((d) => `<option value="${d}"${d === w.d ? " selected" : ""}>${pretty(d)}</option>`).join("")}</select><select id="atime" aria-label="Time">${Array.from({ length: 48 }, (_, i) => i * 30).map((m) => `<option value="${m}"${m === Math.floor(w.m / 30) * 30 ? " selected" : ""}>${clock(m)}</option>`).join("")}</select></div>
+  ${st.when && during() ? `<button class="btn" id="anow" style="margin-top:8px">Back to now</button>` : ""}<button class="btn go" data-close style="margin-top:20px">Show places</button>`, "ask");
+}
+function locate(quiet) {
+  const no = () => { st.nogps = true; told = "This page can't see your location here. Type the nearest station, or press a street on the map."; if (!quiet && $(".ask")) openAsk(); };
+  if (!navigator.geolocation) return no();
+  navigator.geolocation.getCurrentPosition((g) => { const h = { here: true, n: "Where you are", y: g.coords.latitude, x: g.coords.longitude };
+    if (!T.stays.some((s) => km(s, h) < 60)) { told = "You are not near any stop of this trip yet, so the page starts from your hotel."; if (!quiet && $(".ask")) openAsk(); return; }
+    st.live = h; st.from = null; st.when = null; told = ""; if (!quiet) close(); draw(true); }, no, { maximumAge: 60000, timeout: 9000, enableHighAccuracy: true });
+}
+
+/* ── the street map, drawn here: no picture is fetched ── */
+const AB = "__ALPHABET__", cv = $("#map"), W = { y: 0, x: 0, k: 90, w: 0, h: 0, pins: [] };        // k: pixels in a hundredth of a degree of latitude
+function lines(text, at, area) {
+  let y = at[0], x = at[1], v = 0, k = 0, odd = null, pen = 0; const P = new Path2D(), cos = W.cos;
+  for (let i = 0; i < text.length; i++) { const c = text[i]; if (c === ".") { if (area) P.closePath(); pen = 0; continue; } const n = AB.indexOf(c); v |= (n & 31) << k; k += 5; if (n > 31) continue; const d = v & 1 ? -((v + 1) >> 1) : v >> 1; v = k = 0; if (odd === null) { odd = d; continue; } y += odd; x += d; odd = null; const X = (x / 1000 - W.x0) * cos, Y = (W.y0 - y / 1000); pen++ ? P.lineTo(X, Y) : P.moveTo(X, Y); }
+  if (area) P.closePath(); return P;
+}
+/* everything is drawn in hundredths of a degree from a fixed point near the middle of the trip */
+function setUp() { const s = T.stays[0]; W.y0 = s.y * 100; W.x0 = s.x * 100; W.cos = Math.cos((s.y * Math.PI) / 180); T.maps.forEach((m) => { m.c = m.core; }); }
+const flat = (y, x) => [(x * 100 - W.x0) * W.cos, W.y0 - y * 100], screen = (y, x) => { const [a, b] = flat(y, x); return [(a - W.x) * W.k + W.w / 2, (b - W.y) * W.k + W.h / 2]; }, ground = (a, b) => { const X = (a - W.w / 2) / W.k + W.x, Y = (b - W.h / 2) / W.k + W.y; return { x: (X / W.cos + W.x0) / 100, y: (W.y0 - Y) / 100 }; };
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let queued = 0; const redraw = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; drawMap(); }); };
+function centre(o, k) { [W.x, W.y] = flat(o.y, o.x); if (k) W.k = k; }
+/* wide enough to show the six nearest places, never closer than a few blocks */
+function fit() { const o = from(), all = rows().slice(0, 6).filter((r) => r.d < 6), near = all.filter((r) => r.d < Math.max(1.8, 1.4 * Math.min(...all.map((x) => x.d)))), r = Math.max(0.22, ...near.map((n) => n.d)); centre(o, Math.min(560, ((Math.min(W.w, W.h) / 2 - 36) / r) * 1.112)); }
+function drawMap() {
+  const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; const dpr = Math.min(3, window.devicePixelRatio || 1), fresh = W.w !== r.width || W.h !== r.height;
+  if (fresh || cv.width !== Math.round(r.width * dpr)) { W.w = r.width; W.h = r.height; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); if (!W.set) { W.set = true; fit(); } }
+  const foot = Math.min(r.height, ($("#under").firstElementChild || $("#under")).getBoundingClientRect().top - r.top) || r.height;   // the key lies over the map: words stay above it
+  const g = cv.getContext("2d"), C = Object.fromEntries(["land", "street", "road", "rail", "wet", "park", "ink", "page", "soft", "open", "soon", "shut", "on", "red", "edge", "soont"].map((n) => [n, css("--" + n)]));
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = C.land; g.fillRect(0, 0, W.w, W.h);
+  const a = ground(0, W.h), b = ground(W.w, 0);
+  for (const m of T.maps) { const pad = 0.06; if (m.c[0] - pad > b.y || m.c[2] + pad < a.y || m.c[1] - pad > b.x || m.c[3] + pad < a.x) continue;
+    m.p = m.p || Object.fromEntries(["major", "minor", "rail", "river", "coast", "water", "park"].map((k) => [k, lines(m[k], m.mid, k === "water" || k === "park")]));
+    g.save(); g.translate(W.w / 2 - W.x * W.k, W.h / 2 - W.y * W.k); g.scale(W.k, W.k); g.lineJoin = "round"; g.lineCap = "round"; const px = (n) => n / W.k, big = Math.min(1.6, Math.max(0.6, W.k / 110));
+    g.fillStyle = C.park; g.fill(m.p.park); g.fillStyle = C.wet; g.fill(m.p.water); g.strokeStyle = C.wet; g.lineWidth = px(4 * big); g.stroke(m.p.river); g.lineWidth = px(2.5); g.strokeStyle = C.rail; g.stroke(m.p.coast);
+    if (W.k > 34) { g.strokeStyle = C.street; g.lineWidth = px(3.4 * big); g.stroke(m.p.minor); } g.strokeStyle = C.road; g.lineWidth = px(4.6 * big); g.stroke(m.p.major); g.strokeStyle = C.rail; g.lineWidth = px(1.2); g.setLineDash([px(5), px(4)]); g.stroke(m.p.rail); g.restore(); }
+  const o = from(), [ox, oy] = screen(o.y, o.x), taken = [], clear = (q) => taken.every((t) => q[2] < t[0] || q[0] > t[2] || q[3] < t[1] || q[1] > t[3]), text = (t, x, y, color, font) => { g.font = font; g.lineJoin = "round"; g.lineWidth = 4; g.strokeStyle = C.land; g.strokeText(t, x, y); g.fillStyle = color; g.fillText(t, x, y); };
+  const face = '"Helvetica Neue",Helvetica,Arial,sans-serif'; g.textBaseline = "middle";
+  taken.push([ox - 13, oy - 13, ox + 13, oy + 13]);
+  /* pins, the best first: one that would sit on another shrinks to a dot, until you come closer */
+  const all = rows(), L = all.filter((q) => { const [x, y] = screen(q.p.y, q.p.x); q.x = x; q.y = y; return x > -20 && y > -20 && x < W.w + 20 && y < W.h + 20; }), chosen = L.find((q) => q.p.i === st.pick); if (chosen) { L.splice(L.indexOf(chosen), 1); L.unshift(chosen); } W.pins = []; const top = chosen || (L[0] && L[0].g < 1 && L[0] === all[0] ? L[0] : null);
+  const colour = { open: C.open, usual: C.open, soon: C.soon, opens: C.soon, shut: C.shut, unknown: C.shut }, full = [], small = [], few = L.filter((q) => q.g < 1).length < 5, named = (q) => q.g < 1 || q === chosen || few && q.g === 2;
+  /* where little is open, one of the nearest that lies off the map stands at its edge, on its own side, with how far it is */
+  if (few) all.slice(0, 5).filter((q) => q.g < 1 && !L.includes(q)).forEach((q) => { const a = W.w / 2, b = foot / 2, dx = q.x - a, dy = q.y - b, s = Math.min((a - 22) / Math.abs(dx || 1), (b - 24) / Math.abs(dy || 1)); q.x = a + dx * s; q.y = b + dy * s; if (q.x > W.w - 70 && q.y < 176) q.y = 176; q.edge = far(q.d).join(" "); L.push(q); });
+  /* a name can stand beside, under or over its pin, in one line or two; the place that leads takes its room before the other pins do */
+  const F = "600 13px " + face, W1 = (s) => g.measureText(s).width; g.font = F; let topName = null;
+  const nameSpots = (q, R) => { const s = q.edge ? `${q.p.n}, ${q.edge}` : q.p.n, cuts = [...s.matchAll(/ /g)].map((m) => [s.slice(0, m.index), s.slice(m.index + 1)]).sort((a, b) => Math.max(...a.map(W1)) - Math.max(...b.map(W1)));
+    return [...(W1(s) < 165 || !cuts.length ? [[s]] : []), ...cuts.slice(0, 1)].flatMap((lines) => { const ws = lines.map(W1), w = Math.max(...ws), h = lines.length * 8; return [[q.x + R + 5, q.y, 0], [q.x - R - 5 - w, q.y, 1], [q.x - w / 2, q.y + R + 2 + h, 0.5], [q.x - w / 2, q.y - R - 2 - h, 0.5]].map(([x, y, side]) => ({ lines, ws, w, h, x, y, side, bx: [x - 2, y - h, x + w + 2, y + h] })); }).filter((n) => n.bx[0] > 4 && n.bx[2] < W.w - (n.bx[1] < 160 ? 60 : 6) && n.bx[1] > 2 && n.bx[3] < foot - 4 && q.x > 14 && q.x < W.w - 14); };
+  const write = (n) => n.lines.forEach((l, i) => text(l, n.x + (n.w - n.ws[i]) * n.side, n.y + 0.5 + (i - (n.lines.length - 1) / 2) * 15, C.ink, F));
+  let first = 0; for (const q of L) { const R = q === top ? 17 : 13, at = (x, y) => [x - R - 1, y - R - 1, x + R + 1, y + R + 1]; let bx = at(q.x, q.y);
+    if (named(q) && first++ < 5 && !clear(bx)) aside: for (const far of [9, 16, 23]) for (let a = 0; a < 6.28; a += 0.52) { const x = q.x + far * Math.cos(a), y = q.y + far * Math.sin(a); if (clear(at(x, y))) { q.x = x; q.y = y; bx = at(x, y); break aside; } }
+    if ((q.g < 2 || W.k > 700 || named(q)) && (clear(bx) || q === chosen)) { taken.push(bx); full.push([q, R]); if (q === top) { const hits = (n) => L.filter((o) => o !== q && o.g < 1 && o.x > n.bx[0] - 13 && o.x < n.bx[2] + 13 && o.y > n.bx[1] - 13 && o.y < n.bx[3] + 13).length; topName = nameSpots(q, R + 3).filter((n) => clear(n.bx)).sort((a, b) => hits(a) - hits(b))[0]; if (topName) taken.push(topName.bx); } } else small.push(q); }
+  const ring = (n) => ((n * 80) / 1300 / 1.112) * W.k, rings = [5, 10, 15].filter((n) => ring(n) > 42); g.setLineDash([]); g.lineWidth = 1; g.strokeStyle = C.shut; rings.forEach((n) => { g.beginPath(); g.arc(ox, oy, ring(n), 0, 7); g.stroke(); });
+  /* the rest are dots, filled or hollow as in the key; none sits on a pin, on you or on another dot */
+  const dots = []; small.forEach((q) => { const away = Math.hypot(q.x - ox, q.y - oy); if (away < 19) { const [a, b] = away > 1 ? [(q.x - ox) / away, (q.y - oy) / away] : [0, 1]; q.x = ox + a * 19; q.y = oy + b * 19; }   /* a closed neighbour stands beside you, not under you, and beside the place that leads, not under that */
+    if (top && Math.hypot(top.x - q.x, top.y - q.y) < 27) { const turn = Math.atan2(q.y - top.y, q.x - top.x); for (const a of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 2.5, -2.5, 3]) { const x = top.x + 27 * Math.cos(turn + a), y = top.y + 27 * Math.sin(turn + a); if (Math.hypot(x - ox, y - oy) > 18 && !(topName && x > topName.bx[0] - 6 && x < topName.bx[2] + 6 && y > topName.bx[1] - 6 && y < topName.bx[3] + 6)) { q.x = x; q.y = y; break; } } }
+    if (!(q.x > W.w - 66 && q.y < 156) && !(topName && q.x > topName.bx[0] - 6 && q.x < topName.bx[2] + 6 && q.y > topName.bx[1] - 6 && q.y < topName.bx[3] + 6) && full.every(([f, R]) => Math.hypot(f.x - q.x, f.y - q.y) > R + 7) && dots.every((d) => Math.hypot(d.x - q.x, d.y - q.y) > 12)) dots.push(q); });
+  dots.forEach((q) => { const solid = q.s.t === "open" || q.s.t === "soon"; g.beginPath(); g.arc(q.x, q.y, 5, 0, 7); g.fillStyle = solid ? colour[q.s.t] : C.page; g.fill(); g.lineWidth = 2; g.strokeStyle = colour[q.s.t]; if (q.s.t === "unknown") g.setLineDash([2.6, 2.6]); g.stroke(); g.setLineDash([]); taken.push([q.x - 6, q.y - 6, q.x + 6, q.y + 6]); W.pins.push([q, 16]); });
+  full.reverse().forEach(([q, R]) => { const solid = q.s.t === "open" || q.s.t === "soon", c = colour[q.s.t]; if (q === top) { g.beginPath(); g.arc(q.x, q.y, R + 3, 0, 7); g.fillStyle = C.ink; g.fill(); } g.beginPath(); g.arc(q.x, q.y, R, 0, 7); g.fillStyle = solid ? c : C.page; g.fill(); g.lineWidth = 2; if (solid) { g.strokeStyle = q === chosen ? C.page : C.land; g.stroke(); }
+    if (!solid) { if (q.s.t === "unknown") g.setLineDash([((R - 1) * 2 * Math.PI) / 24, ((R - 1) * 2 * Math.PI) / 24]); g.beginPath(); g.arc(q.x, q.y, R - 1, 0, 7); g.strokeStyle = c; g.lineWidth = 2; g.stroke(); g.setLineDash([]); }
+    g.save(); const z = (R * 1.15) / 256; g.translate(q.x - 128 * z, q.y - 128 * z); g.scale(z, z); g.fillStyle = q.s.t === "soon" ? "#14181f" : solid ? C.on : q.s.t === "opens" ? C.soont : c; const k = q.p.k[0]; G[k] = G[k] || new Path2D(I[k]); g.fill(G[k]); g.restore(); W.pins.push([q, 22]); });
+  /* names: the open ones, the nearest first, beside, under or over the pin, wherever there is room */
+  g.font = F; if (topName) write(topName);
+  full.reverse(); const near3 = full.filter(([q]) => named(q)).slice(0, 3); [...full].sort((a, b) => (b[0] === chosen) - (a[0] === chosen) || (a[0].g === 2) - (b[0].g === 2) || near3.includes(b) - near3.includes(a) || (a[0].s.t === "soon") - (b[0].s.t === "soon")).forEach((me) => { const [q, R] = me; if (!named(q) || q === top && topName) return;
+    for (const room of near3.includes(me) || q === chosen ? [10, 3, -2] : [10, 6]) for (const n of nameSpots(q, R)) if (clear(n.bx) && full.every(([f, r]) => f === q || Math.hypot(f.x - Math.max(n.x, Math.min(n.x + n.w, f.x)), f.y - Math.max(n.y - n.h, Math.min(n.y + n.h, f.y))) > r + room + (n.side === 0.5 ? 3 : 0))) { taken.push(n.bx); write(n); return; } });
+  /* how far 5, 10 and 15 minutes on foot reach: the words go where the ring is free */
+  rings.forEach((n) => { const t = `${n} min walk`, R = ring(n); g.font = "13px " + face; const w = g.measureText(t).width; for (const d of [-90, 90, -60, -120, 60, 120, -30, -150, 30, 150, 0, 180]) { const x = ox + R * Math.cos((d * Math.PI) / 180), y = oy + R * Math.sin((d * Math.PI) / 180), bx = [x - w / 2 - 4, y - 9, x + w / 2 + 4, y + 9]; if (bx[0] > 4 && bx[2] < W.w - 60 && bx[1] > 4 && bx[3] < foot - 4 && clear(bx)) { taken.push(bx); g.fillStyle = C.land; g.fillRect(bx[0], y - 8, w + 8, 16); g.fillStyle = C.soft; g.fillText(t, x - w / 2, y + 0.5); break; } } });
+  if (W.k > 60) for (const m of T.maps) for (const [n, y, x] of m.stations) { const [X, Y] = screen(y, x); if (X < 0 || Y < 10 || X > W.w || Y > foot - 12) continue; g.font = "13px " + face; const w = g.measureText(n).width, bx = [X - w / 2 - 3, Y - 8, X + w / 2 + 3, Y + 8]; if (clear([bx[0], bx[1] - 7, bx[2], bx[3] + 7]) && bx[0] > 2 && bx[2] < W.w - 60) { taken.push(bx); text(n, X - w / 2, Y, C.soft, "13px " + face); } }
+  for (const s of T.stays) { const [x, y] = screen(s.y, s.x); if (Math.hypot(x - ox, y - oy) < 3) continue; g.fillStyle = C.page; g.fillRect(x - 8, y - 8, 16, 16); g.fillStyle = C.ink; g.fillRect(x - 6, y - 6, 12, 12); }
+  g.beginPath(); g.arc(ox, oy, 11, 0, 7); g.fillStyle = C.page; g.fill(); g.beginPath(); g.arc(ox, oy, 8, 0, 7); g.fillStyle = C.red; g.fill(); g.beginPath(); g.arc(ox, oy, 3, 0, 7); g.fillStyle = C.page; g.fill();
+}
+const G = {};
+function drawUnder() {
+  const p = st.pick && T.places.find((x) => x.i === st.pick), u = $("#under");
+  if (p) { const r = { p, d: km(from(), p), s: status(p) }; u.innerHTML = `<div class="card"><button class="x" data-unpick aria-label="Close">${icon("x")}</button>${rowHTML(r, "lit")}</div>`; }
+  else if (st.press) u.innerHTML = `<div class="card"><button class="x dark" data-unpick aria-label="Close">${icon("x")}</button><div class="here"><button class="btn go" id="here" style="width:100%">Start from this spot</button></div></div>`;
+  else u.innerHTML = `<div class="key"><span><i class="dot open"></i>Open</span><span><i class="dot usual"></i>Usually open</span><span><i class="dot soon"></i>Closes soon</span><span><i class="dot opens"></i>Opens soon</span><span><i class="dot shut"></i>Closed</span><span><i class="dot unknown"></i>Check hours</span><span>© OpenStreetMap</span></div>`;
+}
+/* fingers and mouse */
+const F = new Map(); let moved = 0, gap = 0;
+const spot = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function zoom(f, a = W.w / 2, b = W.h / 2) { const k = Math.min(900, Math.max(5, W.k * f)), dx = (a - W.w / 2) * (1 / W.k - 1 / k), dy = (b - W.h / 2) * (1 / W.k - 1 / k); W.x += dx; W.y += dy; W.k = k; redraw(); }
+cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); F.set(e.pointerId, spot(e)); if (F.size === 1) moved = 0; gap = 0; });
+cv.addEventListener("pointermove", (e) => { const was = F.get(e.pointerId); if (!was) return; const at = spot(e); if (F.size === 1) { const dx = at[0] - was[0], dy = at[1] - was[1]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 5) { W.x -= dx / W.k; W.y -= dy / W.k; redraw(); } } F.set(e.pointerId, at);
+  if (F.size === 2) { const [p, q] = [...F.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); moved = 99; if (gap) zoom(d / gap, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); gap = d; } });
+["pointerup", "pointercancel"].forEach((n) => cv.addEventListener(n, (e) => { const at = F.get(e.pointerId); F.delete(e.pointerId); gap = 0; if (n === "pointercancel" || !at || moved > 5 || F.size) return;
+  const hit = W.pins.map(([q, r]) => [q, Math.hypot(q.x - at[0], q.y - at[1]), r]).filter(([, d, r]) => d < r).sort((a, b) => a[1] - b[1])[0]; if (hit) { st.pick = hit[0].p.i; st.press = null; } else if (st.pick || st.press) { st.pick = st.press = null; } else st.press = ground(...at); drawUnder(); redraw(); }));
+cv.addEventListener("wheel", (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY / 300), ...spot(e)); }, { passive: false });
+$("#zin").innerHTML = icon("plus"); $("#zout").innerHTML = icon("minus"); $("#zme").innerHTML = icon("aim"); $("#zin").onclick = () => zoom(1.6); $("#zout").onclick = () => zoom(1 / 1.6); $("#zme").onclick = () => { fit(); redraw(); };
+new ResizeObserver(redraw).observe(cv); matchMedia("(prefers-color-scheme:dark)").addEventListener("change", redraw);
+
+/* ── the days ── */
+function drawDays() {
+  let html = "", n = 0; const now = during() ? jst().d : null, order = { out: 0, train: 1, flight: 1, todo: 2, booked: 3, plan: 3, in: 4 };
+  const when0 = (s) => s.z ?? (s.at ? mins(s.at) : s.kind === "out" ? 1 : s.kind === "train" || s.kind === "flight" ? 2 : s.kind === "in" ? 1440 : 1500);
+  for (let d = T.start; d <= T.end; d = plus(d, 1)) { n++; const S = T.steps.filter((s) => s.date === d).sort((a, b) => when0(a) - when0(b) || order[a.kind] - order[b.kind]), bed = T.stays.find((s) => s.from < d && s.to > d);
+    html += `<section class="day${now && d < now ? " gone" : ""}" id="d${d}"><h2>${pretty(d)}<small>Day ${n}</small>${d === now ? "<em>Today</em>" : ""}</h2>${T.odd[d] ? `<p class="bed">${esc(T.odd[d])}: many places keep other hours.</p>` : ""}${bed ? `<p class="bed">Sleeping at ${esc(bed.n)}</p>` : ""}`;
+    S.forEach((s) => { const tag = s.kind === "booked" ? `<span class="tag">Booked.</span> ` : s.kind === "todo" ? `<span class="tag">To do.</span> ` : "", inside = `<time>${s.at ? clock(mins(s.at)) : ""}${s.to ? `<small>to ${clock(mins(s.to))}</small>` : ""}</time><span><b>${esc(s.title)}</b>${tag || s.text ? `<p>${tag}${esc(s.text || "")}</p>` : ""}</span>`;
+      const stay = s.stay != null ? T.stays[s.stay] : null; html += s.place ? `<button class="step" data-p="${esc(s.place)}">${inside}</button>` : stay ? `<button class="step" data-stay="${s.stay}">${inside}</button>` : s.link ? `<a class="step" href="${esc(s.link)}" target="_blank" rel="noopener">${inside}</a>` : `<div class="step">${inside}</div>`; });
+    html += `${S.length ? "" : `<p class="free">Nothing fixed.</p>`}</section>`; }
+  $("#days").innerHTML = html;
+}
+function openStay(i) { const s = T.stays[i]; sheet(`<h2>${esc(s.n)}</h2>${s.j ? `<p class="ja" lang="ja">${esc(s.j)}</p>` : ""}<div class="acts">${out(s.m, "Open in Google Maps", "go")}${s.c ? `<a class="btn" href="tel:${esc(s.c.replace(/[^+\d]/g, ""))}">Call</a>` : ""}<button class="btn" data-from='${esc(JSON.stringify({ n: s.n, y: s.y, x: s.x }))}'>See what is near</button></div><dl><dt>Nights</dt><dd>${pretty(s.from)} to ${pretty(s.to)}</dd>${s.a ? `<dt>Address</dt><dd lang="ja">${esc(s.a)}</dd>` : ""}</dl>`); }
+
+/* ── one place where everything is redrawn ── */
+function draw(again) { drawHead(); drawDays(); drawKinds(); drawList(); drawUnder(); if (again && W.set) fit(); redraw(); }
+function go(v) { st.view = v; document.body.dataset.view = v; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.to === v)); drawHead(); if (v === "map") redraw(); scrollTo(0, 0); if (v === "days" && during()) { const d = $("#d" + jst().d); if (d) scrollTo(0, d.offsetTop - $("header").offsetHeight); } }
+document.addEventListener("click", (e) => {
+  const on = (s) => e.target.closest(s); let b;
+  if (e.target.classList.contains("sheet") || on("[data-close]")) return close();
+  if ((b = on("[data-from]"))) { st.from = JSON.parse(b.dataset.from); const w = when(), beds = T.stays.filter((s) => s.n === st.from.n); if (beds.length && (st.when || !during()) && !beds.some((s) => s.from <= w.d && w.d < s.to)) st.when = { d: beds[0].from, m: w.m };   /* another hotel: its own first evening */
+    st.live = null; near = told = ""; st.showing = 25; close(); if (st.view === "days") go("list"); else scrollTo(0, 0); return draw(true); }
+  if ((b = on("[data-star]"))) { const p = T.places.find((x) => x.i === b.dataset.star); stars[p.i] = !saved(p); keep(); b.textContent = saved(p) ? "Remove from Saved" : "Save"; return draw(); }
+  if ((b = on("[data-p]"))) { if (!$(".card") || !b.closest(".card")) { st.pick = b.dataset.p; } return openPlace(b.dataset.p); }
+  if ((b = on("[data-stay]"))) return openStay(+b.dataset.stay);
+  if ((b = on("[data-k]"))) { st.kind = st.kind === b.dataset.k ? "all" : b.dataset.k; st.showing = 25; st.pick = null; if (st.view === "list") scrollTo(0, 0); return draw(); }
+  if ((b = on("[data-to]"))) return go(b.dataset.to);
+  if (on("[data-unpick]")) { st.pick = st.press = null; drawUnder(); return redraw(); }
+  if (on("#here")) { st.from = { n: "the spot you pressed", ...st.press }; st.press = null; st.live = null; return draw(true); }
+  if (on("#spot")) return openAsk(); if (on("#gps")) { b = on("#gps"); b.textContent = "Finding you…"; return locate(); }
+  if (on("#more")) { st.showing += 25; return drawList(); } if (on("#anow")) { st.when = null; close(); return draw(true); }
+});
+let typing; document.addEventListener("input", (e) => { if (e.target.id === "q") { st.find = e.target.value; clearTimeout(typing); typing = setTimeout(() => { drawList(); redraw(); }, 120); }
+  if (e.target.id === "near") { near = e.target.value; const at = e.target.selectionStart; openAsk(); const n = $("#near"); n.focus({ preventScroll: true }); try { n.setSelectionRange(at, at); } catch (x) { /* fine */ } } });
+document.addEventListener("change", (e) => { if (e.target.id !== "aday" && e.target.id !== "atime") return; const was = stayOn(when().d); st.when = { d: $("#aday").value, m: +$("#atime").value }; if (stayOn(st.when.d) !== was) st.from = null; draw(true); openAsk(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $(".sheet")) close(); });
+/* the clock moves on, and so do you */
+setInterval(() => { if (!st.when && !document.hidden && !$(".sheet") && document.activeElement !== $("#q")) draw(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (st.live) locate(true); if (!$(".sheet")) draw(); } });
+/* where the page is not allowed to ask for a location, it does not offer to */
+const rules = document.permissionsPolicy || document.featurePolicy; st.nogps = !navigator.geolocation || !window.isSecureContext || !!(rules && rules.allowsFeature && !rules.allowsFeature("geolocation"));
+setUp(); go("list"); draw();
+if (during() && navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: "geolocation" }).then((p) => { if (p.state === "granted") locate(true); }).catch(() => {});
+</script>
+</body>
+</html>

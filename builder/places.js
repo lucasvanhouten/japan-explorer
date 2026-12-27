@@ -312,18 +312,18 @@ const EXAMPLE = {
   places: [{ place: "monk", city: "kyoto", date: "2027-10-05", time: "17:30", booked: true },
     { place: "Jumelles 29", city: "kyoto", note: "Walk in. Go early" },
     { place: "Byakuan", city: "osaka" },
-    { name: "Fushimi Inari Shrine", ja: "伏見稲荷大社", city: "kyoto", date: "2027-10-04", time: "08:00", position: "34.9671,135.7727", address: "京都市伏見区深草藪之内町68" }],
+    { name: "Fushimi Inari Shrine", ja: "伏見稲荷大社", city: "kyoto", date: "2027-10-04", time: "08:00", note: "Thousands of red gates up a hill", position: "34.9671,135.7727", address: "京都市伏見区深草藪之内町68" }],
   deadlines: [{ date: "2027-09-07", time: "10:00", what: "Seats open for the Kyoto to Kinosaki train", link: "https://www.westjr.co.jp/global/en/" }],
 };
 const HELP = `One list per kind of thing; every list may be left out. Dates are YYYY-MM-DD and times are Japan time.
-places: "place" is a name in the guide. For anywhere else give "name", and "ja", "address" (in Japanese) and "position" if you have them.
+places: "place" is a whole name in the guide. For anywhere else give "name", and "ja", "address" (in Japanese), "position" and "hours" if you have them. "saved": false marks a suggestion of yours, not a wish of theirs.\n"hours": "Thu-Mon 10:00-17:00, Sat 10:00-15:00" names the days it is open; a day left out is closed.
 A place with no date is kept in a list by city. "booked": true marks a reservation; without it the calendar says "Plan".
 stays: a hotel or inn the kit knows needs only its name and dates.
 trains: leave out "depart" or "arrive" when you don't have it yet, and the page says "time to come".
 flights: the same as trains. All times are Japan time, so from abroad give the day it lands and "arrive" only; going home, "depart" only.`;
 
 const KEYS = { stays: ["name", "from", "to", "check_in", "check_out", "note", "ja", "address", "position", "map", "phone", "city", "link"], trains: ["date", "depart", "arrive", "from", "to", "name", "seat", "note", "link", "arrive_date"],
-  places: ["place", "name", "city", "date", "time", "minutes", "booked", "note", "ja", "address", "position", "map", "phone", "link", "kind"], deadlines: ["date", "time", "what", "link", "note"] };
+  places: ["place", "name", "city", "date", "time", "minutes", "booked", "note", "ja", "address", "position", "map", "phone", "link", "kind", "hours", "saved"], deadlines: ["date", "time", "what", "link", "note"] };
 KEYS.flights = KEYS.trains;
 function readTrip(file) {
   if (!fs.existsSync(file)) fail(`no file called ${file}. "save --example" prints one to copy.`);
@@ -340,6 +340,7 @@ function readTrip(file) {
       ["link", "map"].forEach((k) => { if (x[k] && !/^https?:\/\/\S+$/.test(x[k])) say(w, `"${k}" should be a web address`); });
       const y = { ...x };
       if (x.position != null) { const m = String(x.position).match(/^\s*(\d+\.\d+)\s*,\s*(\d+\.\d+)\s*$/); if (!m || +m[1] < 24 || +m[1] > 46 || +m[2] < 122 || +m[2] > 146) say(w, `"position" should be latitude,longitude in Japan, like "35.6591,139.7006"`); else { y.lat = +m[1]; y.lng = +m[2]; } }
+      if (x.hours != null) { const h = weekOf(x.hours); if (typeof h === "string") say(w, `"hours" ${h}; write it as "Mon-Fri 10:00-17:00, Sat 10:00-15:00", and leave out the days it is closed`); else { y.week = h; delete y.hours; y.own_hours = x.hours; } }
       if (list === "stays") { if (!x.name) say(w, 'needs "name"'); day(w, x, "from", true); day(w, x, "to", true); hour(w, x, "check_in"); hour(w, x, "check_out"); if (x.from && x.to && x.to <= x.from) say(w, '"to" must be after "from"');
         const hit = x.name ? bedFor(x.name) : []; if (hit.length === 1) S.stays.push({ ...strip(hit[0]), ...y }); else { S.stays.push(y);
           if (x.name && !y.map && y.lat == null) { const like = hit.length ? hit.map((p) => p.name) : closest(x.name, stays().map((p) => p.name)).maybe; if (like.length) S.guesses.push(`"${x.name}" is not a hotel name the kit knows. If it is ${like.slice(0, 3).map((n) => `"${n}"`).join(" or ")}, use that name and the link, pin and address fill in.`); } } }
@@ -347,7 +348,9 @@ function readTrip(file) {
       if (list === "deadlines") { day(w, x, "date", true); hour(w, x, "time"); if (!x.what) say(w, 'needs "what"'); S.deadlines.push(y); }
       if (list === "places") { day(w, x, "date"); hour(w, x, "time"); if (x.time && !x.date) say(w, 'has a "time" but no "date"'); if (x.city && !x.place) { try { y.city = cityOf(x.city); } catch (e) { /* a town the guide has nothing in keeps the name they gave */ } }
         if (x.place) { let c = null; try { c = x.city ? cityOf(x.city) : null; } catch (e) { say(w, e.message); }
-          const hits = byName(x.place, c, null, false), like = hits.length ? [] : byName(x.place, c); if (hits.length === 1) S.places.push({ ...hits[0], ...y, name: hits[0].name, city: hits[0].city, listed: hits[0] });
+          const hits = byName(x.place, c, null, false), like = hits.length ? [] : byName(x.place, c); const whole = hits.length === 1 && ([hits[0].name, hits[0].ja, hits[0].id].filter(Boolean).some((n) => flat(n) === flat(x.place)) || flat(x.place).length >= 6 && [hits[0].name, hits[0].ja].filter(Boolean).some((n) => flat(n).startsWith(flat(x.place))));
+          if (hits.length === 1 && !whole) say(w, `the guide has "${hits[0].name}"${hits[0].ja && hits[0].ja !== hits[0].name ? ` (${hits[0].ja})` : ""} in ${title(hits[0].city)}, not "${x.place}". If that is the one, write its whole name; if not, give "name" instead of "place" with a "position"`);
+          else if (hits.length === 1) S.places.push({ ...hits[0], ...y, name: hits[0].name, city: hits[0].city, listed: hits[0] });
           else say(w, hits.length ? `could be ${hits.slice(0, 6).map((p) => `"${p.name}" in ${title(p.city)}${p.district ? `, ${p.district}` : ""} (${p.id})`).join("; ")}. Use the id in brackets` : `"${x.place}" is not in the guide${c ? ` for ${title(c)}` : ""}. ${like.length ? `Did you mean ${like.slice(0, 4).map((p) => `"${p.name}"`).join(" or ")}? If not, give` : "Check the spelling with show, or give"} "name" instead of "place" with a "position"`); }
         else if (x.name) { const spot = y.lat == null && !y.map ? Object.values(db().landmarks || {}).flat().find((d) => [d[0], ...d[3]].some((n) => flat(n) === flat(x.name))) : null; if (spot) { y.lat = spot[1]; y.lng = spot[2]; if (!y.ja) y.ja = spot[3].find((n) => /[\u3040-\u9fff]/.test(n)); } S.places.push(y); } else say(w, 'needs "place" (in the guide) or "name" (anywhere else)'); } }); });
   if (errs.length) fail(`${file} has ${plural(errs.length, "thing")} to fix:\n  ${errs.join("\n  ")}`);
@@ -357,6 +360,19 @@ function readTrip(file) {
   const out = dates.filter((d) => (S.start && d < S.start) || (S.end && d > S.end)); if (out.length) fail(`${file}: ${out[0]} is outside the trip (${S.start} to ${S.end})`);
   if (air.length) { if (!S.start || air[0] < S.start) S.start = air[0]; if (!S.end || air[air.length - 1] > S.end) S.end = air[air.length - 1]; }   // a flight can leave the day before
   return S;
+}
+/* "Thu-Mon 10:00-17:00, Sat 10:00-15:00" → a time or two for each day, Monday first; a day not named is closed. Else: what is wrong */
+function weekOf(text) {
+  const week = Array(7).fill(""), S_ = String(text).normalize("NFKC").replace(/[–—~〜]/g, "-").replace(/\s*-\s*/g, "-").trim(); if (!S_) return "is empty";
+  let days = null, some = false;
+  for (const w of S_.split(/[\s,;]+/)) {
+    const time = /^([01]?\d|2[0-9]):([0-5]\d)-([01]?\d|2[0-9]):([0-5]\d)$/.exec(w), word = w.toLowerCase();
+    if (time) { const at = `${time[1].padStart(2, "0")}:${time[2]}-${time[3].padStart(2, "0")}:${time[4]}`; (days || [0, 1, 2, 3, 4, 5, 6]).forEach((d) => { week[d] = [week[d], at].filter(Boolean).join(" "); }); some = true; if (days) days.used = true; continue; }
+    if (word === "closed") { if (!days) return `has "closed" with no day before it`; days.used = true; continue; }
+    let set; if (word === "daily") set = [0, 1, 2, 3, 4, 5, 6]; else { const [a, b, more] = word.split("-"); if (more || !DAYWORD.test(a) || (b && !DAYWORD.test(b))) return `has "${w}", which is not a day or a time`; const i = DAY.findIndex((d) => a.startsWith(d.toLowerCase())), j = b ? DAY.findIndex((d) => b.startsWith(d.toLowerCase())) : i; set = []; for (let k = i; ; k = (k + 1) % 7) { set.push(k); if (k === j) break; } }
+    if (days && !days.used) days.push(...set); else days = set;
+  }
+  return some && (!days || days.used) ? week : "has a day with no time";
 }
 const strip = ({ id, ...x }) => x;
 const linkOf = (p) => p.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.ja || p.name, p.ja ? "" : p.city ? title(p.city) : "Japan"].filter(Boolean).join(" "))}`;
@@ -513,4 +529,4 @@ if (require.main === module) {
   try { process.stdout.write(main(process.argv.slice(2)).replace(/\n*$/, "\n")); }
   catch (e) { if (!(e instanceof Stop)) throw e; console.error(`places.js: ${e.message}`); process.exit(1); }
 }
-module.exports = { main, ics, kml, page, readTrip, EXAMPLE };
+module.exports = { main, ics, kml, page, readTrip, EXAMPLE, db, dayOff, holiday, next, dateOf, title, linkOf, pretty, openAt, dayHours };

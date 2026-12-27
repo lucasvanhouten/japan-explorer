@@ -6,7 +6,7 @@
 
 **What to say.** "Help me plan a trip to Japan with this kit." Answer the handful of questions it asks. You finish with a list of places, nights in each, somewhere to stay in every one, and how long each journey takes. No prior knowledge needed.
 
-*Kit built 2026-12-26; a newer one may be at https://github.com/lucasvanhouten/japan-explorer.*
+*Kit built 2026-12-27; a newer one may be at https://github.com/lucasvanhouten/japan-explorer.*
 
 ## For the agent — how to run this
 
@@ -141,7 +141,8 @@ Optional depth, all from the **`japan-explorer`** repository on GitHub (clone it
 | `catalog/catalog.md` | The whole inn catalogue as one table, with scores and links — `catalog/by-region/<region>.md` is the same table for one region |
 | `builder/trip-page.js` | Draws the finished plan as a page; options in `guides/visualizing-the-trip.md` |
 | `guides/shops-and-arcades.md` | Shops, galleries and arcades by city and kind |
-| `builder/check.js` | Tests this copy; `guides/if-something-breaks.md` says how to repair it |
+| `builder/out-and-about.js` | Street page, widget: `guides/out-and-about.md` |
+| `builder/check.js` | Self-test; `guides/if-something-breaks.md` |
 | `builder/route.js` | The route figures, in the full kit: `spines` is the menu, `spine <id>` walks one, `plan` prices any stop string, `stays <place>` prints a stop's shortlist |
 | `guides/route-explorer.html` | The nine routes as a clickable page; hands back a stop string for `plan`. |
 | `examples/sample-plan.md` | A finished plan, so they can see the shape of the output |
@@ -1824,6 +1825,8 @@ Only after the plan exists. **Don't deliver all of it unasked.**
 **With Node.js, let the finder search:** `node builder/places.js find --city kyoto --near gion --kind izakaya,ramen --open "Sun 20:00" --max 6000 --book walk-in` prints the table below, ready to paste, and a line on each place. `kinds` and `districts` list its words, `show "<name>"` gives one place in full, and shops and arcades work the same way. An empty answer says which filter to loosen. It knows nothing of vegetarian or children's menus: check those yourself.
 
 **When the plan is settled, offer it for their phone.** Copy `node builder/places.js save --example` into a file, fill it in, and `save` that file: a map, a calendar and an offline page with Japanese addresses. Publish the page first: it works on any phone. The map and calendar files import on a computer. Fix whatever it lists under `Check:` first.
+
+**Then make them Out and about,** from the same file (or only this, if it is all they asked for): `node builder/out-and-about.js my-trip.json --out phone`. It gives a page for the street, with what is open near them, a walking map and their days, and an iPhone Home Screen widget with the nearest open places. Follow `guides/out-and-about.md` to check both and put them on the phone.
 
 **Without Node.js, start at `guides/dining/index.md` and open one city at a time**; Tokyo and Fukuoka are split again by kind of food. **Never open `guides/dining.md` whole** — it is the same text in one very long file.
 

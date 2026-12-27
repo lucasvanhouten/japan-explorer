@@ -29,6 +29,20 @@ As you plan, your assistant opens the Route Explorer for you: nine routes to sta
 
 *A picture of the Route Explorer. In the real one, the map and the travel time change with every stop.*
 
+## On the street
+
+Once you know where you're staying, your assistant can make two things for your phone from the kit's restaurants, cafés, bars and shops, plus anything you've booked or saved.
+
+**Out and about** is a page with what's open near you, how far it is on foot, and what is on each day of your trip.
+
+<p><picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="images/out-and-about-dark.jpg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/out-and-about-phone-dark.jpg"><source media="(max-width: 600px)" srcset="images/out-and-about-phone.jpg"><img src="images/out-and-about.jpg" width="100%" alt="Out and about near a Kyoto hotel on a Saturday evening: a list of open places from 4 minutes' walk, each with a line on what it serves and when it closes, beside a street map with rings at 5, 10 and 15 minutes"></picture></p>
+
+**Near me now** is an iPhone Home Screen widget with the nearest open places, wherever you are standing.
+
+<p><img src="images/near-me-now.png" width="342" alt="The widget in central Kyoto: a small dark street map with lettered pins, then five open places from 4 minutes' walk, the nearest lit up with what it is, its hours and a link to Google Maps"></p>
+
+*Both are made for your own trip and stay private to you. The list is longest in Tokyo, Fukuoka, Kagoshima, Kyoto and Osaka. The widget needs iOS 26.4 or later and the Claude app.*
+
 ## What it covers
 
 - **[Nine routes](stages/3-where-to-go.md)** of 7 to 20 nights, from the classic Tokyo–Kyoto line to Kyushu and Hokkaido.

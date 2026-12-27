@@ -29,6 +29,7 @@ It tests each part in under a minute, changes nothing, and names what to use ins
 | An artifact or preview refuses the page | Size limit, or scripts are blocked | Send the file for them to open in a browser, or paste the itinerary table |
 | `places.js` finds nothing | The filters are too tight, or the guide doesn't cover that town | Loosen the filter it names. For a town it doesn't hold, search live |
 | The calendar or map file won't import | It was opened, not imported, or the phone app can't import | Import it on a computer: Google Calendar's Settings, or google.com/mymaps |
+| `out-and-about.js` stops, or the page or widget looks wrong | A stay without a position, a town the guide doesn't cover, or no internet for its streets | `out-and-about.md` has its own table of faults |
 | A photo or map is missing on the trip page | No internet, or the address moved | Leave it out; never swap in another place's photo |
 | A web page the kit links to is gone | Places close and sites move | Search for the place by its Japanese name, say what you found, and offer the runner-up |
 | `git pull` refuses | Your own changes are in the way | Commit them first, or skip the update and plan with what you have |
@@ -40,6 +41,7 @@ It tests each part in under a minute, changes nothing, and names what to use ins
 - **Any stops, any order:** no change needed. `plan "<place>:<nights>,…"` prices any list.
 - **A hotel or inn they like:** put it straight in the itinerary table with its link. To have `stays` print it too, copy a similar entry in `builder/shortlist.json`.
 - **The look of the trip page:** change the finished page rather than the template.
+- **The page and widget for walking around:** `guides/out-and-about-template.html` and `builder/near-me-now.js`, then run `out-and-about.js` again.
 - **Travel times:** `builder/route-data.js` holds them. Change one only from a timetable, and note which.
 
 ## 4. Before you call it fixed
